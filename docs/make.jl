@@ -39,10 +39,7 @@ makedocs(;
         devurl="dev",
         deploy_url="https://lux.csail.mit.edu",
     ),
-    plugins=[
-        CitationBibliography(joinpath(@__DIR__, "references.bib")),
-        CodeBlocks(),
-    ],
+    plugins=[CitationBibliography(joinpath(@__DIR__, "references.bib")), CodeBlocks()],
     draft=DRAFT_MODE,
 )
 
