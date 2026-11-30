@@ -69,5 +69,41 @@ using LuxTestUtils: check_approx
                 end
             end
         end
+
+        @testset "Stacked Recurrence" begin
+            model = Chain(
+                Recurrence(LSTMCell(4 => 4); return_sequence=true),
+                Recurrence(LSTMCell(4 => 4)),
+            )
+            ps, st = Lux.setup(rng, model)
+            ps_ra, st_ra = dev((ps, st))
+            x = rand(rng, Float32, 4, 16, 12)
+            x_ra = dev(x)
+
+            y_ra, _ = @jit model(x_ra, ps_ra, st_ra)
+            y, _ = model(x, ps, st)
+
+            @test Array(y_ra) ≈ y atol = 1.0e-2 rtol = 1.0e-2
+
+            hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
+            @test count("stablehlo.while", hlo) == 2
+        end
+
+        @testset "BidirectionalRNN" begin
+            model = BidirectionalRNN(LSTMCell(4 => 4))
+            ps, st = Lux.setup(rng, model)
+            ps_ra, st_ra = dev((ps, st))
+            x = rand(rng, Float32, 4, 16, 12)
+            x_ra = dev(x)
+
+            y_ra, _ = @jit model(x_ra, ps_ra, st_ra)
+            y, _ = model(x, ps, st)
+
+            @test Array(parent(y_ra)) ≈ stack(y) atol = 1.0e-2 rtol = 1.0e-2
+
+            hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
+            @test count("stablehlo.while", hlo) == 2
+            @test count("stablehlo.concatenate", hlo) <= 1
+        end
     end
 end
