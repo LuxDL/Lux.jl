@@ -28,15 +28,17 @@ exhaustive list of preferences that Lux.jl uses.
 
 ## Training with Reactant
 
-1. `precision_config` - Set this to `"auto"` to use select `HIGH` precision for CUDA and
-   `DEFAULT` precision for other backends. The choice made here can change across versions
+1. `precision_config` - Set this to `"auto"` to use select `HIGH` precision for
+   [CUDA](@extref CUDA :doc:`index`) and `DEFAULT` precision for other backends. The choice
+   made here can change across versions
    of Lux.jl and is generally recommended for best performance. Alternatively, you can set
    this to `"default"` to use `DEFAULT` precision or `"high"` to use `HIGH` precision or
    `"highest"` to use `HIGHEST` precision.
 
 ## [GPU-Aware MPI Support](@id gpu-aware-mpi-preferences)
 
-If you are using a custom MPI build that supports CUDA or ROCM, you can use the following
+If you are using a custom [MPI](@extref MPI :doc:`index`) build that supports
+[CUDA](@extref CUDA :doc:`index`) or ROCM, you can use the following
 preferences with [Preferences.jl](https://github.com/JuliaPackaging/Preferences.jl):
 
 1. `cuda_aware_mpi` - Set this to `true` if your MPI build is CUDA aware.
@@ -59,7 +61,8 @@ By default, both of these preferences are set to `false`.
 
 ## [Dispatch Doctor](@id dispatch-doctor-preference)
 
-1. `instability_check` - Preference controlling the dispatch doctor. See the documentation
+1. `instability_check` - Preference controlling the
+   [dispatch doctor](@extref DispatchDoctor :doc:`index`). See the documentation
    on [`Lux.set_dispatch_doctor_preferences!`](@ref) for more details. The preferences need
    to be set for `LuxCore` and `LuxLib` packages. Both of them default to `disable`.
    - Setting the `LuxCore` preference sets the check at the level of `LuxCore.apply`. This

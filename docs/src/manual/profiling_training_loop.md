@@ -2,10 +2,12 @@
 
 !!! warning "Only for Reactant"
 
-    This tutorial is applicable iff you are using `Reactant.jl` (`AutoEnzyme` with
-    `ReactantDevice`) for training.
+    This tutorial is applicable iff you are using
+    [`Reactant.jl`](@extref Reactant :doc:`index`)
+    ([`AutoEnzyme`](@extref ADTypes ADTypes.AutoEnzyme) with `ReactantDevice`) for training.
 
-To profile the training loop, wrap the training loop with `Reactant.with_profiler` and
+To profile the training loop, wrap the training loop with
+[`Reactant.with_profiler`](@extref Reactant Reactant.Profiler.with_profiler) and
 pass the path to the directory where the traces should be saved. Note that this will
 have some overhead and hence should be used only for debugging purposes.
 

@@ -1,9 +1,12 @@
 # GPU Management
 
-`Lux.jl` can handle multiple GPU backends. Currently, the following backends are supported:
+`Lux.jl` supports multiple GPU backends via `MLDataDevices.jl` (see also
+[Flux's MLDataDevices reference](@extref Flux :doc:`reference/data/mldatadevices`) and the
+[CUDA.jl installation guide](@extref CUDA :doc:`installation/overview`) for native CUDA
+setup):
 
 ```@example gpu_management
-# Important to load trigger packages
+# Load a trigger package such as LuxCUDA, AMDGPU, Metal, or oneAPI
 using Lux #, LuxCUDA, AMDGPU, Metal, oneAPI
 
 supported_gpu_backends()
@@ -11,15 +14,15 @@ supported_gpu_backends()
 
 !!! tip "GPU Support via Reactant"
 
-    If you are using Reactant, you can use the [`reactant_device`](@ref) function to
-    automatically select Reactant backend if available. Additionally to force Reactant to
-    use `gpu`, you can run `Reactant.set_default_backend("gpu")` (this is automatic).
+    With [Reactant.jl](@extref Reactant :doc:`index`), use [`reactant_device`](@ref) to
+    select the Reactant backend automatically (or call `Reactant.set_default_backend("gpu")`;
+    see [Reactant.jl configuration](@extref Reactant :doc:`introduction/configuration`)).
 
 !!! danger "AMD GPU Support"
 
-    For AMD GPUs, we **strongly recommend using Reactant** instead of native AMDGPU.jl.
-    Native AMDGPU.jl support is experimental with known limitations including deadlocks
-    in distributed training. Use `reactant_device()` with Reactant for better AMD GPU support.
+    For AMD GPUs, we **strongly recommend using Reactant** instead of native `AMDGPU.jl`.
+    Native `AMDGPU.jl` support is experimental and has known limitations including deadlocks
+    in distributed training.
 
 !!! danger "Metal Support"
 
@@ -27,9 +30,9 @@ supported_gpu_backends()
 
 ## Automatic Backend Management (Recommended Approach)
 
-Automatic Backend Management is done by two simple functions: `cpu_device` and `gpu_device`.
+Use [`cpu_device`](@ref) and [`gpu_device`](@ref) for backend-agnostic device placement:
 
-* [`cpu_device`](@ref): This is a simple function and just returns a `CPUDevice` object.
+* [`cpu_device`](@ref) returns a `CPUDevice`:
 
   ```@example gpu_management
   cdev = cpu_device()
@@ -37,16 +40,10 @@ Automatic Backend Management is done by two simple functions: `cpu_device` and `
   x_cpu = randn(Float32, 3, 2)
   ```
 
-* [`gpu_device`](@ref): This function performs automatic GPU device selection and returns
-  an object.
-
-  1. If no GPU is available, it returns a `CPUDevice` object.
-
-  2. If a LocalPreferences file is present, then the backend specified in the file is used.
-     To set a backend, use `Lux.gpu_backend!(<backend_name>)`. (a) If the trigger package
-     corresponding to the device is not loaded, then a warning is displayed. (b) If no
-     LocalPreferences file is present, then the first working GPU with loaded trigger
-     package is used.
+* [`gpu_device`](@ref) automatically selects a GPU backend (falling back to `CPUDevice` if
+  no working GPU with a loaded trigger package is available). To pin a specific backend via
+  `LocalPreferences.toml`, call `Lux.gpu_backend!(<backend_name>)` (warns if the trigger
+  package is not loaded):
 
   ```@example gpu_management
   gdev = gpu_device()
@@ -60,8 +57,8 @@ Automatic Backend Management is done by two simple functions: `cpu_device` and `
 
 ## Manual Backend Management
 
-Automatic Device Selection can be circumvented by directly using `CPUDevice` and
-`AbstractGPUDevice` objects.
+To bypass automatic selection, instantiate `CPUDevice` and `AbstractGPUDevice` subtypes
+directly:
 
 ```@example gpu_management
 cdev = cpu_device()

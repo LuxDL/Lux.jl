@@ -307,7 +307,7 @@ end
     BinaryFocalLoss(; gamma = 2, agg = mean, epsilon = nothing)
 
 Return the binary focal loss [lin2017focal](@cite). The model input, $\hat{y}$, is expected
-to be normalized (i.e. softmax output).
+to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output).
 
 For $\gamma = 0$ this is equivalent to [`BinaryCrossEntropyLoss`](@ref).
 
@@ -349,7 +349,7 @@ end
     )
 
 Return the cross entropy loss which is used in multi-class classification tasks. The input,
-$\hat{y}$, is expected to be normalized (i.e. `softmax` output) if `logits` is `false` or
+$\hat{y}$, is expected to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output) if `logits` is `false` or
 `Val(false)`.
 
 The loss is calculated as:
@@ -480,7 +480,7 @@ end
 
 Return the focal loss [lin2017focal](@cite) which can be used in classification tasks with
 highly imbalanced classes. It down-weights well-classified examples and focuses on hard
-examples. The input, $\hat{y}$, is expected to be normalized (i.e. `softmax` output).
+examples. The input, $\hat{y}$, is expected to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output).
 
 The modulating factor $\gamma$, controls the down-weighting strength. For $\gamma = 0$ this
 is equivalent to [`CrossEntropyLoss`](@ref).
@@ -794,7 +794,7 @@ true
 ## Special Note
 
 This function takes any of the
-[`LossFunctions.jl`](https://juliaml.github.io/LossFunctions.jl/stable/) public functions
+[`LossFunctions.jl`](@extref LossFunctions :doc:`index`) public functions
 into the Lux Losses API with efficient aggregation.
 """
 @concrete struct GenericLossFunction <: AbstractLossFunction

@@ -49,7 +49,7 @@ true
 
 !!! danger "ComponentArrays"
 
-    ComponentArrays doesn't allow sharing parameters. Converting the returned parameters
+    [ComponentArrays](@extref ComponentArrays :doc:`index`) doesn't allow sharing parameters. Converting the returned parameters
     to a ComponentArray will silently cause the parameter sharing to be undone.
 """
 function share_parameters(ps, sharing)
