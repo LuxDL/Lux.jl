@@ -44,7 +44,7 @@ function _recurrence_reactant(
                 st,
             )
         else
-            p = parent(res)
+            p = res isa Base.Slices ? parent(res) : stack(res)
             p_unbatched = ReactantCore.materialize_traced_array(
                 reshape(p, size(p, 1), size(p)[3:end]...)
             )

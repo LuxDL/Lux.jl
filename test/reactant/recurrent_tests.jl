@@ -1,7 +1,7 @@
 include("../shared_testsetup.jl")
 include("../reactant_testsetup.jl")
 
-using Reactant, Lux, Random
+using Reactant, Lux, Random, Logging
 using LuxTestUtils: check_approx
 
 @testset "Recurrent Layers" begin
@@ -113,15 +113,26 @@ using LuxTestUtils: check_approx
         end
 
         @testset "Unbatched feature vector sequences" begin
-            @testset for cell in (RNNCell, LSTMCell, GRUCell), rs in (false, true)
-                model = Recurrence(cell(4 => 3); return_sequence=rs)
+            @testset for cell in (
+                    RNNCell(4 => 3),
+                    LSTMCell(4 => 3),
+                    GRUCell(4 => 3),
+                    Lux.Experimental.DebugLayer(RNNCell(4 => 3); nan_check=:none),
+                ),
+                rs in (false, true)
+
+                model = Recurrence(cell; return_sequence=rs)
                 ps, st = Lux.setup(rng, model)
                 ps_ra, st_ra = dev((ps, st))
 
                 x_vec = [randn(rng, Float32, 4) for _ in 1:6]
                 x_vec_ra = dev.(x_vec)
-                y_cpu, _ = model(x_vec, ps, st)
-                y_ra, _ = @jit model(x_vec_ra, ps_ra, st_ra)
+                y_cpu, _ = Logging.with_logger(Logging.NullLogger()) do
+                    model(x_vec, ps, st)
+                end
+                y_ra, _ = Logging.with_logger(Logging.NullLogger()) do
+                    @jit model(x_vec_ra, ps_ra, st_ra)
+                end
                 if rs
                     @test Array(parent(y_ra)) ≈ stack(y_cpu) atol = 1.0e-3 rtol = 1.0e-3
                 else
@@ -130,8 +141,12 @@ using LuxTestUtils: check_approx
 
                 x_mat = randn(rng, Float32, 4, 6)
                 x_mat_ra = dev(x_mat)
-                ym_cpu, _ = model(x_mat, ps, st)
-                ym_ra, _ = @jit model(x_mat_ra, ps_ra, st_ra)
+                ym_cpu, _ = Logging.with_logger(Logging.NullLogger()) do
+                    model(x_mat, ps, st)
+                end
+                ym_ra, _ = Logging.with_logger(Logging.NullLogger()) do
+                    @jit model(x_mat_ra, ps_ra, st_ra)
+                end
                 if rs
                     @test Array(parent(ym_ra)) ≈ stack(ym_cpu) atol = 1.0e-3 rtol = 1.0e-3
                 else
