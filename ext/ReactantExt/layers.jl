@@ -182,7 +182,7 @@ _compatible_loop_value(a, b) = typeof(a) === typeof(b)
 function Lux.repeatedlayer(
     ::Lux.RepeatedLayer{N,True}, model, x::AnyTracedRArray, ps, st
 ) where {N}
-    n = Lux.known(N)
+    n = known(N)
     n <= 0 && return x, st
     n == 1 && return Lux.apply(model, (x, x), ps, st)
     y1, st1 = Lux.apply(model, (x, x), ps, st)
