@@ -62,9 +62,9 @@ automatically operate over a sequence of inputs.
 
 !!! warning "Relation to `Flux.Recur`"
 
-    This is completely distinct from `Flux.Recur`. It doesn't make the `cell` stateful,
+    This is completely distinct from [`Flux.Recur`](@extref Flux :doc:`guide/models/recurrence`). It doesn't make the `cell` stateful,
     rather allows operating on an entire sequence of inputs at once. See
-    [`StatefulRecurrentCell`](@ref) for functionality similar to `Flux.Recur`.
+    [`StatefulRecurrentCell`](@ref) for functionality similar to [`Flux.Recur`](@extref Flux :doc:`guide/models/recurrence`).
 
 ## Arguments
 

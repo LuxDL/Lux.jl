@@ -32,7 +32,7 @@ weights_cl = kaiming_normal(; gain=1.0)
 weights = weights_cl(2, 5)
 ```
 
-To generate weights directly on GPU, pass in a `CUDA.RNG`. For a complete list of supported
+To generate weights directly on GPU, pass in a [`CUDA.RNG`](@extref CUDA :doc:`lib/curand`). For a complete list of supported
 RNG types, see [Supported RNG Types](@ref Supported-RNG-Types-WeightInit).
 
 ```julia

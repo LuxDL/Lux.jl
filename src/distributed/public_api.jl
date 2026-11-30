@@ -32,9 +32,9 @@ initialize the backend with the given devices.
 
 Possible values for `backend` are:
 
-  - `MPIBackend`: MPI backend for distributed training. Requires `MPI.jl` to be installed.
-  - `NCCLBackend`: NCCL backend for CUDA distributed training. Requires `CUDA.jl`,
-    `MPI.jl`, and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA
+  - `MPIBackend`: MPI backend for distributed training. Requires [`MPI.jl`](@extref MPI :doc:`index`) to be installed.
+  - `NCCLBackend`: NCCL backend for CUDA distributed training. Requires [`CUDA.jl`](@extref CUDA :doc:`index`),
+    [`MPI.jl`](@extref MPI :doc:`index`), and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA
     communications.
 """
 function initialize(backend::Type{<:AbstractLuxDistributedBackend}; kwargs...)
@@ -50,9 +50,9 @@ function force_initialize end
 
 Get the distributed backend for the given backend type. Possible values are:
 
-  - `MPIBackend`: MPI backend for distributed training. Requires `MPI.jl` to be installed.
-  - `NCCLBackend`: NCCL backend for CUDA distributed training. Requires `CUDA.jl`,
-    `MPI.jl`, and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA
+  - `MPIBackend`: MPI backend for distributed training. Requires [`MPI.jl`](@extref MPI :doc:`index`) to be installed.
+  - `NCCLBackend`: NCCL backend for CUDA distributed training. Requires [`CUDA.jl`](@extref CUDA :doc:`index`),
+    [`MPI.jl`](@extref MPI :doc:`index`), and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA
     communications.
 
 !!! danger
@@ -229,13 +229,13 @@ end
 """
     DistributedDataContainer(backend::AbstractLuxDistributedBackend, data)
 
-`data` must be compatible with `MLUtils` interface. The returned container is compatible
+`data` must be compatible with [`MLUtils`](@extref MLUtils :doc:`index`) interface. The returned container is compatible
 with `MLUtils` interface and is used to partition the dataset across the available
 processes.
 
 !!! danger "Load `MLUtils.jl`"
 
-    `MLUtils.jl` must be installed and loaded before using this.
+    [`MLUtils.jl`](@extref MLUtils :doc:`index`) must be installed and loaded before using this.
 """
 @concrete struct DistributedDataContainer
     data
@@ -265,7 +265,7 @@ averages the gradients across the processes using Allreduce.
 
 ## Arguments
 
-  - `optimizer`: An Optimizer compatible with the Optimisers.jl package
+  - `optimizer`: An Optimizer compatible with the [`Optimisers.jl`](@extref Optimisers :doc:`index`) package
 """
 @concrete struct DistributedOptimizer <: Optimisers.AbstractRule
     backend <: AbstractLuxDistributedBackend

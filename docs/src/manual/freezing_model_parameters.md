@@ -4,13 +4,14 @@
 
     API for freezing parameters should be considered experimental at this point.
 
-In this manual entry, we will go over how to freeze certain parameters in a model.
+This guide shows how to freeze parameters in Lux models using [`Lux.Experimental.freeze`](@ref)
+and [`Lux.Experimental.layer_map`](@ref) (for optimizer-level freezing via `Optimisers.freeze`,
+see [Optimisers.jl frozen parameters](@extref Optimisers Frozen-Parameters)).
 
 ## Freezing Layers of a Particular Kind
 
-To freeze a particular kind of layer, let's say [`Dense`](@ref) in the following example.
-We can use [`Lux.Experimental.layer_map`](@ref) and freeze layers if they are of type
-`Dense`.
+To freeze all layers of a given type (e.g., [`Dense`](@ref)), pass a callback to
+[`Lux.Experimental.layer_map`](@ref):
 
 ```@example freezing_model_parameters
 using Lux, Random, Functors
@@ -37,9 +38,9 @@ model_frozen(x, ps_frozen, st_frozen)
 
 ## Freezing by Layer Name
 
-When the function in `layer_map` is called, the 4th argument is the name of the layer.
-For example, if you want to freeze the 1st layer inside the inner Chain. The name for this
-would be `layer_2.layer_1`.
+The 4th argument passed to the `layer_map` callback is a [`Functors.KeyPath`](@extref)
+representing the layer path (see [Functors `KeyPath`](@extref Functors KeyPath)). For
+example, the 1st layer inside the inner `Chain` has path `KeyPath(:layer_2, :layer_1)`:
 
 :::code-group
 

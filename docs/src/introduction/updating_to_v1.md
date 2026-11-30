@@ -14,8 +14,9 @@ list out some new exciting features that were added as part of this release.
 
 ### New Major Features
 
-- Dense layers now support CUDA backend for Enzyme (starting `v1.1`). Wider support for
-  other operations with Enzyme + CUDA is being actively worked on.
+- Dense layers now support [CUDA](@extref CUDA :doc:`index`) backend for
+  [Enzyme](@extref Enzyme :doc:`index`) (starting `v1.1`). Wider support for other
+  operations with Enzyme + CUDA is being actively worked on.
 
 ## `LuxCore.jl`
 
@@ -39,7 +40,7 @@ list out some new exciting features that were added as part of this release.
     see a difference, but if `Lux.jl` isn't loaded, this function has error.)
     - Internally this uses a `NilArray` that is able to compute sizes without actually
       running the computation.
-- `Functors` and `Setfield` have been made into optional dependencies. Certain `LuxCore`
+- [`Functors`](@extref Functors :doc:`index`) and `Setfield` have been made into optional dependencies. Certain `LuxCore`
   functionality that rely on these functions, will throw an error if these packages are not
   loaded.
 
@@ -77,14 +78,15 @@ abstraction.
 ### New Major Features
 
 - [`DeviceIterator`](@ref) provides a generalization of `CUDA.CuIterator` and works for all
-  backends and more data types (using `Functors.jl`). `MLUtils.DataLoader |> gdev` now
-  returns a `DeviceIterator` instead of being a no-op.
+  backends and more data types (using [`Functors.jl`](@extref Functors :doc:`index`)).
+  [`MLUtils.DataLoader`](@extref MLUtils MLUtils.DataLoader) `|> gdev` now returns a
+  `DeviceIterator` instead of being a no-op.
 
 ## `Lux.jl`
 
 ### Breaking Changes (Removed Functionality)
 
-- Direct reexport of `NNlib` has been removed. We reexport selected functionality from
+- Direct reexport of [`NNlib`](@extref NNlib :doc:`index`) has been removed. We reexport selected functionality from
   `NNlib`. Direactly load `NNlib` if you need to use the other functions.
 - Flattening of [`Chain`](@ref) layers has been removed, and the corresponding
   `disable_optimizations` kwarg has been removed.
@@ -114,7 +116,8 @@ abstraction.
 - `st_fixed_path` kwarg has been removed from [`Lux.StatefulLuxLayer`](@ref), instead use it
   as `StatefulLuxLayer{st_fixed_path}(...)`.
 - Strings as inputs to [`Lux.Experimental.layer_map`](@ref) and
-  [`Lux.Experimental.@debug_mode`](@ref) are removed, use `Functors.KeyPath` instead.
+  [`Lux.Experimental.@debug_mode`](@ref) are removed, use
+  [`Functors.KeyPath`](@extref Functors Functors.KeyPath) instead.
 - `CrossCor` has been removed. Use `Conv(args...; kwargs..., cross_correlation=true)`
   instead.
 

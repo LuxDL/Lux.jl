@@ -74,6 +74,8 @@ y, st_new = layer(x, ps, st)
 
 ### Using the Flux Interface
 
+Wrap the layer in [`StatefulLuxLayer`](@ref) to expose a standard Flux-compatible callable:
+
 ```@example flux_lux_interop
 using Flux, LuxCore, Random
 
@@ -99,18 +101,18 @@ loss, grads = Flux.withgradient(loss_fn, flux_model, x, y_target)
 opt_state, flux_model = Optimisers.update(opt_state, flux_model, grads[1])
 ```
 
+From here, `flux_model` can be trained with standard Flux and Optimisers workflows; see
+[Flux's training guide](@extref Flux :doc:`guide/training/training`),
+[Flux gradients](@extref Flux :doc:`reference/training/gradients`), and
+[Optimisers optimisation rules](@extref Optimisers Optimisation-Rules).
+
 ## Best Practices
 
 1. **Use LuxCore for core definitions**: Depend on `LuxCore.jl` rather than full `Lux.jl` to minimize dependencies.
-
-2. **Lazy loading**: Use package extensions to avoid loading Flux unless needed.
+2. **Lazy loading**: Use package extensions to avoid loading `Flux.jl` unless needed.
 
 ## Common Gotchas
 
 1. **Mutable state in layer structs**: Remember that Lux layers should not contain mutable state. Put mutable objects in the state, not the layer.
-
 2. **Parameter sharing**: Be careful with parameter sharing when converting between interfaces.
-
-3. **Extension loading**: Users need to load Flux explicitly to access the Flux interface, even if your package supports it.
-
-By following this pattern, you can provide excellent support for both Flux and Lux users while maintaining clean, maintainable code.
+3. **Extension loading**: Users need to load `Flux.jl` explicitly to access the Flux interface, even if your package supports it.

@@ -23,7 +23,7 @@ for (fname, ftype) in zip((:f16, :f32, :f64), (Float16, Float32, Float64))
             $($fname)(m)
 
         Converts the `eltype` of `m` *floating point* values to `$($ftype)`.
-        To avoid recursion into structs mark them with `Functors.@leaf`.
+        To avoid recursion into structs mark them with [`Functors.@leaf`](@extref).
         """
         $(fname)(m) = (LuxEltypeAdaptor{$(ftype)}())(m)
     end
@@ -34,7 +34,7 @@ end
         bf16(m)
 
     Converts the `eltype` of `m` *floating point* values to `BFloat16`.
-    To avoid recursion into structs mark them with `Functors.@leaf`.
+    To avoid recursion into structs mark them with [`Functors.@leaf`](@extref).
 
     !!! warning
 
@@ -43,7 +43,7 @@ end
     !!! tip "Support for `BFloat16`"
 
         Most Lux operations aren't optimized for `BFloat16` yet. Instead this is meant to be
-        used together with `Reactant.@compile`.
+        used together with [`Reactant.@compile`](@extref Reactant.Compiler.@compile).
     """
 
     bf16(m) = (LuxEltypeAdaptor{Core.BFloat16}())(m)

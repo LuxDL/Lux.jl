@@ -21,7 +21,7 @@ or [TensorFlow Hub](https://tensorflow.org/hub). Refer to the
 
 !!! warning "Load `Reactant.jl` before using this function"
 
-    This function requires `Reactant.jl` to be loaded (`using Reactant`). Exporting is
+    This function requires [`Reactant.jl`](@extref Reactant :doc:`index`) to be loaded (`using Reactant`). Exporting is
     implemented natively in Julia and does not require `PythonCall.jl` or Python
     `tensorflow` (on `Reactant` versions prior to `v0.2.305`, `PythonCall.jl` with Python
     `tensorflow` was also required).

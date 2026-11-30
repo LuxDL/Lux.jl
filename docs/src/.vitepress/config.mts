@@ -211,11 +211,6 @@ export default defineConfig({
             text: "NN Primitives",
             items: [
               { text: "LuxLib", link: "/api/NN_Primitives/LuxLib" },
-              { text: "NNlib", link: "/api/NN_Primitives/NNlib" },
-              {
-                text: "Activation Functions",
-                link: "/api/NN_Primitives/ActivationFunctions",
-              },
             ],
           },
           {
@@ -506,11 +501,6 @@ export default defineConfig({
             collapsed: false,
             items: [
               { text: "LuxLib", link: "/api/NN_Primitives/LuxLib" },
-              { text: "NNlib", link: "/api/NN_Primitives/NNlib" },
-              {
-                text: "Activation Functions",
-                link: "/api/NN_Primitives/ActivationFunctions",
-              },
             ],
           },
           {
