@@ -99,3 +99,17 @@ function (b::Lux.BidirectionalRNN)(
     out = _merge_bidirectional_slices(b.model.connection, fwd_out, bwd_out)
     return out, st_new
 end
+
+# Container Layers
+function Lux.repeatedlayer(
+    ::Lux.RepeatedLayer{N,True}, model, x::AnyTracedRArray, ps, st
+) where {N}
+    n = Lux.known(N)
+    n <= 0 && return x, st
+    n == 1 && return Lux.apply(model, (x, x), ps, st)
+    y = copy(x)
+    @trace for _ in 1:n
+        y, st = Lux.apply(model, (y, x), ps, st)
+    end
+    return y, st
+end
