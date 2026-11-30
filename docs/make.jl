@@ -1,8 +1,10 @@
-using Documenter, DocumenterVitepress, DocumenterCitations
+using Documenter, DocumenterVitepress, DocumenterCitations, DocumenterCodeBlocks
 using Lux, LuxCore, LuxLib, WeightInitializers, NNlib
 using LuxTestUtils, MLDataDevices
 
 using Optimisers # for some docstrings
+
+include("codeblocks_vitepress.jl")
 
 const DRAFT_MODE = parse(Bool, get(ENV, "LUX_DOCS_DRAFT_BUILD", "false"))
 if DRAFT_MODE
@@ -37,7 +39,7 @@ makedocs(;
         devurl="dev",
         deploy_url="https://lux.csail.mit.edu",
     ),
-    plugins=[CitationBibliography(joinpath(@__DIR__, "references.bib"))],
+    plugins=[CitationBibliography(joinpath(@__DIR__, "references.bib")), CodeBlocks()],
     draft=DRAFT_MODE,
 )
 
