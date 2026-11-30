@@ -5,10 +5,10 @@ function _recurrence_reactant_unrolled(
     N = size(x, d)
     front_idxs = ntuple(Returns(Colon()), d - 1)
     back_idxs = ntuple(Returns(Colon()), ndims(x) - d)
-    (out, carry), st = Lux.apply(r.cell, x[front_idxs..., 1, back_idxs...], ps, st)
+    (out, carry), st = LuxCore.apply(r.cell, x[front_idxs..., 1, back_idxs...], ps, st)
     if r.return_sequence isa False
         for i in 2:N
-            (out, carry), st = Lux.apply(
+            (out, carry), st = LuxCore.apply(
                 r.cell, (x[front_idxs..., i, back_idxs...], carry), ps, st
             )
         end
@@ -17,7 +17,7 @@ function _recurrence_reactant_unrolled(
         outs = Vector{typeof(out)}(undef, N)
         outs[1] = out
         for i in 2:N
-            (out, carry), st = Lux.apply(
+            (out, carry), st = LuxCore.apply(
                 r.cell, (x[front_idxs..., i, back_idxs...], carry), ps, st
             )
             outs[i] = out
@@ -158,8 +158,10 @@ function (b::Lux.BidirectionalRNN)(
     st::NamedTuple,
 )
     layers = b.model.layers
-    fwd_out, st_fwd = Lux.apply(layers.forward_rnn, x, ps.forward_rnn, st.forward_rnn)
-    bwd_out, st_bwd = Lux.apply(layers.backward_rnn, x, ps.backward_rnn, st.backward_rnn)
+    fwd_out, st_fwd = LuxCore.apply(layers.forward_rnn, x, ps.forward_rnn, st.forward_rnn)
+    bwd_out, st_bwd = LuxCore.apply(
+        layers.backward_rnn, x, ps.backward_rnn, st.backward_rnn
+    )
     st_new = (; forward_rnn=st_fwd, backward_rnn=st_bwd)
     out = _merge_bidirectional_slices(b.model.connection, fwd_out, bwd_out)
     return out, st_new
@@ -184,18 +186,18 @@ function Lux.repeatedlayer(
 ) where {N}
     n = known(N)
     n <= 0 && return x, st
-    n == 1 && return Lux.apply(model, (x, x), ps, st)
-    y1, st1 = Lux.apply(model, (x, x), ps, st)
+    n == 1 && return LuxCore.apply(model, (x, x), ps, st)
+    y1, st1 = LuxCore.apply(model, (x, x), ps, st)
     if _compatible_loop_value(y1, x) && _compatible_loop_value(st1, st)
         y = copy(x)
         @trace for _ in 1:n
-            y, st = Lux.apply(model, (y, x), ps, st)
+            y, st = LuxCore.apply(model, (y, x), ps, st)
         end
         return y, st
     end
     y, st = y1, st1
     for _ in 2:n
-        y, st = Lux.apply(model, (y, x), ps, st)
+        y, st = LuxCore.apply(model, (y, x), ps, st)
     end
     return y, st
 end
