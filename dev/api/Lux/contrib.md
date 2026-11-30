@@ -76,7 +76,7 @@ For detailed usage example look at the [manual page](/manual/freezing_model_para
 
 ## Map over Layer {#Map-over-Layer}
 
-Map the function `f` over the model `l`, with the parameters `ps` and states `st`. This is different from `Functors.fmap` since it zips the layers, parameters, and states and invokes the function on all of them together.
+Map the function `f` over the model `l`, with the parameters `ps` and states `st`. This is different from [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap) since it zips the layers, parameters, and states and invokes the function on all of them together.
 
 ::: tip KeyPath provided to the function
 
@@ -86,7 +86,7 @@ The `KeyPath` depths on the structure of the parameters and states. This is of c
 
 **Call Signature for `f`**
 
-* Must take 4 inputs – `AbstractLuxLayer`, Corresponding Parameters, Corresponding States, and the `Functors.KeyPath` to the layer.
+* Must take 4 inputs – `AbstractLuxLayer`, Corresponding Parameters, Corresponding States, and the [`Functors.KeyPath`](https://fluxml.ai/Functors.jl/stable/api/#Functors.KeyPath) to the layer.
 
 * Must return a tuple of 3 elements – `AbstractLuxLayer`, new parameters and the new states.
 
@@ -164,7 +164,7 @@ Updated Parameters having the same structure as `ps`.
 
 ::: danger ComponentArrays
 
-ComponentArrays doesn't allow sharing parameters. Converting the returned parameters to a ComponentArray will silently cause the parameter sharing to be undone.
+[ComponentArrays](https://sciml.github.io/ComponentArrays.jl/stable/) doesn't allow sharing parameters. Converting the returned parameters to a ComponentArray will silently cause the parameter sharing to be undone.
 
 :::
 

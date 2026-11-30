@@ -14,6 +14,8 @@ Implements utilities for testing **gradient correctness** and **dynamic dispatch
 
 ## Testing using JET.jl {#Testing-using-JET.jl}
 
+Utilities for static analysis and dynamic dispatch testing with [`JET.jl`](https://aviatesk.github.io/JET.jl/stable/).
+
 Run JET tests on the function `f` with the arguments `args...`. If `JET.jl` fails to compile, then the macro will be a no-op.
 
 **Keyword Arguments**

@@ -18,7 +18,7 @@ Training State containing:
 
 * `states`: Non-trainable Variables of the `model`.
 
-* `optimizer`: Optimizer from `Optimisers.jl`.
+* `optimizer`: Optimizer from [`Optimisers.jl`](https://fluxml.ai/Optimisers.jl/stable/).
 
 * `optimizer_state`: Optimizer State.
 
@@ -34,7 +34,7 @@ Internal fields:
 
 ::: warning Warning
 
-Constructing this object directly shouldn't be considered a stable API. Use the version with the Optimisers API.
+Constructing this object directly shouldn't be considered a stable API. Use the version with the [Optimisers](https://fluxml.ai/Optimisers.jl/stable/) API.
 
 :::
 
@@ -50,7 +50,7 @@ Constructor for [`TrainState`](/api/Lux/utilities#Lux.Training.TrainState).
 
 * `model`: `Lux` model.
 
-* `optimizer`: Optimizer from `Optimisers.jl`.
+* `optimizer`: Optimizer from [`Optimisers.jl`](https://fluxml.ai/Optimisers.jl/stable/).
 
 **Returns**
 
@@ -62,18 +62,18 @@ Compute the gradients of the objective function wrt parameters stored in `ts`.
 
 **Backends & AD Packages**
 
-| Supported Backends           | Packages Needed  |
-|:---------------------------- |:---------------- |
-| `AutoZygote`                 | `Zygote.jl`      |
-| `AutoReverseDiff(; compile)` | `ReverseDiff.jl` |
-| `AutoTracker`                | `Tracker.jl`     |
-| `AutoEnzyme`                 | `Enzyme.jl`      |
-| `AutoForwardDiff`            |                  |
-| `AutoMooncake`               | `Mooncake.jl`    |
+| Supported Backends                                                                      | Packages Needed                                     |
+|:--------------------------------------------------------------------------------------- |:--------------------------------------------------- |
+| [`AutoZygote`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoZygote)           | [`Zygote.jl`](https://fluxml.ai/Zygote.jl/stable/)  |
+| `AutoReverseDiff(; compile)`                                                            | `ReverseDiff.jl`                                    |
+| `AutoTracker`                                                                           | `Tracker.jl`                                        |
+| [`AutoEnzyme`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoEnzyme)           | [`Enzyme.jl`](https://enzyme.mit.edu/julia/stable/) |
+| [`AutoForwardDiff`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoForwardDiff) |                                                     |
+| `AutoMooncake`                                                                          | `Mooncake.jl`                                       |
 
 **Arguments**
 
-* `ad`: Backend (from [ADTypes.jl](https://github.com/SciML/ADTypes.jl)) used to compute the gradients.
+* `ad`: Backend (from [ADTypes.jl](https://sciml.github.io/ADTypes.jl/stable/)) used to compute the gradients.
 
 * `objective_function`: Objective function. The function must take 4 inputs – model, parameters, states and data. The function must return 3 values – loss, updated_state, and any computed statistics.
 
@@ -85,7 +85,7 @@ Compute the gradients of the objective function wrt parameters stored in `ts`.
 
 * `sync`: If `true`, then the compiled reactant function is compiled with `sync=true`. Typically reactant functions are asynchronous, which means if used with profiling or for timing, the timing will be inaccurate. Setting `sync=true` will ensure that the function will finish execution before this function returns. This is only used for Reactant Backend.
 
-* `compile_options`: Compile options for the reactant function. See `Reactant.CompileOptions` for more details. This is only used for Reactant Backend.
+* `compile_options`: Compile options for the reactant function. See [`Reactant.CompileOptions`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.CompileOptions) for more details. This is only used for Reactant Backend.
 
 **Return**
 
@@ -103,7 +103,7 @@ A 4-Tuple containing:
 
 * `AutoReverseDiff(; compile=true)` is not supported for Lux models with non-empty state `st`. Additionally the returned stats must be empty (`NamedTuple()`). We catch these issues in most cases and throw an error.
 
-* AutoForwardDiff only works with parameters that are AbstractArrays (e.g. ps=ComponentVector(ps))
+* [`AutoForwardDiff`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoForwardDiff) only works with parameters that are AbstractArrays (e.g. `ps=ComponentVector(ps)` from [`ComponentArrays`](https://sciml.github.io/ComponentArrays.jl/stable/))
 
 ::: danger Aliased Gradients
 
@@ -151,7 +151,7 @@ In most cases you should use [`single_train_step!`](/api/Lux/utilities#Lux.Train
 
 * `sync`: If `true`, then the compiled reactant function is compiled with `sync=true`. Typically reactant functions are asynchronous, which means if used with profiling or for timing, the timing will be inaccurate. Setting `sync=true` will ensure that the function will finish execution before this function returns. This is only used for Reactant Backend.
 
-* `compile_options`: Compile options for the reactant function. See `Reactant.CompileOptions` for more details. This is only used for Reactant Backend.
+* `compile_options`: Compile options for the reactant function. See [`Reactant.CompileOptions`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.CompileOptions) for more details. This is only used for Reactant Backend.
 
 **Return**
 
@@ -167,7 +167,7 @@ Perform a single training step. Computes the gradients using [`compute_gradients
 
 * `sync`: If `true`, then the compiled reactant function is compiled with `sync=true`. Typically reactant functions are asynchronous, which means if used with profiling or for timing, the timing will be inaccurate. Setting `sync=true` will ensure that the function will finish execution before this function returns. This is only used for Reactant Backend.
 
-* `compile_options`: Compile options for the reactant function. See `Reactant.CompileOptions` for more details. This is only used for Reactant Backend.
+* `compile_options`: Compile options for the reactant function. See [`Reactant.CompileOptions`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.CompileOptions) for more details. This is only used for Reactant Backend.
 
 **Return**
 
@@ -185,7 +185,7 @@ Loss Functions Objects take 2 forms of inputs:
 
 ::: warning Warning
 
-When using ChainRules.jl compatible AD (like Zygote), we only compute the gradients wrt the inputs and drop any gradients wrt the targets.
+When using [`ChainRules.jl`](https://juliadiff.org/ChainRulesCore.jl/stable/index.html) compatible AD (like [`Zygote`](https://fluxml.ai/Zygote.jl/stable/)), we only compute the gradients wrt the inputs and drop any gradients wrt the targets.
 
 :::
 
@@ -221,7 +221,7 @@ where $\alpha$ is the value of `label_smoothing`.
 
 source
 
-Return the binary focal loss \[[5](/references#lin2017focal)]. The model input, $\hat{y}$, is expected to be normalized (i.e. softmax output).
+Return the binary focal loss \[[5](/references#lin2017focal)]. The model input, $\hat{y}$, is expected to be normalized (i.e. [`softmax`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.softmax) output).
 
 For $\gamma = 0$ this is equivalent to [`BinaryCrossEntropyLoss`](/api/Lux/utilities#Lux.BinaryCrossEntropyLoss).
 
@@ -229,7 +229,7 @@ For $\gamma = 0$ this is equivalent to [`BinaryCrossEntropyLoss`](/api/Lux/utili
 
 source
 
-Return the cross entropy loss which is used in multi-class classification tasks. The input, $\hat{y}$, is expected to be normalized (i.e. `softmax` output) if `logits` is `false` or `Val(false)`.
+Return the cross entropy loss which is used in multi-class classification tasks. The input, $\hat{y}$, is expected to be normalized (i.e. [`softmax`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.softmax) output) if `logits` is `false` or `Val(false)`.
 
 The loss is calculated as:
 
@@ -257,7 +257,7 @@ where $\alpha$ is the smoothing factor (`smooth`).
 
 source
 
-Return the focal loss \[[5](/references#lin2017focal)] which can be used in classification tasks with highly imbalanced classes. It down-weights well-classified examples and focuses on hard examples. The input, $\hat{y}$, is expected to be normalized (i.e. `softmax` output).
+Return the focal loss \[[5](/references#lin2017focal)] which can be used in classification tasks with highly imbalanced classes. It down-weights well-classified examples and focuses on hard examples. The input, $\hat{y}$, is expected to be normalized (i.e. [`softmax`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.softmax) output).
 
 The modulating factor $\gamma$, controls the down-weighting strength. For $\gamma = 0$ this is equivalent to [`CrossEntropyLoss`](/api/Lux/utilities#Lux.CrossEntropyLoss).
 
@@ -398,7 +398,7 @@ Similar to `fmap(f, args...)` but with restricted support for the notion of "lea
 
 ::: warning Deprecation Warning
 
-Starting Lux v1.3.0, this function is deprecated in favor of `Functors.fmap`. Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
+Starting Lux v1.3.0, this function is deprecated in favor of [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap). Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
 
 :::
 
@@ -412,11 +412,11 @@ For the following types it directly defines recursion rules:
 
 3. `Number/Val/Nothing`: We directly apply `f`.
 
-4. For all other types, we recurse on the fields using `Functors.fmap`.
+4. For all other types, we recurse on the fields using [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap).
 
 ::: tip Note
 
-In most cases, users should gravitate towards `Functors.fmap` if it is being used outside of hot loops. Even for other cases, it is always recommended to verify the correctness of this implementation for specific usecases.
+In most cases, users should gravitate towards [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap) if it is being used outside of hot loops. Even for other cases, it is always recommended to verify the correctness of this implementation for specific usecases.
 
 :::
 
@@ -428,7 +428,7 @@ Any leaves of `x` that are arrays and allow in-place addition will be modified i
 
 ::: warning Deprecation Warning
 
-Starting Lux v1.3.0, this function is deprecated in favor of `Functors.fmap`. Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
+Starting Lux v1.3.0, this function is deprecated in favor of [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap). Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
 
 :::
 
@@ -438,7 +438,7 @@ Recursively copy the leaves of two nested structures `x` and `y`. In Functor lan
 
 ::: warning Deprecation Warning
 
-Starting Lux v1.3.0, this function is deprecated in favor of `Functors.fmap`. Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
+Starting Lux v1.3.0, this function is deprecated in favor of [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap). Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
 
 :::
 
@@ -458,7 +458,7 @@ See also [`Lux.recursive_make_zero!!`](/api/Lux/utilities#Lux.recursive_make_zer
 
 ::: warning Deprecation Warning
 
-Starting Lux v1.3.0, this function is deprecated in favor of `Functors.fmap`. Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
+Starting Lux v1.3.0, this function is deprecated in favor of [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap). Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
 
 :::
 
@@ -470,7 +470,7 @@ See also [`Lux.recursive_make_zero`](/api/Lux/utilities#Lux.recursive_make_zero)
 
 ::: warning Deprecation Warning
 
-Starting Lux v1.3.0, this function is deprecated in favor of `Functors.fmap`. Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
+Starting Lux v1.3.0, this function is deprecated in favor of [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap). Functors v0.5 made significant strides towards improving the performance of `fmap` and hence this function has been deprecated. Users are encouraged to use `Functors.fmap` instead.
 
 :::
 
@@ -480,19 +480,19 @@ source
 
 By default, Lux uses Float32 for all parameters and states. To update the precision simply pass the parameters / states / arrays into one of the following functions.
 
-Converts the `eltype` of `m` *floating point* values to `Float16`. To avoid recursion into structs mark them with `Functors.@leaf`.
+Converts the `eltype` of `m` *floating point* values to `Float16`. To avoid recursion into structs mark them with [`Functors.@leaf`](https://fluxml.ai/Functors.jl/stable/api/#Functors.%40leaf).
 
 source
 
-Converts the `eltype` of `m` *floating point* values to `Float32`. To avoid recursion into structs mark them with `Functors.@leaf`.
+Converts the `eltype` of `m` *floating point* values to `Float32`. To avoid recursion into structs mark them with [`Functors.@leaf`](https://fluxml.ai/Functors.jl/stable/api/#Functors.%40leaf).
 
 source
 
-Converts the `eltype` of `m` *floating point* values to `Float64`. To avoid recursion into structs mark them with `Functors.@leaf`.
+Converts the `eltype` of `m` *floating point* values to `Float64`. To avoid recursion into structs mark them with [`Functors.@leaf`](https://fluxml.ai/Functors.jl/stable/api/#Functors.%40leaf).
 
 source
 
-Converts the `eltype` of `m` *floating point* values to `BFloat16`. To avoid recursion into structs mark them with `Functors.@leaf`.
+Converts the `eltype` of `m` *floating point* values to `BFloat16`. To avoid recursion into structs mark them with [`Functors.@leaf`](https://fluxml.ai/Functors.jl/stable/api/#Functors.%40leaf).
 
 ::: warning Warning
 
@@ -502,7 +502,7 @@ Converts the `eltype` of `m` *floating point* values to `BFloat16`. To avoid rec
 
 ::: tip Support for `BFloat16`
 
-Most Lux operations aren't optimized for `BFloat16` yet. Instead this is meant to be used together with `Reactant.@compile`.
+Most Lux operations aren't optimized for `BFloat16` yet. Instead this is meant to be used together with [`Reactant.@compile`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.Compiler.%40compile).
 
 :::
 

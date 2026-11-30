@@ -322,7 +322,7 @@ Frameworks like [`Pytorch`](https://pytorch.org/docs/stable/generated/torch.nn.C
 
   * the singleton `SamePad()`, to calculate padding such that `size(output,d) == size(x,d) / stride` (possibly rounded) for each spatial dimension.
 
-  * Periodic padding can achieved by pre-empting the layer with a `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))`
+  * Periodic padding can achieved by pre-empting the layer with a `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))` (see [`NNlib.pad_circular`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.pad_circular))
 
 * `groups`: Expected to be an `Int`. It specifies the number of groups to divide a           convolution into (set `groups = in_chs` for Depthwise Convolutions). `in_chs`           and `out_chs` must be divisible by `groups`.
 
@@ -938,7 +938,7 @@ Wraps a recurrent cell (like [`RNNCell`](/api/Lux/layers#Lux.RNNCell), [`LSTMCel
 
 ::: warning Relation to `Flux.Recur`
 
-This is completely distinct from `Flux.Recur`. It doesn't make the `cell` stateful, rather allows operating on an entire sequence of inputs at once. See [`StatefulRecurrentCell`](/api/Lux/layers#Lux.StatefulRecurrentCell) for functionality similar to `Flux.Recur`.
+This is completely distinct from [`Flux.Recur`](https://fluxml.ai/Flux.jl/stable/guide/models/recurrence/). It doesn't make the `cell` stateful, rather allows operating on an entire sequence of inputs at once. See [`StatefulRecurrentCell`](/api/Lux/layers#Lux.StatefulRecurrentCell) for functionality similar to [`Flux.Recur`](https://fluxml.ai/Flux.jl/stable/guide/models/recurrence/).
 
 :::
 
@@ -1826,7 +1826,7 @@ source
 
 Pixel shuffling layer with upscale factor `r`. Usually used for generating higher resolution images while upscaling them.
 
-See `NNlib.pixel_shuffle` for more details.
+See [`NNlib.pixel_shuffle`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.pixel_shuffle) for more details.
 
 **Arguments**
 
@@ -1864,11 +1864,11 @@ Exactly one of two keywords must be specified:
 
 Currently supported upsampling `mode`s and corresponding NNlib's methods are:
 
-* `:nearest` -> `NNlib.upsample_nearest`
+* `:nearest` -> [`NNlib.upsample_nearest`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_nearest)
 
-* `:bilinear` -> `NNlib.upsample_bilinear`
+* `:bilinear` -> [`NNlib.upsample_bilinear`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_bilinear)
 
-* `:trilinear` -> `NNlib.upsample_trilinear`
+* `:trilinear` -> [`NNlib.upsample_trilinear`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_trilinear)
 
 **Extended Help**
 

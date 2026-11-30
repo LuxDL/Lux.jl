@@ -22,7 +22,7 @@ DDP Training using `Lux.DistributedUtils` is a spiritual successor to [FluxMPI.j
 
 * Next synchronize the parameters and states of the model. This is done by calling [`DistributedUtils.synchronize!!`](/api/Lux/distributed_utils#Lux.DistributedUtils.synchronize!!) with the backend and the respective input.
 
-* To split the data uniformly across the processes use [`DistributedUtils.DistributedDataContainer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedDataContainer). Alternatively, one can manually split the data. For the provided container to work [`MLUtils.jl`](https://github.com/JuliaML/MLUtils.jl) must be installed and loaded.
+* To split the data uniformly across the processes use [`DistributedUtils.DistributedDataContainer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedDataContainer). Alternatively, one can manually split the data. For the provided container to work [`MLUtils.jl`](https://juliaml.github.io/MLUtils.jl/stable/) must be installed and loaded.
 
 * Wrap the optimizer in [`DistributedUtils.DistributedOptimizer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedOptimizer) to ensure that the optimizer is correctly synchronized across all processes before parameter updates. After initializing the state of the optimizer, synchronize the state across all processes.
 
@@ -30,34 +30,26 @@ DDP Training using `Lux.DistributedUtils` is a spiritual successor to [FluxMPI.j
 
 ## Migration Guide from `FluxMPI.jl` {#Migration-Guide-from-FluxMPI.jl}
 
-Let's compare the changes we need to make wrt the [FluxMPI.jl integration guide](https://avik-pal.github.io/FluxMPI.jl/dev/guide/).
+Comparing with the [FluxMPI.jl integration guide](https://avik-pal.github.io/FluxMPI.jl/dev/guide/):
 
-1. `FluxMPI.Init` is now [`DistributedUtils.initialize`](/api/Lux/distributed_utils#Lux.DistributedUtils.initialize).
-
-2. `FluxMPI.synchronize!(x)` needs to be changed to `x_new = DistributedUtils.synchronize!!(backend, x)`.
-
-3. [`DistributedUtils.DistributedDataContainer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedDataContainer), [`DistributedUtils.local_rank`](/api/Lux/distributed_utils#Lux.DistributedUtils.local_rank), and [`DistributedUtils.DistributedOptimizer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedOptimizer) need `backend` as  the first input.
-
-And that's pretty much it!
-
-### Removed Functionality {#Removed-Functionality}
-
-1. `FluxMPI.allreduce_gradients` no longer exists. Previously this was needed when CUDA communication was flaky, with `NCCL.jl` this is no longer the case.
-
-2. `FluxMPIFluxModel` has been removed. `DistributedUtils` no longer works with `Flux`.
+| `FluxMPI.jl`                                                             | `Lux.DistributedUtils`                                                                                                                                                                                                                                                                                                                | Notes                                                                                  |
+|:------------------------------------------------------------------------ |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |:-------------------------------------------------------------------------------------- |
+| `FluxMPI.Init`                                                           | [`DistributedUtils.initialize`](/api/Lux/distributed_utils#Lux.DistributedUtils.initialize)                                                                                                                                                                                                                                           | Pass a [communication backend](/api/Lux/distributed_utils#communication-backends) type |
+| `FluxMPI.synchronize!(x)`                                                | [`DistributedUtils.synchronize!!`](/api/Lux/distributed_utils#Lux.DistributedUtils.synchronize!!)`(backend, x)`                                                                                                                                                                                                                       | Not all inputs are updated in-place                                                    |
+| `FluxMPI.DistributedDataContainer`, `local_rank`, `DistributedOptimizer` | [`DistributedUtils.DistributedDataContainer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedDataContainer), [`DistributedUtils.local_rank`](/api/Lux/distributed_utils#Lux.DistributedUtils.local_rank), [`DistributedUtils.DistributedOptimizer`](/api/Lux/distributed_utils#Lux.DistributedUtils.DistributedOptimizer) | Require `backend` as the first argument                                                |
+| `FluxMPI.allreduce_gradients`                                            | *Removed*                                                                                                                                                                                                                                                                                                                             | No longer needed with `NCCL.jl`                                                        |
+| `FluxMPIFluxModel`                                                       | *Removed*                                                                                                                                                                                                                                                                                                                             | [`Flux`](https://fluxml.ai/Flux.jl/stable/) is no longer supported                     |
 
 ### Key Differences {#Key-Differences}
 
-1. `FluxMPI.synchronize!` is now `DistributedUtils.synchronize!!` to highlight the fact that some of the inputs are not updated in-place.
+1. All functions require a [communication backend](/api/Lux/distributed_utils#communication-backends) as input.
 
-2. All of the functions now require a [communication backend](/api/Lux/distributed_utils#communication-backends) as input.
+2. GPU-aware [MPI](https://juliaparallel.org/MPI.jl/stable/) is not auto-detected; configure it via [GPU-aware MPI preferences](/manual/preferences#gpu-aware-mpi-preferences).
 
-3. We don't automatically determine if the MPI Implementation is CUDA or ROCM aware. See [GPU-aware MPI](/manual/preferences#gpu-aware-mpi-preferences) for more information.
-
-4. Older (now non-existent) `Lux.gpu` implementations used to "just work" with `FluxMPI.jl`. We expect [`gpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.gpu_device) to continue working as expected, however, we recommend using [`gpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.gpu_device) after calling [`DistributedUtils.initialize`](/api/Lux/distributed_utils#Lux.DistributedUtils.initialize) to avoid any mismatch between the device set via `DistributedUtils` and the device stores in `CUDADevice` or `AMDGPUDevice`.
+3. Call [`gpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.gpu_device) after [`DistributedUtils.initialize`](/api/Lux/distributed_utils#Lux.DistributedUtils.initialize) so `CUDADevice` or `AMDGPUDevice` matches the initialized distributed device.
 
 ## Known Shortcomings {#Known-Shortcomings}
 
-1. Currently we don't run tests with CUDA or ROCM aware MPI, use those features at your own risk. We are working on adding tests for these features.
+1. Currently we don't run tests with [CUDA](https://cuda.juliagpu.org/stable/) or ROCM aware MPI, use those features at your own risk. We are working on adding tests for these features.
 
-2. Native AMDGPU.jl support is experimental and causes deadlocks in certain situations. **For AMD GPUs, we strongly recommend using Reactant instead of native AMDGPU.jl for distributed training.** If you have a minimal reproducer for AMDGPU.jl issues, please open an issue.
+2. Native AMDGPU.jl support is experimental and causes deadlocks in certain situations. **For AMD GPUs, we strongly recommend using [Reactant](https://enzymead.github.io/Reactant.jl/stable/index) instead of native AMDGPU.jl for distributed training.** If you have a minimal reproducer for AMDGPU.jl issues, please open an issue.

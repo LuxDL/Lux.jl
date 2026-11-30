@@ -12,7 +12,7 @@ A SavedModel contains a complete TensorFlow program, including trained parameter
 
 ::: warning Load `Reactant.jl` before using this function
 
-This function requires `Reactant.jl` to be loaded (`using Reactant`). Exporting is implemented natively in Julia and does not require `PythonCall.jl` or Python `tensorflow` (on `Reactant` versions prior to `v0.2.305`, `PythonCall.jl` with Python `tensorflow` was also required).
+This function requires [`Reactant.jl`](https://enzymead.github.io/Reactant.jl/stable/index) to be loaded (`using Reactant`). Exporting is implemented natively in Julia and does not require `PythonCall.jl` or Python `tensorflow` (on `Reactant` versions prior to `v0.2.305`, `PythonCall.jl` with Python `tensorflow` was also required).
 
 :::
 

@@ -28,7 +28,7 @@ First, setup the architectural details for this layer. Note, that the architectu
 
 ::: tip Tip
 
-For people coming from Flux.jl background, this might be weird. We recommend checking out [the Flux to Lux migration guide](/manual/migrate_from_flux#migrate-from-flux) first before proceeding.
+For people coming from [Flux.jl](https://fluxml.ai/Flux.jl/stable/) background, this might be weird. We recommend checking out [the Flux to Lux migration guide](/manual/migrate_from_flux#migrate-from-flux) first before proceeding.
 
 :::
 
@@ -76,7 +76,7 @@ Here, you will notice we have passed `(:linear_1, :linear_2)` to the supertype. 
 
 ## Parameter Interface {#Parameter-Interface}
 
-We accept any parameter type as long as we can fetch the parameters using `getproperty(obj, :parameter_name)`. This allows us to simultaneously support `NamedTuple`s and `ComponentArray`s. Let us go through a concrete example of what it means. Consider [`Dense`](/api/Lux/layers#Lux.Dense) which expects two parameters named `weight` and `bias`.
+We accept any parameter type as long as we can fetch the parameters using `getproperty(obj, :parameter_name)`. This allows us to simultaneously support `NamedTuple`s and [`ComponentArray`](https://sciml.github.io/ComponentArrays.jl/stable/api/#ComponentArrays.ComponentArray)s. Let us go through a concrete example of what it means. Consider [`Dense`](/api/Lux/layers#Lux.Dense) which expects two parameters named `weight` and `bias`.
 
 ::: tip Automatic Differentiation
 

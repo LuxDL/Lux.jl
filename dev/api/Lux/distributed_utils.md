@@ -26,9 +26,9 @@ Initialize the given backend. Users can supply `cuda_devices` and `amdgpu_device
 
 Possible values for `backend` are:
 
-* `MPIBackend`: MPI backend for distributed training. Requires `MPI.jl` to be installed.
+* `MPIBackend`: MPI backend for distributed training. Requires [`MPI.jl`](https://juliaparallel.org/MPI.jl/stable/) to be installed.
 
-* `NCCLBackend`: NCCL backend for CUDA distributed training. Requires `CUDA.jl`, `MPI.jl`, and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA communications.
+* `NCCLBackend`: NCCL backend for CUDA distributed training. Requires [`CUDA.jl`](https://cuda.juliagpu.org/stable/), [`MPI.jl`](https://juliaparallel.org/MPI.jl/stable/), and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA communications.
 
 source
 
@@ -38,9 +38,9 @@ source
 
 Get the distributed backend for the given backend type. Possible values are:
 
-* `MPIBackend`: MPI backend for distributed training. Requires `MPI.jl` to be installed.
+* `MPIBackend`: MPI backend for distributed training. Requires [`MPI.jl`](https://juliaparallel.org/MPI.jl/stable/) to be installed.
 
-* `NCCLBackend`: NCCL backend for CUDA distributed training. Requires `CUDA.jl`, `MPI.jl`, and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA communications.
+* `NCCLBackend`: NCCL backend for CUDA distributed training. Requires [`CUDA.jl`](https://cuda.juliagpu.org/stable/), [`MPI.jl`](https://juliaparallel.org/MPI.jl/stable/), and `NCCL.jl` to be installed. This also wraps `MPI` backend for non-CUDA communications.
 
 ::: danger Danger
 
@@ -88,17 +88,17 @@ Wrap the `optimizer` in a `DistributedOptimizer`. Before updating the parameters
 
 **Arguments**
 
-* `optimizer`: An Optimizer compatible with the Optimisers.jl package
+* `optimizer`: An Optimizer compatible with the [`Optimisers.jl`](https://fluxml.ai/Optimisers.jl/stable/) package
 
 source
 
 ## MLUtils.jl Integration {#MLUtils.jl-Integration}
 
-`data` must be compatible with `MLUtils` interface. The returned container is compatible with `MLUtils` interface and is used to partition the dataset across the available processes.
+`data` must be compatible with [`MLUtils`](https://juliaml.github.io/MLUtils.jl/stable/) interface. The returned container is compatible with `MLUtils` interface and is used to partition the dataset across the available processes.
 
 ::: danger Load `MLUtils.jl`
 
-`MLUtils.jl` must be installed and loaded before using this.
+[`MLUtils.jl`](https://juliaml.github.io/MLUtils.jl/stable/) must be installed and loaded before using this.
 
 :::
 

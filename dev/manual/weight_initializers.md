@@ -34,7 +34,7 @@ Random.MersenneTwister(42)
   0.486214   0.321506  -0.306641  0.145296   0.206476
 ```
 
-To generate weights directly on GPU, pass in a `CUDA.RNG`. For a complete list of supported RNG types, see [Supported RNG Types](/api/Building_Blocks/WeightInitializers#Supported-RNG-Types-WeightInit).
+To generate weights directly on GPU, pass in a [`CUDA.RNG`](https://cuda.juliagpu.org/stable/lib/curand/). For a complete list of supported RNG types, see [Supported RNG Types](/api/Building_Blocks/WeightInitializers#Supported-RNG-Types-WeightInit).
 
 You can also generate Complex Numbers:
 

@@ -453,3 +453,27 @@ Currently supported modes are:
 * `LoopedArrayOp`: CPU arrays that can be optimized using SIMD Loops, ideally using `LoopVectorization.jl` or `Polyester.jl`.
 
 source
+
+## Relationship with NNlib.jl {#Relationship-with-NNlib.jl}
+
+Lux doesn't re-export all of `NNlib`; directly loading `NNlib` is the recommended approach for accessing general primitives and activation functions. See the [NNlib.jl Reference](https://fluxml.ai/NNlib.jl/stable/reference/), [NNlib Activation Functions](https://fluxml.ai/NNlib.jl/stable/reference/#Activation-Functions), and [Flux Activation Functions](https://fluxml.ai/Flux.jl/stable/reference/models/activation/).
+
+When working with Lux, prefer `LuxLib` over the following `NNlib` functions:
+
+::: tip Tip
+
+Use `LuxLib.API.bias_activation!!` or `LuxLib.API.bias_activation` instead of `NNlib.bias_act!`.
+
+:::
+
+::: tip Tip
+
+Use `LuxLib.API.dropout` instead of `NNlib.dropout`.
+
+:::
+
+::: tip Tip
+
+`NNlib.within_gradient` currently doesn't work for Enzyme. Prefer to use `LuxLib.Utils.within_autodiff` if needed. Though pay heed that this function is not part of the public API.
+
+:::

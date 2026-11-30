@@ -10,14 +10,14 @@ In this manual, we will go over how to export Lux models to StableHLO and use [E
 (::ReactantDevice{Missing, Missing, Missing, Missing, Union{}}) (generic function with 1 method)
 ```
 
-We simply define a Lux model and generate the stablehlo code using `Reactant.@code_hlo`.
+We simply define a Lux model and generate the stablehlo code using [`Reactant.@code_hlo`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.Compiler.%40code_hlo).
 
 Generate an example input.
 
-Now instead of compiling the model, we will use the `Reactant.Serialization.export_to_enzymejax` function to export the model.
+Now instead of compiling the model, we will use the [`Reactant.Serialization.export_to_enzymejax`](https://enzymead.github.io/Reactant.jl/stable/api/serialization#Reactant.Serialization.EnzymeJAX.export_to_enzymejax) function to export the model.
 
 ```ansi
-"/tmp/jl_oPl22v/run_lux_model.py"
+"/tmp/jl_7ZH2gH/run_lux_model.py"
 ```
 
 This will generate a python file that can be used to run the model using EnzymeJAX.
