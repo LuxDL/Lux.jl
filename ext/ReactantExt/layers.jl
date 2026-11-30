@@ -99,6 +99,9 @@ for R in (False, True)
     @eval function (r::Lux.Recurrence{$R})(
         x::Base.Slices{<:AnyTracedRArray,<:Any,<:Any,<:Any,1}, ps, st::NamedTuple
     )
+        if isempty(x)
+            return invoke(r, Tuple{AbstractVector,typeof(ps),typeof(st)}, x, ps, st)
+        end
         d = _sliced_dim(x)
         return _recurrence_reactant(r, parent(x), Val(d), ps, st)
     end
