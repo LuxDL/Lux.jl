@@ -90,20 +90,69 @@ using LuxTestUtils: check_approx
         end
 
         @testset "BidirectionalRNN" begin
-            model = BidirectionalRNN(LSTMCell(4 => 4))
-            ps, st = Lux.setup(rng, model)
-            ps_ra, st_ra = dev((ps, st))
-            x = rand(rng, Float32, 4, 16, 12)
-            x_ra = dev(x)
+            @testset for ordering in (BatchLastIndex(), TimeLastIndex())
+                model = BidirectionalRNN(LSTMCell(4 => 4); ordering)
+                ps, st = Lux.setup(rng, model)
+                ps_ra, st_ra = dev((ps, st))
+                x = if ordering isa TimeLastIndex
+                    rand(rng, Float32, 4, 12, 16)
+                else
+                    rand(rng, Float32, 4, 16, 12)
+                end
+                x_ra = dev(x)
 
-            y_ra, _ = @jit model(x_ra, ps_ra, st_ra)
-            y, _ = model(x, ps, st)
+                y_ra, _ = @jit model(x_ra, ps_ra, st_ra)
+                y, _ = model(x, ps, st)
 
-            @test Array(parent(y_ra)) ≈ stack(y) atol = 1.0e-2 rtol = 1.0e-2
+                @test Array(parent(y_ra)) ≈ stack(y) atol = 1.0e-2 rtol = 1.0e-2
 
-            hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
-            @test count("stablehlo.while", hlo) == 2
-            @test count("stablehlo.concatenate", hlo) <= 1
+                hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
+                @test count("stablehlo.while", hlo) == 2
+                @test count("stablehlo.concatenate", hlo) <= 1
+            end
+        end
+
+        @testset "Unbatched feature vector sequences" begin
+            @testset for cell in (RNNCell, LSTMCell, GRUCell), rs in (false, true)
+                model = Recurrence(cell(4 => 3); return_sequence=rs)
+                ps, st = Lux.setup(rng, model)
+                ps_ra, st_ra = dev((ps, st))
+
+                x_vec = [randn(rng, Float32, 4) for _ in 1:6]
+                x_vec_ra = dev.(x_vec)
+                y_cpu, _ = model(x_vec, ps, st)
+                y_ra, _ = @jit model(x_vec_ra, ps_ra, st_ra)
+                if rs
+                    @test Array(parent(y_ra)) ≈ stack(y_cpu) atol = 1.0e-3 rtol = 1.0e-3
+                else
+                    @test Array(y_ra) ≈ y_cpu atol = 1.0e-3 rtol = 1.0e-3
+                end
+
+                x_mat = randn(rng, Float32, 4, 6)
+                x_mat_ra = dev(x_mat)
+                ym_cpu, _ = model(x_mat, ps, st)
+                ym_ra, _ = @jit model(x_mat_ra, ps_ra, st_ra)
+                if rs
+                    @test Array(parent(ym_ra)) ≈ stack(ym_cpu) atol = 1.0e-3 rtol = 1.0e-3
+                else
+                    @test Array(ym_ra) ≈ ym_cpu atol = 1.0e-3 rtol = 1.0e-3
+                end
+            end
+        end
+
+        @testset "RNG state preservation with random init_state" begin
+            @testset for cell in (RNNCell, LSTMCell, GRUCell)
+                model = Recurrence(cell(4 => 4; init_state=Lux.randn32))
+                ps, st = Lux.setup(rng, model)
+                ps_ra, st_ra = dev((ps, st))
+                x = randn(rng, Float32, 4, 6, 3)
+                x_ra = dev(x)
+
+                # Test via slice sequence input (as well as array input)
+                y1_ra, st1_ra = @jit model(eachslice(x_ra; dims=2), ps_ra, st_ra)
+                y2_ra, _ = @jit model(eachslice(x_ra; dims=2), ps_ra, st1_ra)
+                @test !(Array(y1_ra) ≈ Array(y2_ra))
+            end
         end
     end
 end

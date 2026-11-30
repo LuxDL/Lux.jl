@@ -25,5 +25,18 @@ using Reactant, Lux, Random
 
         hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
         @test contains(hlo, "stablehlo.while")
+        @test count("stablehlo.tanh", hlo) == 1
+
+        @testset "Shape-changing input_injection" begin
+            block_sc = Parallel(vcat, NoOpLayer(), NoOpLayer())
+            model_sc = RepeatedLayer(block_sc; repeats=4, input_injection=true)
+            ps_sc, st_sc = Lux.setup(rng, model_sc)
+            ps_sc_ra, st_sc_ra = dev((ps_sc, st_sc))
+
+            y_sc_ra, _ = @jit model_sc(x_ra, ps_sc_ra, st_sc_ra)
+            y_sc, _ = model_sc(x, ps_sc, st_sc)
+
+            @test Array(y_sc_ra) ≈ y_sc atol = 1.0e-4 rtol = 1.0e-2
+        end
     end
 end
