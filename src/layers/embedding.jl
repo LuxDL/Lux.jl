@@ -187,7 +187,7 @@ dimensions for efficiency.
 
   - 4D `AbstractArray` such that
 
-      + `size(x, 1) == dim`
+      + `size(x, 1) ≥ dim`
       + `size(x, 3) ≤ max_sequence_length`
 
 ## Returns
@@ -227,13 +227,25 @@ end
 @trace function (rope::RotaryPositionalEmbedding)(
     x::AbstractArray{T,4}, ps, st::NamedTuple
 ) where {T}
-    y = apply_rotary_embedding(x, st.cos_cache, st.sin_cache; seq_dim=3)
+    y = rotate_leading_features(rope, x) do x_rot
+        apply_rotary_embedding(x_rot, st.cos_cache, st.sin_cache; seq_dim=3)
+    end
     return y, st
 end
 
 @trace function (rope::RotaryPositionalEmbedding)((x, input_pos)::Tuple, ps, st::NamedTuple)
-    y = apply_rotary_embedding(x, input_pos, st.cos_cache, st.sin_cache; seq_dim=3)
+    y = rotate_leading_features(rope, x) do x_rot
+        apply_rotary_embedding(x_rot, input_pos, st.cos_cache, st.sin_cache; seq_dim=3)
+    end
     return y, st
+end
+
+# Only the first `rope.dim` features are rotated, the remaining ones are passed through.
+function rotate_leading_features(f::F, rope::RotaryPositionalEmbedding, x) where {F}
+    size(x, 1) == rope.dim && return f(x)
+    x_rot = @view x[1:(rope.dim), :, :, :]
+    x_pass = @view x[(rope.dim + 1):end, :, :, :]
+    return vcat(f(x_rot), x_pass)
 end
 
 ## Functional variants since Qwen3 like models tend to share the same rotary embedding

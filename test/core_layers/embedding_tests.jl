@@ -179,5 +179,20 @@ end
         @test y_lm ≈ y_expected atol = 1.0e-3 rtol = 1.0e-3
 
         @test_gradients(sumabs2first, model_lm, x2, ps_lm, st_lm; atol=1.0f-3, rtol=1.0f-3)
+
+        @testset "partial rotation, low_memory_variant=$lmv" for lmv in (true, false)
+            rope = RotaryPositionalEmbedding(
+                4; max_sequence_length=16, low_memory_variant=lmv
+            )
+            ps_p, st_p = dev(Lux.setup(rng, rope))
+            x_full = dev(randn(rng, Float32, 8, 2, 5, 3))
+
+            y_p, _ = rope(x_full, ps_p, st_p)
+            y_head, _ = rope(x_full[1:4, :, :, :], ps_p, st_p)
+
+            @test size(y_p) == size(x_full)
+            @test Array(y_p[5:8, :, :, :]) == Array(x_full[5:8, :, :, :])
+            @test y_p[1:4, :, :, :] ≈ y_head
+        end
     end
 end
