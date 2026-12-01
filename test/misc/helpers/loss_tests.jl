@@ -263,7 +263,9 @@ end
             # predictions of exactly 0 or 1, e.g. from a saturated sigmoid (#1810)
             ŷ2 = aType(sigmoid.(Float32[20, -20, -3]))
             y2 = aType(Float32[0, 1, 1])
-            @test ŷ2[1] == 1 && ŷ2[2] < eps(Float32)
+            # Copy to the host: scalar indexing is disallowed on GPU arrays
+            ŷ2_host = Array(ŷ2)
+            @test ŷ2_host[1] == 1 && ŷ2_host[2] < eps(Float32)
             @test isfinite(BinaryFocalLoss()(ŷ2, y2))
             @test BinaryFocalLoss(; gamma=0)(ŷ2, y2) ≈ BinaryCrossEntropyLoss()(ŷ2, y2)
             @test BinaryFocalLoss(; gamma=0)(aType([1.0, 0.0]), aType([0, 1])) ≈
