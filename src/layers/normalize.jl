@@ -668,10 +668,10 @@ function initialparameters(rng::AbstractRNG, wn::WeightNorm)
     ps_layer = initialparameters(rng, wn.layer)
     ps_normalized = []
     ps_unnormalized = []
-    i = 1
     for k in propertynames(ps_layer)
         v = ps_layer[k]
-        if k in known(wn.which_params)
+        i = findfirst(==(k), known(wn.which_params))
+        if i !== nothing
             if all(iszero, v)
                 throw(
                     ArgumentError("Parameter $(k) is completely zero. This will result \
@@ -684,7 +684,6 @@ function initialparameters(rng::AbstractRNG, wn::WeightNorm)
             dim = wn.dims === nothing ? ndims(v) : known(wn.dims[i])
             push!(ps_normalized, Symbol(string(k) * "_g") => Utils.norm_except(v; dims=dim))
             push!(ps_normalized, Symbol(string(k) * "_v") => v)
-            i += 1
         else
             push!(ps_unnormalized, k => v)
         end

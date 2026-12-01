@@ -92,6 +92,27 @@ include("../shared_testsetup.jl")
             @test_gradients(sumabs2first, wn, x, ps, st; atol=1.0f-3, rtol=1.0f-3)
         end
 
+        # `dims` pairs with `which_params`, irrespective of the order of the layer parameters
+        @testset "dims follow which_params order" begin
+            d = Dense(3 => 4; init_bias=Lux.ones32)
+            x = aType(randn(rng, Float32, 3, 2))
+
+            wn₁ = WeightNorm(d, (:weight, :bias), (2, 1))
+            wn₂ = WeightNorm(d, (:bias, :weight), (1, 2))
+            ps₁, st₁ = dev(Lux.setup(StableRNG(0), wn₁))
+            ps₂, st₂ = dev(Lux.setup(StableRNG(0), wn₂))
+
+            @test size(ps₁.normalized.weight_g) == (1, 3)
+            @test size(ps₂.normalized.weight_g) == (1, 3)
+            @test size(ps₁.normalized.bias_g) == size(ps₂.normalized.bias_g)
+
+            y_d = first(
+                d(x, (; weight=ps₁.normalized.weight_v, bias=ps₁.normalized.bias_v), st₁)
+            )
+            @test first(wn₁(x, ps₁, st₁)) ≈ y_d
+            @test first(wn₂(x, ps₂, st₂)) ≈ y_d
+        end
+
         # See https://github.com/LuxDL/Lux.jl/issues/95
         @testset "Normalizing Zero Parameters" begin
             c = Conv((3, 3), 3 => 3; init_bias=zeros32)
