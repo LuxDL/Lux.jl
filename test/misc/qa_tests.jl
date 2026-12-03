@@ -1,6 +1,6 @@
 using Aqua, ChainRulesCore, ForwardDiff, Test, ExplicitImports
 using Lux, LuxCore, LuxLib, MLDataDevices
-using ComponentArrays, ReverseDiff, Tracker, Zygote, Enzyme, Reactant, Mooncake
+using ComponentArrays, ReverseDiff, Tracker, Zygote, Enzyme, Reactant
 
 @testset "Aqua: Quality Assurance" begin
     Aqua.test_all(
@@ -15,17 +15,20 @@ using ComponentArrays, ReverseDiff, Tracker, Zygote, Enzyme, Reactant, Mooncake
             Lux.AutoDiffInternalImpl.batched_jacobian,
             Lux.AutoDiffInternalImpl.jacobian_vector_product,
             Lux.AutoDiffInternalImpl.jacobian_vector_product_impl,
+            Lux.AutoDiffInternalImpl.vector_jacobian_product,
+            Lux.AutoDiffInternalImpl.vector_jacobian_product_impl,
         ],
     )
-    Aqua.test_piracies(
-        Lux;
-        treat_as_own=[
-            Lux.outputsize,
-            ForwardDiff.extract_gradient_chunk!,
-            ForwardDiff.extract_gradient!,
-            ForwardDiff.seed!,
-        ],
-    )
+    treat_as_own = [
+        Lux.outputsize,
+        ForwardDiff.extract_gradient_chunk!,
+        ForwardDiff.extract_gradient!,
+        ForwardDiff.seed!,
+    ]
+    if isdefined(ForwardDiff, :_seed_zero_partials!)
+        push!(treat_as_own, ForwardDiff._seed_zero_partials!)
+    end
+    Aqua.test_piracies(Lux; treat_as_own)
     Aqua.test_unbound_args(Lux; broken=true)
 end
 

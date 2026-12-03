@@ -2,7 +2,7 @@
 
 !!! note "Reactant"
 
-    Reactant.jl natively supports nested AD (with orders greater than 2nd order). For more
+    [Reactant.jl](@extref Reactant :doc:`index`) natively supports nested AD (with orders greater than 2nd order). For more
     robust nested AD, use Lux with Reactant.jl.
 
 In this manual, we will explore how to use automatic differentiation (AD) inside your layers
@@ -14,7 +14,8 @@ needed.
     Don't wan't Lux to do this switching for you? You can disable it by setting the
     `automatic_nested_ad_switching` Preference to `false`.
 
-    Remember that if you are using ForwardDiff inside a Zygote call, it will drop gradients
+    Remember that if you are using [ForwardDiff](@extref ForwardDiff :doc:`index`) inside a
+    [Zygote](@extref Zygote :doc:`index`) call, it will drop gradients
     (with a warning message), so it is not recommended to use this combination.
 
 Let's explore this using some questions that were posted on the
@@ -39,14 +40,14 @@ work:
       - `(Base.Fix1(<StatefulLuxLayer>, x) ∘ <some-function>)(ps)`
       - `(Base.Fix1(<StatefulLuxLayer>, x))(ps)`
   - Currently we have custom routines implemented for:
-    - `Zygote.<gradient|jacobian>`
-    - `ForwardDiff.<gradient|jacobian>`
+    - [`Zygote.gradient`](@extref Zygote Zygote.gradient) / [`Zygote.jacobian`](@extref Zygote Zygote.jacobian)
+    - [`ForwardDiff.gradient`](@extref ForwardDiff ForwardDiff.gradient) / [`ForwardDiff.jacobian`](@extref ForwardDiff ForwardDiff.jacobian)
     - [`vector_jacobian_product`](@ref)
     - [`jacobian_vector_product`](@ref)
     - [`batched_jacobian`](@ref)
-  - Switching only happens for `ChainRules` compatible AD libraries.
+  - Switching only happens for [`ChainRules`](@extref ChainRulesCore :doc:`index`) compatible AD libraries.
 
-We plan to capture `DifferentiationInterface`, and `Enzyme.autodiff` calls in the
+We plan to capture `DifferentiationInterface`, and [`Enzyme.autodiff`](@extref Enzyme :doc:`api`) calls in the
 future (PRs are welcome).
 
 !!! tip
@@ -157,8 +158,9 @@ for each independent input value in `x`.
 Ok here I am going to cheat a bit. This comes from a discussion on nested AD for PINNs
 on [Discourse](https://discourse.julialang.org/t/is-it-possible-to-do-nested-ad-elegantly-in-julia-pinns/98888/21).
 As the consensus there, we shouldn't use nested AD for 3rd or higher order differentiation.
-Note that in the example there, the user uses `ForwardDiff.derivative` but we will use
-`ForwardDiff.gradient` instead, as we typically deal with array inputs and outputs.
+Note that in the example there, the user uses [`ForwardDiff.derivative`](@extref ForwardDiff ForwardDiff.derivative)
+but we will use [`ForwardDiff.gradient`](@extref ForwardDiff ForwardDiff.gradient) instead,
+as we typically deal with array inputs and outputs.
 
 ```@example nested_ad
 function loss_function2(model, t, ps, st)

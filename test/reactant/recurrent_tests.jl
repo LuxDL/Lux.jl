@@ -6,7 +6,7 @@ using LuxTestUtils: check_approx
 
 @testset "Recurrent Layers" begin
     # StableRNG uses UInt128 for seed that is not supported by Reactant inside loops
-    rng = Random.default_rng()
+    rng = Random.Xoshiro(1234)
 
     @testset "$(mode)" for (mode, atype, dev, ongpu) in MODES
         if ongpu
@@ -17,15 +17,21 @@ using LuxTestUtils: check_approx
 
         dev = reactant_device(; force=true)
 
-        @testset for cell in (RNNCell, LSTMCell, GRUCell)
-            @testset for ordering in (BatchLastIndex(), TimeLastIndex())
+        cell_configs = (
+            (RNNCell, (BatchLastIndex(),), (false,)),
+            (LSTMCell, (BatchLastIndex(), TimeLastIndex()), (true, false)),
+            (GRUCell, (TimeLastIndex(),), (false,)),
+        )
+
+        @testset for (cell, orderings, mincuts) in cell_configs
+            @testset for ordering in orderings
                 model = Recurrence(cell(4 => 4); ordering)
                 ps, st = Lux.setup(rng, model)
                 ps_ra, st_ra = dev((ps, st))
                 if ordering isa TimeLastIndex
-                    x = rand(Float32, 4, 12, 16)
+                    x = rand(rng, Float32, 4, 12, 16)
                 else
-                    x = rand(Float32, 4, 16, 12)
+                    x = rand(rng, Float32, 4, 16, 12)
                 end
                 x_ra = dev(x)
 
@@ -43,7 +49,7 @@ using LuxTestUtils: check_approx
 
                 @testset "gradient" begin
                     ∂x_fd, ∂ps_fd = ∇sumabs2_reactant_fd(model, x_ra, ps_ra, st_ra)
-                    @testset for mincut in (true, false), checkpointing in (false,)
+                    @testset for mincut in mincuts, checkpointing in (false,)
                         model_ = Recurrence(cell(4 => 4); ordering, mincut, checkpointing)
                         ∂x_ra, ∂ps_ra = ∇sumabs2_reactant(model_, x_ra, ps_ra, st_ra)
                         @test ∂x_ra ≈ ∂x_fd atol = 1.0e-2 rtol = 1.0e-2

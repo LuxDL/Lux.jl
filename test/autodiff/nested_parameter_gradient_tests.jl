@@ -29,12 +29,6 @@ function test_nested_ad_parameter_gradient_jacobian(aType, dev, ongpu, loss_fn, 
         !iszero(ComponentArray(cpu_device()(∂ps))) &&
         all(x -> x === nothing || isfinite(x), ComponentArray(cpu_device()(∂ps)))
 
-    _soft_fail = if loss_fn ∈ (loss_function_param2, loss_function_param4)
-        [AutoFiniteDiff(), AutoMooncake()]
-    else
-        [AutoFiniteDiff()]
-    end
-
     allow_unstable() do
         @test_gradients(
             loss_fn,
@@ -44,7 +38,7 @@ function test_nested_ad_parameter_gradient_jacobian(aType, dev, ongpu, loss_fn, 
             Constant(st);
             atol=1.0f-3,
             rtol=1.0f-1,
-            soft_fail=_soft_fail,
+            soft_fail=[AutoFiniteDiff()],
             skip_backends=[AutoEnzyme()]
         )
     end
@@ -108,7 +102,6 @@ const PARAM_ALL_TEST_CONFIGS = Iterators.product(
     @testset "$(mode)" for (mode, aType, dev, ongpu) in MODES
         @testset "$(summary(X)) $(loss_fn)" for ((X, model), loss_fn) in
                                                 PARAM_ALL_TEST_CONFIGS
-            model = maybe_rewrite_to_crosscor(mode, model)
             test_nested_ad_parameter_gradient_jacobian(aType, dev, ongpu, loss_fn, X, model)
         end
     end

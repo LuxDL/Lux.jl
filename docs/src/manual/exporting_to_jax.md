@@ -11,7 +11,8 @@ using Lux, Reactant, Random, NPZ
 const dev = reactant_device()
 ```
 
-We simply define a Lux model and generate the stablehlo code using `Reactant.@code_hlo`.
+We simply define a Lux model and generate the stablehlo code using
+[`Reactant.@code_hlo`](@extref Reactant Reactant.Compiler.@code_hlo).
 
 ```@example exporting_to_stablehlo
 model = Chain(
@@ -38,7 +39,8 @@ nothing # hide
 ```
 
 Now instead of compiling the model, we will use the
-`Reactant.Serialization.export_to_enzymejax` function to export the model.
+[`Reactant.Serialization.export_to_enzymejax`](@extref Reactant Reactant.Serialization.EnzymeJAX.export_to_enzymejax)
+function to export the model.
 
 ```@example exporting_to_stablehlo
 python_file_path = Reactant.Serialization.export_to_enzymejax(

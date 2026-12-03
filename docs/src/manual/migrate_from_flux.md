@@ -1,10 +1,8 @@
 # [Migrating from Flux to Lux](@id migrate-from-flux)
 
-For the core library layers like [`Dense`](@ref), [`Conv`](@ref), etc. we have intentionally
-kept the API very similar to Flux. In most cases, replacing `using Flux` with `using Lux`
-should be enough to get you started. We cover the additional changes that you will have to
-make in the following example.
-
+Core layers such as [`Dense`](@ref) and [`Conv`](@ref) intentionally mirror the
+[Flux](@extref Flux :doc:`guide/models/quickstart`) API. The main difference is that Lux
+separates parameters (`ps`) and states (`st`) from the layer struct:
 
 :::code-group
 
@@ -38,24 +36,25 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
+See [Building a Flux model](@extref Flux Building-a-Flux-model) and
+[Automatic Differentiation in Flux](@extref Flux Automatic-Differentiation-in-Flux) for
+details on the Flux side (including [`Zygote.gradient`](@extref)).
+
 ## Implementing Custom Layers
 
-Flux and Lux operate under extremely different design philosophies regarding how layers
-should be implemented. A summary of the differences would be:
+Flux stores weights and non-trainable state inside a single struct and uses
+[`Functors.@functor`](@extref) and [`Optimisers.trainable`](@extref) to separate them and
+enable device movement (see [Flux's functors reference](@extref Flux :doc:`reference/models/functors`),
+[Functors usage](@extref Functors Basic-Usage-and-Implementation), and
+[Optimisers non-trainable parameters](@extref Optimisers Non-trainable-Parameters)).
 
-* Flux stores everything in a single struct and relies on `Functors.@functor` and
-  `Flux.trainable` to distinguish between trainable and non-trainable parameters.
+Lux instead keeps layers immutable and requires defining [`LuxCore.initialparameters`](@ref)
+(`Lux.initialparameters`) and [`LuxCore.initialstates`](@ref) (`Lux.initialstates`). Device
+utilities such as [`gpu_device`](@ref) and [`cpu_device`](@ref) are applied to `(ps, st)`
+rather than the layer struct.
 
-* Lux relies on the user to define `Lux.initialparameters` and `Lux.initialstates` to
-  distinguish between trainable parameters (called "parameters") and non-trainable
-  parameters (called "states"). Additionally, Lux layers define the model architecture,
-  hence device transfer utilities like [`gpu_device`](@ref), [`cpu_device`](@ref), etc.
-  cannot be applied on Lux layers, instead they need to be applied on the parameters and
-  states.
-
-Let's work through a concrete example to demonstrate this. We will implement a very simple
-layer that computes ``A \times B \times x`` where ``A`` is not trainable and ``B`` is
-trainable.
+Below is a concrete example implementing a layer that computes ``A \times B \times x``
+where ``A`` is non-trainable and ``B`` is trainable:
 
 :::code-group
 
@@ -68,8 +67,8 @@ struct LuxLinear <: Lux.AbstractLuxLayer
 end
 
 function LuxLinear(A::AbstractArray, B::AbstractArray)
-    # Storing Arrays or any mutable structure inside a Lux Layer is not recommended
-    # instead we will convert this to a function to perform lazy initialization
+    # Storing Arrays or any mutable structure inside a Lux Layer is not recommended;
+    # wrap them in closures for lazy initialization instead.
     return LuxLinear(() -> copy(A), () -> copy(B))
 end
 
@@ -107,7 +106,7 @@ Flux.@functor FluxLinear
 
 :::
 
-Now let us run the model.
+Now let us run and differentiate the model:
 
 :::code-group
 
@@ -137,23 +136,23 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
-To reiterate some important points:
+Key rules when porting custom layers:
 
-* Don't store mutables like Arrays inside a Lux Layer.
-* Parameters and States should be constructured inside the respective `initial*` functions.
+* Never store mutable objects like `Array`s inside a Lux layer struct.
+* Allocate parameters and states inside [`LuxCore.initialparameters`](@ref) and
+  [`LuxCore.initialstates`](@ref).
 
 ## Certain Important Implementation Details
 
 ### Training/Inference Mode
 
-Flux supports a mode called `:auto` which automatically decides if the user is training the
-model or running inference. This is the default mode for `Flux.BatchNorm`, `Flux.GroupNorm`,
-`Flux.Dropout`, etc. Lux doesn't support this mode (specifically to keep code simple and
-do exactly what the user wants), hence our default mode is `training`. This can be changed
-using `Lux.testmode`.
+Unlike Flux layers such as [`Flux.BatchNorm`](@extref), which default to an `:auto` mode
+(see [Flux layers](@extref Flux :doc:`reference/models/layers`)), Lux does not implement
+`:auto` mode so that layer behavior remains explicit. Lux layers default to training mode
+and must be switched explicitly using [`LuxCore.testmode`](@ref) (`Lux.testmode`).
 
 ## Can we still use Flux Layers?
 
-If you have `Flux` loaded in your code, you can use the function [`FromFluxAdaptor`](@ref)
-to automatically convert your model to `Lux`. Note that in case a native Lux counterpart
-isn't available, we fallback to using `Optimisers.destructure`.
+If `Flux` is loaded, [`FromFluxAdaptor`](@ref) converts Flux models to Lux layers. When no
+native Lux counterpart exists, it falls back to [`Optimisers.destructure`](@extref) (see
+[Flux destructure](@extref Flux :doc:`reference/destructure`)).

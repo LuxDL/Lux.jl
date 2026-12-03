@@ -46,33 +46,25 @@ features:
 
 ## How to Install Lux.jl?
 
-Its easy to install Lux.jl. Since Lux.jl is registered in the Julia General registry,
-you can simply run the following command in the Julia REPL:
+Install Lux.jl from the Julia General registry:
 
 ```julia
-julia> using Pkg
-julia> Pkg.add("Lux")
+using Pkg
+Pkg.add("Lux")
 ```
 
-If you want to use the latest unreleased version of Lux.jl, you can run the following
-command: (in most cases the released version will be same as the version on github)
-
-```julia
-julia> using Pkg
-julia> Pkg.add(url="https://github.com/LuxDL/Lux.jl")
-```
+To track the latest development version on GitHub, run `Pkg.add(url="https://github.com/LuxDL/Lux.jl")`.
 
 ## Want Reactant (XLA) Support?
 
-Install the following package:
+Install [Reactant.jl](@extref Reactant :doc:`index`):
 
 ```julia
-using Pkg;
+using Pkg
 Pkg.add("Reactant")
 ```
 
-Run the following to access a device (Reactant automatically selects the best backend by
-default):
+Select a backend via [`Reactant.set_default_backend`](@extref Reactant :doc:`introduction/configuration`) (optional—Reactant selects the best available backend automatically) and obtain a device with [`reactant_device`](@ref):
 
 :::code-group
 
@@ -83,7 +75,7 @@ Reactant.set_default_backend("cpu")
 const dev = reactant_device()
 ```
 
-```julia [GPU Backend (CUDA / ROCM)]
+```julia [GPU Backend (CUDA / ROCm)]
 using Reactant, Lux
 Reactant.set_default_backend("gpu")
 
@@ -106,72 +98,27 @@ const dev = reactant_device()
 
 :::
 
-## Want GPU Support?
+## Want Native GPU Support?
 
 !!! tip "Prefer using Reactant"
 
-    In almost all cases, we recommend using Reactant.jl for GPU support.
+    In almost all cases, we recommend using [Reactant.jl](@extref Reactant :doc:`index`)
+    via [`reactant_device`](@ref) for GPU execution.
 
 !!! warning "AMD GPU Support"
 
-    For AMD GPUs, we **strongly recommend using Reactant** instead of AMDGPU.jl directly.
-    Native AMDGPU.jl support is experimental and has known limitations including deadlocks
-    in certain situations. Reactant provides better performance and reliability for AMD GPUs.
+    For AMD GPUs, we **strongly recommend using Reactant** instead of `AMDGPU.jl` directly.
+    Native `AMDGPU.jl` support is experimental and has known limitations including deadlocks
+    in certain situations.
 
-Install the following package(s):
+For native Julia GPU execution without Reactant, install the trigger package for your hardware
+(`LuxCUDA`—or `CUDA` + `cuDNN`, see the [CUDA.jl installation guide](@extref CUDA :doc:`installation/overview`)—for NVIDIA,
+`AMDGPU` for AMD ROCm, `Metal` for Apple Silicon, or `oneAPI` for Intel) and call [`gpu_device`](@ref):
 
-:::code-group
-
-```julia [NVIDIA GPUs]
-using Pkg
-Pkg.add("LuxCUDA")
-# or
-Pkg.add(["CUDA", "cuDNN"])
-```
-
-```julia [AMD ROCm GPUs]
-using Pkg
-Pkg.add("AMDGPU")
-```
-
-```julia [Metal M-Series GPUs]
-using Pkg
-Pkg.add("Metal")
-```
-
-```julia [Intel GPUs]
-using Pkg
-Pkg.add("oneAPI")
-```
-
-:::
-
-Run the following to access a device:
-
-:::code-group
-
-```julia [NVIDIA GPUs]
-using Lux, LuxCUDA
+```julia
+using Lux, LuxCUDA  # or AMDGPU, Metal, oneAPI
 
 const dev = gpu_device()
 ```
 
-```julia [AMD ROCm GPUs]
-using Lux, AMDGPU
-
-const dev = gpu_device()
-```
-
-```julia [Metal M-Series GPUs]
-using Lux, Metal
-
-const dev = gpu_device()
-```
-
-```julia [Intel GPUs]
-using Lux, oneAPI
-
-const dev = gpu_device()
-```
-
-:::
+See [GPU Management](@ref) for manual device selection and backend preferences.

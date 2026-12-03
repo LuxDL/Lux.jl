@@ -80,6 +80,12 @@ include("helpers/forwarddiff_training.jl")
 # Pretty Printing
 include("layers/display.jl")
 
+# Recurrence Ordering Types
+abstract type AbstractTimeSeriesDataBatchOrdering end
+
+struct TimeLastIndex <: AbstractTimeSeriesDataBatchOrdering end
+struct BatchLastIndex <: AbstractTimeSeriesDataBatchOrdering end
+
 # Layer Implementations
 include("layers/basic.jl")
 include("layers/attention.jl")
@@ -159,13 +165,7 @@ export Training
 export jacobian_vector_product, vector_jacobian_product
 export batched_jacobian
 export AutoEnzyme,
-    AutoForwardDiff,
-    AutoMooncake,
-    AutoReactant,
-    AutoReverseDiff,
-    AutoTracker,
-    AutoZygote,
-    AutoForwardDiff
+    AutoForwardDiff, AutoMooncake, AutoReactant, AutoReverseDiff, AutoTracker, AutoZygote
 
 export BinaryCrossEntropyLoss,
     BinaryFocalLoss,

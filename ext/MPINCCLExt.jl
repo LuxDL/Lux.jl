@@ -2,12 +2,13 @@ module MPINCCLExt
 
 using MPI: MPI
 using NCCL: NCCL
-using Setfield: @set!
 
 using Lux: Lux, MPIBackend, NCCLBackend, DistributedUtils
 using MLDataDevices: AbstractDevice, CUDADevice
 
 Lux.is_extension_loaded(::Val{:MPINCCL}) = true
+
+const NCCL_BACKEND_CACHE = Ref{Union{Nothing,NCCLBackend}}(nothing)
 
 function DistributedUtils.force_initialize(
     ::Type{NCCLBackend}; cuda_devices=nothing, amdgpu_devices=missing
@@ -17,25 +18,22 @@ function DistributedUtils.force_initialize(
         MPIBackend; cuda_devices, force_cuda=true, caller="NCCLBackend", amdgpu_devices
     )
     DistributedUtils.NCCL_Initialized[] = true
+    NCCL_BACKEND_CACHE[] = nothing
     return nothing
 end
 
 function DistributedUtils.unsafe_get_distributed_backend(::Type{NCCLBackend})
-    unique_id = NCCL.UniqueID()  # Generate on all ranks to know the type
+    NCCL_BACKEND_CACHE[] !== nothing && return (NCCL_BACKEND_CACHE[])::NCCLBackend
+
     mpi_backend = DistributedUtils.unsafe_get_distributed_backend(MPIBackend)
-    buf = [unique_id.internal...]
-    DistributedUtils.bcast!(mpi_backend, buf; root=0)
-    @set! unique_id.internal = Tuple(buf)
-
-    nranks = DistributedUtils.total_workers(mpi_backend)
-    rank = DistributedUtils.local_rank(mpi_backend)
-
-    return NCCLBackend(NCCL.Communicator(nranks, rank; unique_id), mpi_backend)
+    backend = NCCLBackend(NCCL.Communicator(mpi_backend.comm), mpi_backend)
+    NCCL_BACKEND_CACHE[] = backend
+    return backend
 end
 
 DistributedUtils.local_rank(backend::NCCLBackend) = NCCL.rank(backend.comm)
 
-DistributedUtils.total_workers(backend::NCCLBackend) = NCCL.size(backend.comm)
+DistributedUtils.total_workers(backend::NCCLBackend) = NCCL.nranks(backend.comm)
 
 # For non-CUDA Arrays, fallback to MPI
 # Broadcast

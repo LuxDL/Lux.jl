@@ -99,18 +99,18 @@ function LuxCore.initialparameters(rng::AbstractRNG, layer::SimpleChainsLayer)
     return (; params=θ)
 end
 
-# Initialize the original Lux model, so that its initialization functions are respected, and
-# flatten the parameters into the layout used by SimpleChains. Returns `nothing` if the
-# layout of some layer is not known.
-flatten_to_simplechains_params(::AbstractRNG, ::Nothing) = nothing
-
 function flatten_to_simplechains_params(rng::AbstractRNG, lux_layer)
+    has_simplechains_param_layout(lux_layer) || return nothing
     blocks = simplechains_param_blocks(lux_layer, LuxCore.initialparameters(rng, lux_layer))
-    (blocks === nothing || isempty(blocks)) && return nothing
+    isempty(blocks) && return nothing
     return Array(reduce(vcat, blocks))
 end
 
-simplechains_param_blocks(layer, ps) = nothing
+has_simplechains_param_layout(layer) = false
+has_simplechains_param_layout(::Union{Dense,Conv,Dropout,FlattenLayer,MaxPool}) = true
+function has_simplechains_param_layout(layer::Chain)
+    return all(has_simplechains_param_layout, layer.layers)
+end
 
 simplechains_param_blocks(::Union{Dropout,FlattenLayer,MaxPool}, ps) = ()
 
@@ -133,7 +133,6 @@ end
 
 function simplechains_param_blocks(layer::Chain, ps)
     blocks = map(k -> simplechains_param_blocks(layer.layers[k], ps[k]), keys(layer.layers))
-    any(isnothing, blocks) && return nothing
     return reduce((x, y) -> (x..., y...), blocks; init=())
 end
 

@@ -39,7 +39,7 @@ DDP Training using `Lux.DistributedUtils` is a spiritual successor to
 * To split the data uniformly across the processes use
   [`DistributedUtils.DistributedDataContainer`](@ref). Alternatively, one can manually
   split the data. For the provided container to work
-  [`MLUtils.jl`](https://github.com/JuliaML/MLUtils.jl) must be installed and loaded.
+  [`MLUtils.jl`](@extref MLUtils :doc:`index`) must be installed and loaded.
 
   ```julia
   data = DistributedUtils.DistributedDataContainer(backend, data)
@@ -61,42 +61,30 @@ DDP Training using `Lux.DistributedUtils` is a spiritual successor to
 
 ## Migration Guide from `FluxMPI.jl`
 
-Let's compare the changes we need to make wrt the
-[FluxMPI.jl integration guide](https://avik-pal.github.io/FluxMPI.jl/dev/guide/).
+Comparing with the
+[FluxMPI.jl integration guide](https://avik-pal.github.io/FluxMPI.jl/dev/guide/):
 
-1. `FluxMPI.Init` is now [`DistributedUtils.initialize`](@ref).
-2. `FluxMPI.synchronize!(x)` needs to be changed to
-   `x_new = DistributedUtils.synchronize!!(backend, x)`.
-3. [`DistributedUtils.DistributedDataContainer`](@ref),
-   [`DistributedUtils.local_rank`](@ref), and
-   [`DistributedUtils.DistributedOptimizer`](@ref) need `backend` as  the first input.
-
-And that's pretty much it!
-
-### Removed Functionality
-
-1. `FluxMPI.allreduce_gradients` no longer exists. Previously this was needed when CUDA
-   communication was flaky, with `NCCL.jl` this is no longer the case.
-2. `FluxMPIFluxModel` has been removed. `DistributedUtils` no longer works with `Flux`.
+| `FluxMPI.jl` | `Lux.DistributedUtils` | Notes |
+| :--- | :--- | :--- |
+| `FluxMPI.Init` | [`DistributedUtils.initialize`](@ref) | Pass a [communication backend](@ref communication-backends) type |
+| `FluxMPI.synchronize!(x)` | [`DistributedUtils.synchronize!!`](@ref)`(backend, x)` | Not all inputs are updated in-place |
+| `FluxMPI.DistributedDataContainer`, `local_rank`, `DistributedOptimizer` | [`DistributedUtils.DistributedDataContainer`](@ref), [`DistributedUtils.local_rank`](@ref), [`DistributedUtils.DistributedOptimizer`](@ref) | Require `backend` as the first argument |
+| `FluxMPI.allreduce_gradients` | *Removed* | No longer needed with `NCCL.jl` |
+| `FluxMPIFluxModel` | *Removed* | [`Flux`](@extref Flux :doc:`index`) is no longer supported |
 
 ### Key Differences
 
-1. `FluxMPI.synchronize!` is now `DistributedUtils.synchronize!!` to highlight the fact
-   that some of the inputs are not updated in-place.
-2. All of the functions now require a [communication backend](@ref communication-backends)
-   as input.
-3. We don't automatically determine if the MPI Implementation is CUDA or ROCM aware. See
-   [GPU-aware MPI](@ref gpu-aware-mpi-preferences) for more information.
-4. Older (now non-existent) `Lux.gpu` implementations used to "just work" with `FluxMPI.jl`.
-   We expect [`gpu_device`](@ref) to continue working as expected, however, we recommend
-   using [`gpu_device`](@ref) after calling [`DistributedUtils.initialize`](@ref) to avoid
-   any mismatch between the device set via `DistributedUtils` and the device stores in
-   `CUDADevice` or `AMDGPUDevice`.
+1. All functions require a [communication backend](@ref communication-backends) as input.
+2. GPU-aware [MPI](@extref MPI :doc:`index`) is not auto-detected; configure it via
+   [GPU-aware MPI preferences](@ref gpu-aware-mpi-preferences).
+3. Call [`gpu_device`](@ref) after [`DistributedUtils.initialize`](@ref) so `CUDADevice` or
+   `AMDGPUDevice` matches the initialized distributed device.
 
 ## Known Shortcomings
 
-1. Currently we don't run tests with CUDA or ROCM aware MPI, use those features at your own
-   risk. We are working on adding tests for these features.
+1. Currently we don't run tests with [CUDA](@extref CUDA :doc:`index`) or ROCM aware MPI,
+   use those features at your own risk. We are working on adding tests for these features.
 2. Native AMDGPU.jl support is experimental and causes deadlocks in certain situations. **For
-   AMD GPUs, we strongly recommend using Reactant instead of native AMDGPU.jl for distributed
-   training.** If you have a minimal reproducer for AMDGPU.jl issues, please open an issue.
+   AMD GPUs, we strongly recommend using [Reactant](@extref Reactant :doc:`index`) instead
+   of native AMDGPU.jl for distributed training.** If you have a minimal reproducer for
+   AMDGPU.jl issues, please open an issue.

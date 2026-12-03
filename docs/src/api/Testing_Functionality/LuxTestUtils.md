@@ -15,6 +15,9 @@ of Lux.jl models.
 
 ## Testing using JET.jl
 
+Utilities for static analysis and dynamic dispatch testing with
+[`JET.jl`](@extref JET :doc:`index`).
+
 ```@docs
 @jet
 LuxTestUtils.jet_target_modules!

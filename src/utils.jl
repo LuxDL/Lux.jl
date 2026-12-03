@@ -15,6 +15,21 @@ using StaticArraysCore: SMatrix, SVector
 using LuxCore: LuxCore, AbstractLuxLayer
 using MLDataDevices: MLDataDevices
 using NNlib: NNlib
+using WeightInitializers:
+    WeightInitializers,
+    ones16,
+    ones32,
+    ones64,
+    onesC16,
+    onesC32,
+    onesC64,
+    zeros16,
+    zeros32,
+    zeros64,
+    zerosC16,
+    zerosC32,
+    zerosC64
+using WeightInitializers.PartialFunction: Partial
 
 const CRC = ChainRulesCore
 
@@ -112,6 +127,7 @@ gate(x::AbstractVector, h::Int, n::Int) = view(x, gate(h, n))
 gate(x::AbstractMatrix, h::Int, n::Int) = view(x, gate(h, n), :)
 
 reverse(x::AbstractArray; dims=:) = Base.reverse(x; dims)
+reverse(x::Tuple) = Base.reverse(x)
 
 vec(x::AbstractArray) = Base.vec(x)
 vec(::Nothing) = nothing
@@ -167,9 +183,22 @@ end
 add!!(x::Number, y::Number) = x + y
 add!!(::Nothing, ::Nothing) = nothing
 
+_is_zero_init(f) = f in (zeros16, zeros32, zeros64, zerosC16, zerosC32, zerosC64)
+_is_zero_init(f::Partial) = isempty(f.kwargs) && _is_zero_init(f.f)
+
+_is_one_init(f) = f in (ones16, ones32, ones64, onesC16, onesC32, onesC64)
+_is_one_init(f::Partial) = isempty(f.kwargs) && _is_one_init(f.f)
+
 function init_rnn_hidden_state(rng::AbstractRNG, rnn, x::AbstractMatrix)
     y = similar(x, rnn.out_dims, Base.size(x, 2))
-    copyto!(y, rnn.init_state(rng, size(y)...))
+    init_state = rnn.init_state
+    if _is_zero_init(init_state)
+        fill!(y, false)
+    elseif _is_one_init(init_state)
+        fill!(y, true)
+    else
+        copyto!(y, init_state(rng, size(y)...))
+    end
     return ArrayInterface.aos_to_soa(y)
 end
 
@@ -194,9 +223,6 @@ expand(_, i::Tuple) = i
 expand(N, i::Integer) = ntuple(Returns(i), N)
 
 @non_differentiable expand(::Any...)
-
-stack1(xs) = mapfoldl(expanddims1, vcat, xs)
-expanddims1(x) = reshape(x, 1, size(x)...)
 
 set_refval!(x, y) = (x[] = y)
 
@@ -224,7 +250,7 @@ calculate_gain(_, __) = 1.0f0
 calculate_gain(::typeof(identity), _) = 1.0f0
 calculate_gain(::typeof(NNlib.sigmoid), _) = 1.0f0
 calculate_gain(::typeof(NNlib.sigmoid_fast), _) = 1.0f0
-calculate_gain(::typeof(NNlib.relu), _) = 2.0f0
+calculate_gain(::typeof(NNlib.relu), _) = √2.0f0
 calculate_gain(::typeof(tanh), _) = 5.0f0 / 3.0f0
 calculate_gain(::typeof(NNlib.tanh_fast), _) = 5.0f0 / 3.0f0
 function calculate_gain(::typeof(NNlib.leakyrelu), ::Nothing)

@@ -30,7 +30,7 @@ Training State containing:
   - `model`: `Lux` model.
   - `parameters`: Trainable Variables of the `model`.
   - `states`: Non-trainable Variables of the `model`.
-  - `optimizer`: Optimizer from `Optimisers.jl`.
+  - `optimizer`: Optimizer from [`Optimisers.jl`](@extref Optimisers :doc:`index`).
   - `optimizer_state`: Optimizer State.
   - `step`: Number of updates of the parameters made.
 
@@ -43,7 +43,7 @@ Internal fields:
 !!! warning
 
     Constructing this object directly shouldn't be considered a stable API. Use the
-    version with the Optimisers API.
+    version with the [Optimisers](@extref Optimisers :doc:`index`) API.
 """
 @concrete struct TrainState
     cache
@@ -114,7 +114,7 @@ Constructor for [`TrainState`](@ref).
   - `ps`: Parameters of the model.
   - `st`: States of the model.
   - `model`: `Lux` model.
-  - `optimizer`: Optimizer from `Optimisers.jl`.
+  - `optimizer`: Optimizer from [`Optimisers.jl`](@extref Optimisers :doc:`index`).
 
 ## Returns
 
@@ -256,7 +256,7 @@ const SYNC_DOCSTRING = """
 
 const COMPILE_OPTIONS_DOCSTRING = """
   - `compile_options`: Compile options for the reactant function. See
-    `Reactant.CompileOptions` for more details. This is only used for Reactant Backend.
+    [`Reactant.CompileOptions`](@extref) for more details. This is only used for Reactant Backend.
 """
 
 """
@@ -269,18 +269,18 @@ Compute the gradients of the objective function wrt parameters stored in `ts`.
 
 ## Backends & AD Packages
 
-| Supported Backends           | Packages Needed  |
-|:---------------------------- |:---------------- |
-| `AutoZygote`                 | `Zygote.jl`      |
-| `AutoReverseDiff(; compile)` | `ReverseDiff.jl` |
-| `AutoTracker`                | `Tracker.jl`     |
-| `AutoEnzyme`                 | `Enzyme.jl`      |
-| `AutoForwardDiff`            |                  |
-| `AutoMooncake`               | `Mooncake.jl`    |
+| Supported Backends                               | Packages Needed                         |
+|:------------------------------------------------ |:--------------------------------------- |
+| [`AutoZygote`](@extref ADTypes.AutoZygote)       | [`Zygote.jl`](@extref Zygote :doc:`index`) |
+| `AutoReverseDiff(; compile)`                     | `ReverseDiff.jl`                        |
+| `AutoTracker`                                    | `Tracker.jl`                            |
+| [`AutoEnzyme`](@extref ADTypes.AutoEnzyme)       | [`Enzyme.jl`](@extref Enzyme :doc:`index`) |
+| [`AutoForwardDiff`](@extref ADTypes.AutoForwardDiff) |                                     |
+| `AutoMooncake`                                   | `Mooncake.jl`                           |
 
 ## Arguments
 
-  - `ad`: Backend (from [ADTypes.jl](https://github.com/SciML/ADTypes.jl)) used to compute
+  - `ad`: Backend (from [ADTypes.jl](@extref ADTypes :doc:`index`)) used to compute
     the gradients.
   - `objective_function`: Objective function. The function must take 4 inputs -- model,
     parameters, states and data. The function must return 3 values -- loss, updated_state,
@@ -307,8 +307,8 @@ A 4-Tuple containing:
   - `AutoReverseDiff(; compile=true)` is not supported for Lux models with non-empty state
     `st`. Additionally the returned stats must be empty (`NamedTuple()`). We catch these
     issues in most cases and throw an error.
-  - AutoForwardDiff only works with parameters that are AbstractArrays
-    (e.g. ps=ComponentVector(ps))
+  - [`AutoForwardDiff`](@extref ADTypes.AutoForwardDiff) only works with parameters that are AbstractArrays
+    (e.g. `ps=ComponentVector(ps)` from [`ComponentArrays`](@extref ComponentArrays :doc:`index`))
 
 !!! danger "Aliased Gradients"
 

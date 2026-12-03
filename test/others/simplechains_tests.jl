@@ -59,6 +59,30 @@ import SimpleChains: static
             x_small = randn(StableRNG(1), Float32, 10, 10, 1, batch)
             __f_small = (x, p) -> sum(first(small_sc_model(x, p, st_small)))
 
+            loss = (x, p) -> __f_small(x, (; params=p))
+            x_ref = Float64.(x_small)
+            p_ref = Float64.(ps_small.params)
+            rng = StableRNG(2)
+            x_direction = randn(rng, size(x_ref))
+            p_direction = randn(rng, size(p_ref))
+            dx, dp = Zygote.gradient(loss, x_ref, p_ref)
+            # SimpleChains reuses its forward and pullback buffers.
+            x_derivative = sum(dx .* x_direction)
+            p_derivative = sum(dp .* p_direction)
+            h = cbrt(eps(Float64))
+            x_difference =
+                (
+                    loss(x_ref .+ h .* x_direction, p_ref) -
+                    loss(x_ref .- h .* x_direction, p_ref)
+                ) / (2h)
+            p_difference =
+                (
+                    loss(x_ref, p_ref .+ h .* p_direction) -
+                    loss(x_ref, p_ref .- h .* p_direction)
+                ) / (2h)
+            @test isapprox(x_derivative, x_difference; atol=1.0e-3, rtol=1.0e-3)
+            @test isapprox(p_derivative, p_difference; atol=1.0e-3, rtol=1.0e-3)
+
             # See https://github.com/LuxDL/Lux.jl/issues/644
             @test_gradients(
                 __f_small,
@@ -66,7 +90,7 @@ import SimpleChains: static
                 ps_small;
                 atol=1.0f-3,
                 rtol=1.0f-3,
-                broken_backends=[AutoEnzyme(), AutoMooncake()]
+                broken_backends=[AutoEnzyme()]
             )
         end
     end
@@ -138,7 +162,7 @@ import SimpleChains: static
                 ps;
                 atol=1.0f-3,
                 rtol=1.0f-3,
-                broken_backends=[AutoEnzyme(), AutoMooncake()],
+                broken_backends=[AutoEnzyme()],
                 soft_fail=[AutoForwardDiff(), AutoFiniteDiff()]
             )
         end
@@ -176,6 +200,16 @@ import SimpleChains: static
     ps2, st2 = Lux.setup(StableRNG(0), smodel2)
     @test length(ps2.params) == Lux.parameterlength(lux_model)
     @test size(first(smodel2(randn(Float32, 10, 3), ps2, st2))) == (5, 3)
+
+    @testset "Initialization with an unsupported Lux layer" begin
+        unsupported = Scale(
+            5; init_weight=(rng, dims...) -> error("unexpected initializer")
+        )
+        for lux_layer in (unsupported, Chain(lux_model, unsupported))
+            wrapper = SimpleChainsLayer(smodel.layer, lux_layer, static(true))
+            @test Lux.initialparameters(StableRNG(0), wrapper) == ps2
+        end
+    end
 end
 
 @testset "Preserve initialization functions: LuxDL/Lux.jl#582" begin

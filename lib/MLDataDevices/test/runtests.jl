@@ -23,7 +23,7 @@ for file in keys(testsuite)
     if file ∈ backend_test_files
         # Remove backend-specific tests unless that backend is being tested
         if BACKEND_GROUP == "all"
-            # Keep all
+            file == "amdgpu_tests" && !LuxTestUtils.has_amdgpu() && delete!(testsuite, file)
         elseif BACKEND_GROUP == "cpu"
             delete!(testsuite, file)
         elseif file == "$(BACKEND_GROUP)_tests"
@@ -37,6 +37,10 @@ end
 delete!(testsuite, "common")
 delete!(testsuite, "iterator_tests")
 delete!(testsuite, "misc_tests")
+# Static/QA checks are backend-agnostic; only run them on CPU (or full local) runs
+if BACKEND_GROUP ∉ ("all", "cpu")
+    delete!(testsuite, "qa_tests")
+end
 
 total_jobs = min(
     something(parsed_args.jobs, ParallelTestRunner.default_njobs()), length(keys(testsuite))

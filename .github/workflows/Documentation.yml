@@ -1,12 +1,7 @@
 name: Documentation
 
 permissions:
-  contents: write # contents permission to update benchmark contents in gh-pages branch
-  statuses: read
-  deployments: write # deployments permission to deploy GitHub pages website
-  pages: write
-  id-token: write
-  pull-requests: write
+  contents: read
 
 on:
   pull_request:
@@ -125,7 +120,7 @@ jobs:
           job_summary: true
       - uses: julia-actions/setup-julia@v3
         with:
-          version: "1.12"
+          version: "1"
       - uses: julia-actions/cache@v3
         with:
           cache-name: julia-cache;workflow=tutorial-cpu-${{ matrix.group }}-${{ github.event_name }}-${{ github.event.repository.default_branch }}-${{ github.sha }}
@@ -153,6 +148,11 @@ jobs:
   documentation:
     if: ${{ !contains(github.event.head_commit.message, '[skip docs]') }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      statuses: read
+      deployments: write
+      pull-requests: write
     # needs: [tutorial-cpu, tutorial-cuda]
     needs: [tutorial-cpu]
     steps:
@@ -166,7 +166,7 @@ jobs:
           job_summary: true
       - uses: julia-actions/setup-julia@v3
         with:
-          version: "1.12"
+          version: "1"
       - uses: julia-actions/cache@v3
         with:
           cache-name: julia-cache;workflow=documentation-${{ github.event_name }}-${{ github.event.repository.default_branch }}-${{ github.sha }}

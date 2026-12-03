@@ -1,7 +1,7 @@
 """
     FromFluxAdaptor(preserve_ps_st::Bool=false, force_preserve::Bool=false)
 
-Convert a Flux Model to Lux Model.
+Convert a [Flux](@extref Flux :doc:`index`) Model to Lux Model.
 
 !!! warning "`active` field"
 
@@ -46,7 +46,7 @@ end
 """
     Adapt.adapt(from::FromFluxAdaptor, L)
 
-Adapt a Flux model `L` to Lux model. See [`FromFluxAdaptor`](@ref) for more details.
+Adapt a [Flux](@extref Flux :doc:`index`) model `L` to Lux model. See [`FromFluxAdaptor`](@ref) for more details.
 """
 function Adapt.adapt(from::FromFluxAdaptor, L)
     if !is_extension_loaded(Val(:Flux))

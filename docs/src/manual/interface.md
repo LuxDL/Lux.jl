@@ -32,7 +32,7 @@ architecture cannot change.
 
 !!! tip
 
-    For people coming from Flux.jl background, this might be weird. We recommend checking
+    For people coming from [Flux.jl](@extref Flux :doc:`index`) background, this might be weird. We recommend checking
     out [the Flux to Lux migration guide](@ref migrate-from-flux) first before proceeding.
 
 ```@example layer_interface
@@ -174,7 +174,7 @@ LuxCore.apply(model, x, ps, st) # or `model(x, ps, st)`
 
 We accept any parameter type as long as we can fetch the parameters using
 `getproperty(obj, :parameter_name)`. This allows us to simultaneously support `NamedTuple`s
-and `ComponentArray`s. Let us go through a concrete example of what it means. Consider
+and [`ComponentArray`](@extref ComponentArrays ComponentArrays.ComponentArray)s. Let us go through a concrete example of what it means. Consider
 [`Dense`](@ref) which expects two parameters named `weight` and `bias`.
 
 !!! note "Automatic Differentiation"

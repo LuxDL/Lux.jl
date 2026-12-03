@@ -107,6 +107,22 @@ PartialsFn{T}(dual::ForwardDiff.Dual) where {T} = PartialsFn{T,typeof(dual)}(dua
 
 # Macro to define ForwardDiff overloads for array types that don't support scalar indexing
 macro define_forwarddiff_gpu_overloads(ArrayType)
+    seed_zero_expr = if isdefined(ForwardDiff, :_seed_zero_partials!)
+        quote
+            function ForwardDiff._seed_zero_partials!(
+                duals::$(esc(ArrayType)){ForwardDiff.Dual{T,V,N}}, x, idxs
+            ) where {T,V,N}
+                idxs_vec = collect(idxs)
+                seed = zero(ForwardDiff.Partials{N,V})
+                duals[idxs_vec] .=
+                    ForwardDiff.Dual{T,V,N}.(view(x, idxs_vec), Ref(seed))
+                return duals
+            end
+        end
+    else
+        nothing
+    end
+
     return quote
         # Overloaded seed! methods
         function ForwardDiff.seed!(
@@ -165,6 +181,9 @@ macro define_forwarddiff_gpu_overloads(ArrayType)
             return duals
         end
 
+        # ForwardDiff >= 1.4.6 uses _seed_zero_partials! which performs scalar indexing
+        $(seed_zero_expr)
+
         # Overloaded extract_gradient! methods
         function ForwardDiff.extract_gradient!(
             ::Type{T}, result::$(esc(ArrayType)), dual::ForwardDiff.Dual
@@ -195,7 +214,5 @@ macro define_forwarddiff_gpu_overloads(ArrayType)
     end
 end
 
-@static if pkgversion(ForwardDiff) ≥ v"1.0.1"
-    # Apply overloads for GPU arrays
-    @define_forwarddiff_gpu_overloads AnyGPUArray
-end
+# Apply overloads for GPU arrays
+@define_forwarddiff_gpu_overloads AnyGPUArray
