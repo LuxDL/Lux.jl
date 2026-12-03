@@ -66,3 +66,28 @@ layernorm
 ```@docs
 LuxLib.internal_operation_mode
 ```
+
+## Relationship with NNlib.jl
+
+Lux doesn't re-export all of `NNlib`; directly loading `NNlib` is the recommended approach
+for accessing general primitives and activation functions. See the
+[NNlib.jl Reference](@extref NNlib :doc:`reference`),
+[NNlib Activation Functions](@extref NNlib Activation-Functions), and
+[Flux Activation Functions](@extref Flux :doc:`reference/models/activation`).
+
+When working with Lux, prefer `LuxLib` over the following `NNlib` functions:
+
+!!! tip
+
+    Use `LuxLib.API.bias_activation!!` or `LuxLib.API.bias_activation` instead of
+    `NNlib.bias_act!`.
+
+!!! tip
+
+    Use `LuxLib.API.dropout` instead of `NNlib.dropout`.
+
+!!! tip
+
+    `NNlib.within_gradient` currently doesn't work for Enzyme. Prefer to use
+    `LuxLib.Utils.within_autodiff` if needed. Though pay heed that this function is
+    not part of the public API.

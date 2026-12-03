@@ -153,7 +153,8 @@ Standard convolutional layer.
         `size(output,d) == size(x,d) / stride` (possibly rounded) for each spatial
         dimension.
       + Periodic padding can achieved by pre-empting the layer with a
-        `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))`
+        `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))` (see
+        [`NNlib.pad_circular`](@extref))
 
   - `groups`: Expected to be an `Int`. It specifies the number of groups to divide a
               convolution into (set `groups = in_chs` for Depthwise Convolutions). `in_chs`
@@ -475,9 +476,9 @@ Exactly one of two keywords must be specified:
 
 Currently supported upsampling `mode`s and corresponding NNlib's methods are:
 
-  - `:nearest` -> `NNlib.upsample_nearest`
-  - `:bilinear` -> `NNlib.upsample_bilinear`
-  - `:trilinear` -> `NNlib.upsample_trilinear`
+  - `:nearest` -> [`NNlib.upsample_nearest`](@extref)
+  - `:bilinear` -> [`NNlib.upsample_bilinear`](@extref)
+  - `:trilinear` -> [`NNlib.upsample_trilinear`](@extref)
 
 # Extended Help
 
@@ -537,12 +538,12 @@ for interp in (:bilinear, :trilinear)
         function lux_upsample_scale_dispatch(
             ::StaticSymbol{$(Meta.quot(interp))}, x, scale, align_corners
         )
-            return $(nnlib_interp_func)(x, scale)
+            return $(nnlib_interp_func)(x, scale; align_corners)
         end
         function lux_upsample_size_dispatch(
             ::StaticSymbol{$(Meta.quot(interp))}, x, size, align_corners
         )
-            return $(nnlib_interp_func)(x; size)
+            return $(nnlib_interp_func)(x; size, align_corners)
         end
     end
 end
@@ -571,7 +572,7 @@ end
 Pixel shuffling layer with upscale factor `r`. Usually used for generating higher
 resolution images while upscaling them.
 
-See `NNlib.pixel_shuffle` for more details.
+See [`NNlib.pixel_shuffle`](@extref) for more details.
 
 ## Arguments
 

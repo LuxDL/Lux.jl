@@ -19,8 +19,11 @@ import { enhanceAppWithTabs } from "vitepress-plugin-tabs/client";
 
 import "@nolebase/vitepress-plugin-enhanced-readabilities/client/style.css";
 import "./style.css";
+import "./codeblocks.css";
 
 import "virtual:mathjax-styles.css";
+
+import { initCodeBlocks } from "./codeblocks";
 
 export const Theme: ThemeConfig = {
   extends: DefaultTheme,
@@ -45,6 +48,7 @@ export const Theme: ThemeConfig = {
       "CopyOrDownloadAsMarkdownButtons",
       CopyOrDownloadAsMarkdownButtons,
     );
+    initCodeBlocks(router);
   },
 };
 export default Theme;

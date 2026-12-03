@@ -1,6 +1,6 @@
 # [Compiling Lux Models using `Reactant.jl`](@id reactant-compilation)
 
-Quoting the Reactant.jl Readme:
+Quoting the [Reactant.jl](@extref Reactant :doc:`index`) Readme:
 
 > Reactant takes Julia function and compile it into MLIR and run fancy optimizations on top
 > of it, including using EnzymeMLIR for automatic differentiation, and create relevant
@@ -17,8 +17,9 @@ using Functors, Optimisers, Printf
 
 !!! tip "Running on alternate accelerators"
 
-    `Reactant.set_default_backend("gpu")` sets the default backend to CUDA and
-    `Reactant.set_default_backend("tpu")` sets the default backend to TPU.
+    `Reactant.set_default_backend("gpu")` sets the default backend to
+    [CUDA](@extref CUDA :doc:`index`) and `Reactant.set_default_backend("tpu")` sets the
+    default backend to TPU.
 
 !!! tip "Using the `TrainState` API"
 
@@ -65,8 +66,8 @@ pred_lux, _ = model(x, ps, Lux.testmode(st))
 ```
 
 To run it using `XLA` we need to compile the model. We can do this using the
-`Reactant.@compile` macro. Note that the inputs need to be moved to the device using
-[`reactant_device`](@ref) first.
+[`Reactant.@compile`](@extref Reactant Reactant.Compiler.@compile) macro. Note that the
+inputs need to be moved to the device using [`reactant_device`](@ref) first.
 
 ```@example compile_lux_model
 model_compiled = @compile model(x_ra, ps_ra, Lux.testmode(st_ra))
@@ -81,7 +82,7 @@ pred_lux .- Array(pred_compiled)
 ```
 
 The difference is very small as we would expect. Now, let's try to differentiate the
-output of the model. We need to use `Enzyme.jl` to do this.
+output of the model. We need to use [`Enzyme.jl`](@extref Enzyme :doc:`index`) to do this.
 
 ```@example compile_lux_model
 function loss_function(model, ps, st, x, y)
@@ -91,7 +92,8 @@ end
 nothing # hide
 ```
 
-We will use `Zygote.jl` to compute the gradient of the loss function for the vanilla model.
+We will use [`Zygote.jl`](@extref Zygote :doc:`index`) to compute the gradient of the loss
+function for the vanilla model.
 
 ```@example compile_lux_model
 loss_function(model, ps, st, x, y)
@@ -99,7 +101,8 @@ loss_function(model, ps, st, x, y)
 ∂ps_zyg = only(Zygote.gradient(ps -> loss_function(model, ps, st, x, y), ps))
 ```
 
-Now we will compile the gradient function using `Reactant.@compile`.
+Now we will compile the gradient function using
+[`Reactant.@compile`](@extref Reactant Reactant.Compiler.@compile).
 
 ```@example compile_lux_model
 function enzyme_gradient(model, ps, st, x, y)
@@ -128,7 +131,8 @@ boilerplate. Simply follow the following steps:
    device. Note that you might want to use [`DeviceIterator`](@ref) to move the data
    loader to the device with an iterator.
 3. Construct a `TrainState` using [`Training.TrainState`](@ref).
-4. And most importantly use `AutoEnzyme`/`AutoReactant` while calling
+4. And most importantly use [`AutoEnzyme`](@extref ADTypes ADTypes.AutoEnzyme) /
+   [`AutoReactant`](@extref ADTypes ADTypes.AutoReactant) while calling
    [`Training.single_train_step!`](@ref) or [`Training.single_train_step`](@ref).
 
 ```@example compile_lux_model

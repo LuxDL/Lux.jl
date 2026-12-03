@@ -4,7 +4,7 @@
 """
     FluxLayer(layer)
 
-Serves as a compatibility layer between Flux and Lux. This uses `Optimisers.destructure`
+Serves as a compatibility layer between [Flux](@extref Flux :doc:`index`) and Lux. This uses [`Optimisers.destructure`](@extref)
 API internally.
 
 !!! warning
@@ -15,7 +15,7 @@ API internally.
 !!! warning
 
     Introducing this Layer in your model will lead to type instabilities, given the way
-    `Optimisers.destructure` works.
+    [`Optimisers.destructure`](@extref) works.
 
 ## Arguments
 
@@ -51,7 +51,7 @@ Base.show(io::IO, ::MIME"text/plain", l::FluxLayer) = print(io, "FluxLayer($(l.l
     SimpleChainsLayer(layer, to_array::Union{Bool, Val}=Val(false))
     SimpleChainsLayer(layer, lux_layer, to_array)
 
-Wraps a `SimpleChains` layer into a `Lux` layer. All operations are performed using
+Wraps a [`SimpleChains`](@extref SimpleChains :doc:`index`) layer into a `Lux` layer. All operations are performed using
 `SimpleChains` but the layer satisfies the `AbstractLuxLayer` interface.
 
 `ToArray` is a boolean flag that determines whether the output should be converted to a

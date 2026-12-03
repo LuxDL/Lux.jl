@@ -2,9 +2,7 @@
 
 ## Installation
 
-Install [Julia v1.10 or above](https://julialang.org/downloads/). Lux.jl is available
-through the Julia package manager. You can enter it by pressing `]` in the REPL and then
-typing `add Lux`. Alternatively, you can also do
+Requires [Julia v1.10 or above](https://julialang.org/downloads/). Install `Lux.jl` via `Pkg.add("Lux")`:
 
 ```julia
 import Pkg
@@ -13,15 +11,16 @@ Pkg.add("Lux")
 
 !!! tip "Update to v1"
 
-    If you are using a pre-v1 version of Lux.jl, please see the
-    [Updating to v1 section](@ref updating-to-v1) for instructions on how to update.
+    If you are using a pre-v1 version of Lux.jl, see the
+    [Updating to v1 section](@ref updating-to-v1).
 
 ## Quickstart
 
 !!! tip "Pre-Requisites"
 
-    You need to install `Optimisers`, `Reactant` and `Enzyme` if not done already.
-    `Pkg.add(["Optimisers", "Enzyme", "Reactant"])`
+    Install [`Optimisers.jl`](@extref Optimisers :doc:`index`),
+    [`Enzyme.jl`](@extref Enzyme :doc:`index`), and [`Reactant.jl`](@extref Reactant :doc:`index`)
+    via `Pkg.add(["Optimisers", "Enzyme", "Reactant"])`.
 
 ```@example quickstart
 using Lux, Random, Optimisers, Enzyme, Reactant
@@ -42,9 +41,9 @@ Build the model
 model = Chain(Dense(128, 256, tanh), Chain(Dense(256, 256, tanh), Dense(256, 10)))
 ```
 
-Models don't hold parameters and states so initialize them. From there on, we can just use
-our standard AD and Optimisers API. However, here we will show how to use Lux's Training
-API that provides an uniform API over all supported AD systems.
+Models don't hold parameters and states, so initialize them with [`LuxCore.setup`](@ref) (`Lux.setup`).
+We use Lux's [Training API](@ref Training-API) below (with [`Optimisers.Adam`](@extref)), which provides
+a uniform interface over all supported AD systems.
 
 ```@example quickstart
 # Get the device determined by Lux
@@ -165,36 +164,21 @@ nothing #hide
 
 !!! tip "Training with Optimization.jl"
 
-    If you are coming from the SciML ecosystem and want to use Optimization.jl, please
-    refer to the [Optimization.jl Tutorial](@ref Optimization-Lux-Tutorial).
+    If you are coming from the SciML ecosystem and want to use
+    [Optimization.jl](@extref Optimization :doc:`index`), refer to the
+    [Optimization.jl Tutorial](@ref Optimization-Lux-Tutorial).
 
-## Additional Packages
+## Hardware Backends
 
-`LuxDL` hosts various packages that provide additional functionality for Lux.jl. All
-packages mentioned in this documentation are available via the Julia General Registry.
-
-You can install all those packages via `import Pkg; Pkg.add(<package name>)`.
-
-## Reactant & XLA (CPU/GPU/TPU) Support
-
-Lux.jl supports XLA compilation for CPU, GPU, and TPU using
-[Reactant.jl](https://github.com/EnzymeAD/Reactant.jl).
-
-## Native Julia GPU Support
-
-!!! warning
-
-    Using accelerators via Reactant and XLA is the preferred way to use GPUs with Lux.jl.
+Lux.jl uses [Reactant.jl](@extref Reactant :doc:`index`) as its recommended XLA backend
+for CPU, GPU, and TPU execution (see [Reactant.jl configuration](@extref Reactant :doc:`introduction/configuration`)
+and [Compiling Lux Models](@ref reactant-compilation)).
 
 !!! danger "AMD GPU Users"
 
-    For AMD GPUs, we **strongly recommend using Reactant** instead of native AMDGPU.jl
-    support. Native AMDGPU.jl support is experimental with known issues including deadlocks.
-    Reactant provides superior performance and reliability for AMD hardware.
+    For AMD GPUs, we **strongly recommend using Reactant** instead of native `AMDGPU.jl`,
+    which is experimental and has known issues including deadlocks.
 
-GPU Support for Lux.jl requires loading additional packages:
-
-- [`LuxCUDA.jl`](https://github.com/LuxDL/LuxCUDA.jl) for CUDA support.
-- [`AMDGPU.jl`](https://github.com/JuliaGPU/AMDGPU.jl) for AMDGPU support (not recommended, use Reactant instead).
-- [`Metal.jl`](https://github.com/JuliaGPU/Metal.jl) for Apple Metal support.
-- [`oneAPI.jl`](https://github.com/JuliaGPU/oneAPI.jl) for oneAPI support.
+For native Julia GPU execution without Reactant (`LuxCUDA.jl` /
+[CUDA.jl](@extref CUDA :doc:`installation/overview`), `AMDGPU.jl`, `Metal.jl`, or `oneAPI.jl`),
+see [GPU Management](@ref).

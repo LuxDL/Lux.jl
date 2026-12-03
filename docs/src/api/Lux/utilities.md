@@ -33,7 +33,8 @@ Loss Functions Objects take 2 forms of inputs:
 
 !!! warning
 
-    When using ChainRules.jl compatible AD (like Zygote), we only compute the gradients
+    When using [`ChainRules.jl`](@extref ChainRulesCore :doc:`index`) compatible AD
+    (like [`Zygote`](@extref Zygote :doc:`index`)), we only compute the gradients
     wrt the inputs and drop any gradients wrt the targets.
 
 ```@docs

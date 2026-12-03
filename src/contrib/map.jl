@@ -2,7 +2,7 @@
     layer_map(f, l::AbstractLuxLayer, ps, st::NamedTuple)
 
 Map the function `f` over the model `l`, with the parameters `ps` and states `st`. This is
-different from `Functors.fmap` since it zips the layers, parameters, and states and invokes
+different from [`Functors.fmap`](@extref) since it zips the layers, parameters, and states and invokes
 the function on all of them together.
 
 !!! tip "KeyPath provided to the function"
@@ -17,7 +17,7 @@ the function on all of them together.
 ## Call Signature for `f`
 
   - Must take 4 inputs -- `AbstractLuxLayer`, Corresponding Parameters, Corresponding
-    States, and the `Functors.KeyPath` to the layer.
+    States, and the [`Functors.KeyPath`](@extref) to the layer.
   - Must return a tuple of 3 elements -- `AbstractLuxLayer`, new parameters and the new
     states.
 

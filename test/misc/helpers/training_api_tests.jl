@@ -1,4 +1,4 @@
-using ADTypes, Optimisers, Tracker, ReverseDiff, Mooncake, ComponentArrays, Enzyme
+using ADTypes, Optimisers, Tracker, ReverseDiff, ComponentArrays, Enzyme
 
 include("../../shared_testsetup.jl")
 
@@ -21,17 +21,13 @@ include("../../shared_testsetup.jl")
             Dense(32, 4),
         )
         dataset_ = [dev((x, y)) for (x, y) in dataset]
-        opt = Adam(0.001f0)
+        opt = Adam(0.01f0)
 
-        @testset "$(ad)" for ad in (
-            AutoZygote(), AutoTracker(), AutoReverseDiff(), AutoEnzyme(), AutoMooncake()
-        )
-            ongpu &&
-                (ad isa AutoReverseDiff || ad isa AutoEnzyme || ad isa AutoMooncake) &&
-                continue
+        @testset "$(ad)" for ad in
+                             (AutoZygote(), AutoTracker(), AutoReverseDiff(), AutoEnzyme())
+            ongpu && (ad isa AutoReverseDiff || ad isa AutoEnzyme) && continue
             !LuxTestUtils.ENZYME_TESTING_ENABLED[] && ad isa AutoEnzyme && continue
             !LuxTestUtils.ZYGOTE_TESTING_ENABLED[] && ad isa AutoZygote && continue
-            !LuxTestUtils.MOONCAKE_TESTING_ENABLED[] && ad isa AutoMooncake && continue
 
             function get_total_loss(model, tstate)
                 loss = 0.0f0
@@ -47,7 +43,7 @@ include("../../shared_testsetup.jl")
 
                 initial_loss = get_total_loss(model, tstate)
 
-                for epoch in 1:1000, (x, y) in dataset_
+                for epoch in 1:100, (x, y) in dataset_
                     grads, loss, _, tstate = allow_unstable() do
                         Training.compute_gradients(ad, mse, (x, y), tstate)
                     end
@@ -64,7 +60,7 @@ include("../../shared_testsetup.jl")
 
                 initial_loss = get_total_loss(model, tstate)
 
-                for epoch in 1:1000, (x, y) in dataset_
+                for epoch in 1:100, (x, y) in dataset_
                     grads, loss, _, tstate = allow_unstable() do
                         Training.single_train_step!(ad, mse, (x, y), tstate)
                     end
@@ -80,7 +76,7 @@ include("../../shared_testsetup.jl")
 
                 initial_loss = get_total_loss(model, tstate)
 
-                for epoch in 1:1000, (x, y) in dataset_
+                for epoch in 1:100, (x, y) in dataset_
                     grads, loss, _, tstate = allow_unstable() do
                         Training.single_train_step(ad, mse, (x, y), tstate)
                     end

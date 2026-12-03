@@ -13,8 +13,8 @@ learning models.
 | --------------------------------- | ----------------------- | ------------------------------------------------ |
 | `Random.jl`                       | `Array`                 |                                                  |
 | `StableRNGs.jl`                   | `Array`                 |                                                  |
-| `CUDA.CURAND.default_rng()`       | `CuArray`               |                                                  |
-| `CUDA.default_rng()`              | `CuArray`               |                                                  |
+| [`CUDA.cuRAND.library_rng()`](@extref CUDA :doc:`lib/curand`) | `CuArray` | |
+| [`CUDA.default_rng()`](@extref CUDA :doc:`lib/curand`) | `CuArray` | |
 | `GPUArrays.default_rng(CuArray)`  | `CuArray`               |                                                  |
 | `AMDGPU.rocrand_rng()`            | `ROCArray`              |                                                  |
 | `AMDGPU.gpuarrays_rng()`          | `ROCArray`              |                                                  |

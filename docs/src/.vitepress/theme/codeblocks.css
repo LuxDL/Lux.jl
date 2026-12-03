@@ -1,0 +1,466 @@
+/* VitePress theme integration for DocumenterCodeBlocks.jl:
+ *   1. JuliaSyntax token colors (light :root + dark html.dark)
+ *   2. .vp-doc .dcb-code-block layout matching VitePress code blocks
+ *   3. Line numbers gutter, line/block highlights, and .block-link permalink
+ *   4. .vp-doc .dcb-signature pre docstring signature blocks
+ *   5. Doxygen-style reference hover popups (.ref-popup)
+ */
+
+/* ---- Theme tokens (light defaults; dark overrides on html.dark) ---- */
+
+:root {
+  /* JuliaSyntax highlighter tokens */
+  --jl-keyword: #d73a49;
+  --jl-string: #032f62;
+  --jl-comment: #6a737d;
+  --jl-number: #005cc5;
+  --jl-macro: #6f42c1;
+  --jl-operator: var(--jl-function);
+  --jl-function: #4078f2;
+  --jl-type: #c18401;
+  --jl-prompt: #2e8b57;
+
+  /* Line numbers + highlights */
+  --ln-digits: 2;
+  --ln-bg: var(--vp-code-block-bg, #f6f6f7);
+  --ln-fg: #a5a5a5;
+  --ln-fg-hover: var(--vp-c-brand-1, #2e63b8);
+  --ln-border: var(--vp-c-divider, #dbdbdb);
+  --ln-hl-bg: rgba(255, 208, 42, 0.18);
+  --ln-hl-gutter-bg: color-mix(in srgb, #ffd02a 18%, var(--ln-bg));
+  --ln-hl-fg: #6a5c1e;
+  --ln-copied: #259a12;
+
+  /* Reference hover popup */
+  --refpop-bg: var(--vp-c-bg-elv, #ffffff);
+  --refpop-fg: var(--vp-c-text-1, #222222);
+  --refpop-border: var(--vp-c-divider, #dbdbdb);
+  --refpop-accent: var(--vp-c-brand-1, #2e63b8);
+  --refpop-hover-bg: var(--vp-c-bg-soft, #f5f5f5);
+  --refpop-shadow: var(--vp-shadow-3, 0 6px 24px rgba(0, 0, 0, 0.16));
+}
+
+html.dark {
+  --jl-keyword: #ff7b72;
+  --jl-string: #a5d6ff;
+  --jl-comment: #8b949e;
+  --jl-number: #79c0ff;
+  --jl-macro: #d2a8ff;
+  --jl-function: #61afef;
+  --jl-type: #e5c07b;
+  --jl-prompt: #56d364;
+
+  --ln-bg: var(--vp-code-block-bg, #161618);
+  --ln-fg: #5e6d6f;
+  --ln-fg-hover: var(--vp-c-brand-1, #6eb0e8);
+  --ln-border: var(--vp-c-divider, #5e6d6f);
+  --ln-hl-bg: rgba(255, 208, 42, 0.10);
+  --ln-hl-gutter-bg: color-mix(in srgb, #ffd02a 10%, var(--ln-bg));
+  --ln-hl-fg: #d8c56a;
+  --ln-copied: #259a12;
+
+  --refpop-bg: var(--vp-c-bg-elv, #1f2424);
+  --refpop-fg: var(--vp-c-text-1, #ffffff);
+  --refpop-border: var(--vp-c-divider, #5e6d6f);
+  --refpop-accent: var(--vp-c-brand-1, #4c9aff);
+  --refpop-hover-bg: var(--vp-c-bg-soft, #282f2f);
+  --refpop-shadow: var(--vp-shadow-3, 0 6px 24px rgba(0, 0, 0, 0.5));
+}
+
+/* ---- JuliaSyntax token classes ---- */
+
+/* Prevent iOS Safari text autosizing from inflating wide code blocks. */
+.vp-doc .dcb-code-block pre,
+.vp-doc .dcb-signature pre {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Bare `code` selector covers both <pre><code> blocks and .ref-tip-sig. */
+code .julia-keyword { color: var(--jl-keyword); }
+code .julia-string { color: var(--jl-string); }
+code .julia-comment { color: var(--jl-comment); font-style: italic; }
+code .julia-number { color: var(--jl-number); }
+code .julia-macro { color: var(--jl-macro); }
+code .julia-symbol { color: var(--jl-macro); }
+code .julia-operator { color: var(--jl-operator); }
+code .julia-function,
+code .julia-funcall { color: var(--jl-function); }
+code .julia-builtin { color: var(--jl-function); font-weight: 600; }
+code .julia-type { color: var(--jl-type); }
+
+pre code .julia-prompt {
+  color: var(--jl-prompt);
+  font-weight: 700;
+}
+
+/* Reference links: soft dotted underline, solid while hovering the block. */
+pre code a.julia-ref {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 2px;
+}
+
+pre:hover code a.julia-ref {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+/* ---- VitePress code block container (.dcb-code-block) ---- */
+
+.vp-doc .dcb-code-block {
+  position: relative;
+  margin: 16px -24px;
+  background-color: var(--vp-code-block-bg);
+  overflow: hidden;
+  transition: background-color 0.5s;
+}
+
+@media (min-width: 640px) {
+  .vp-doc .dcb-code-block {
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+}
+
+.vp-doc li .dcb-code-block,
+.vp-doc .custom-block .dcb-code-block {
+  margin: 8px 0;
+  border-radius: 8px;
+}
+
+/* Keep <pre> stationary so .block-link stays pinned; <code> is the h-scrollport. */
+.vp-doc .dcb-code-block pre[id^="c-"] {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 20px 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.vp-doc .dcb-code-block pre[id^="c-"] > code {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 24px;
+  overflow-x: auto;
+  line-height: var(--vp-code-line-height, 1.7);
+  font-size: var(--vp-code-font-size, 0.875em);
+  color: var(--vp-code-block-color, var(--vp-c-text-1));
+  transition: color 0.5s;
+}
+
+/* VitePress copy button and language label parity */
+.vp-doc .dcb-code-block > button.copy {
+  direction: ltr;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  border: 1px solid var(--vp-code-copy-code-border-color);
+  border-radius: 4px;
+  width: 40px;
+  height: 40px;
+  background-color: var(--vp-code-copy-code-bg);
+  opacity: 0;
+  cursor: pointer;
+  background-image: var(--vp-icon-copy);
+  background-position: 50%;
+  background-size: 20px;
+  background-repeat: no-repeat;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    opacity 0.25s;
+}
+
+.vp-doc .dcb-code-block:hover > button.copy,
+.vp-doc .dcb-code-block > button.copy:focus,
+.vp-doc .dcb-code-block > button.copy.copied {
+  opacity: 1;
+}
+
+.vp-doc .dcb-code-block > button.copy:hover,
+.vp-doc .dcb-code-block > button.copy.copied {
+  border-color: var(--vp-code-copy-code-hover-border-color);
+  background-color: var(--vp-code-copy-code-hover-bg);
+}
+
+.vp-doc .dcb-code-block > button.copy.copied,
+.vp-doc .dcb-code-block > button.copy:hover.copied {
+  border-radius: 0 4px 4px 0;
+  background-color: var(--vp-code-copy-code-hover-bg);
+  background-image: var(--vp-icon-copied);
+}
+
+.vp-doc .dcb-code-block > button.copy.copied::before,
+.vp-doc .dcb-code-block > button.copy:hover.copied::before {
+  position: relative;
+  top: -1px;
+  transform: translateX(calc(-100% - 1px));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--vp-code-copy-code-hover-border-color);
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  padding: 0 10px;
+  width: fit-content;
+  height: 40px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-code-copy-code-active-text);
+  background-color: var(--vp-code-copy-code-hover-bg);
+  white-space: nowrap;
+  content: var(--vp-code-copy-copied-text-content, "Copied");
+}
+
+.vp-doc .dcb-code-block > span.lang {
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vp-code-lang-color);
+  pointer-events: none;
+  transition: color 0.4s, opacity 0.4s;
+}
+
+.vp-doc .dcb-code-block:hover > span.lang,
+.vp-doc .dcb-code-block:hover > button.copy + span.lang,
+.vp-doc .dcb-code-block > button.copy:focus + span.lang {
+  opacity: 0;
+}
+
+/* ---- Line numbers & sticky gutter ---- */
+
+/* Re-join <details>::details-content to the border-box inherit chain so
+ * controls inside .jldocstring.custom-block keep exact 40px outer sizing. */
+::details-content {
+  box-sizing: inherit;
+}
+
+.vp-doc .dcb-code-block pre[id^="c-"] > code.line-numbers.line-numbers {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  counter-reset: line;
+}
+
+.vp-doc .dcb-code-block code.line-numbers > .code-lines {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding-right: 24px;
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line {
+  display: block;
+  counter-increment: line;
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line-num {
+  position: sticky;
+  left: 0;
+  display: inline-block;
+  box-sizing: border-box;
+  width: calc(var(--ln-digits) * 1ch + 1.5em);
+  padding-right: 0.75em;
+  margin-right: 0.75rem;
+  text-align: right;
+  color: var(--ln-fg);
+  background: var(--ln-bg);
+  border-right: 1px solid var(--ln-border);
+  user-select: none;
+  cursor: pointer;
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line-num::before {
+  content: counter(line);
+}
+
+/* Opaque mask over the margin-right gap so horizontally scrolled code never
+ * peeks through between the gutter border and the code text. */
+.vp-doc .dcb-code-block code.line-numbers .line-num::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 1px);
+  top: 0;
+  bottom: 0;
+  width: 0.75rem;
+  background: var(--ln-bg);
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line.hl .line-num::after {
+  background: linear-gradient(var(--ln-hl-bg), var(--ln-hl-bg)), var(--ln-bg);
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line-num:hover {
+  color: var(--ln-fg-hover);
+}
+
+/* ---- Line & block highlights ---- */
+
+.vp-doc .dcb-code-block code.line-numbers .line.hl {
+  background: var(--ln-hl-bg);
+}
+
+.vp-doc .dcb-code-block code.line-numbers .line.hl .line-num {
+  background: var(--ln-hl-gutter-bg);
+  color: var(--ln-hl-fg);
+}
+
+.vp-doc .dcb-code-block pre[id^="c-"].hl-block {
+  box-shadow: inset 0 0 0 1px var(--ln-fg-hover);
+  border-radius: inherit;
+}
+
+/* ---- Permalink button (left of VitePress button.copy) ---- */
+
+.vp-doc .dcb-code-block .block-link.block-link {
+  position: absolute;
+  top: 12px;
+  right: 56px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--vp-code-copy-code-border-color);
+  border-radius: 4px;
+  background-color: var(--vp-code-copy-code-bg);
+  color: var(--vp-c-text-2, #666666);
+  text-decoration: none;
+  opacity: 0;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    color 0.25s,
+    opacity 0.25s;
+}
+
+.vp-doc .dcb-code-block:hover .block-link.block-link,
+.vp-doc .dcb-code-block .block-link.block-link:focus {
+  opacity: 1;
+}
+
+.vp-doc .dcb-code-block .block-link.block-link:hover,
+.vp-doc .dcb-code-block .block-link.block-link:focus {
+  border-color: var(--vp-code-copy-code-hover-border-color);
+  background-color: var(--vp-code-copy-code-hover-bg);
+  color: var(--vp-c-text-1, var(--ln-fg-hover));
+  opacity: 1;
+}
+
+.vp-doc .dcb-code-block .block-link.block-link.copied,
+.vp-doc .dcb-code-block .block-link.block-link.copied:hover {
+  border-color: var(--vp-code-copy-code-hover-border-color);
+  background-color: var(--vp-code-copy-code-hover-bg);
+  color: var(--ln-copied);
+  opacity: 1;
+}
+
+.vp-doc .dcb-code-block .block-link svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---- Docstring signature blocks (.dcb-signature) ---- */
+
+.vp-doc .jldocstring.custom-block .dcb-signature pre,
+.vp-doc .dcb-signature pre {
+  margin: 8px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--vp-code-block-bg);
+  overflow-x: auto;
+  line-height: var(--vp-code-line-height, 1.7);
+}
+
+.vp-doc .jldocstring.custom-block .dcb-signature pre code,
+.vp-doc .dcb-signature pre code {
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  font-size: var(--vp-code-font-size, 0.875em);
+  color: var(--vp-code-block-color, var(--vp-c-text-1));
+  white-space: pre;
+}
+
+/* ---- Reference hover popup (.ref-popup) ---- */
+
+.ref-popup {
+  display: none;
+  position: absolute;
+  z-index: 200; /* above VitePress navbar (--vp-z-index-nav: 30) and sidebar (40) */
+  width: max-content;
+  max-width: min(64rem, calc(100vw - 2rem));
+  background: var(--refpop-bg);
+  color: var(--refpop-fg);
+  border: 1px solid var(--refpop-border);
+  border-radius: 6px;
+  box-shadow: var(--refpop-shadow);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.ref-popup .ref-popup-targets {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--refpop-border);
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.ref-popup .ref-popup-targets li {
+  margin: 0;
+  padding: 0;
+}
+
+.ref-popup .ref-popup-targets a {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  color: var(--refpop-accent);
+  font-family: var(--vp-font-family-mono, monospace);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ref-popup .ref-popup-targets li.selected a,
+.ref-popup .ref-popup-targets a:hover {
+  background: var(--refpop-hover-bg);
+}
+
+.ref-popup .ref-tip {
+  padding: 0.5rem 0.75rem;
+}
+
+.ref-popup .ref-tip-sig {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: var(--vp-font-family-mono, monospace);
+  font-size: 0.875rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.ref-popup .ref-tip-brief {
+  margin: 0.375rem 0 0;
+  opacity: 0.9;
+}

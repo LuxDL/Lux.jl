@@ -1,5 +1,6 @@
 using Static, ComponentArrays, Optimisers, Functors
 using Tracker, ReverseDiff, ForwardDiff
+using NNlib: NNlib
 
 include("../shared_testsetup.jl")
 
@@ -7,9 +8,7 @@ include("../shared_testsetup.jl")
     @testset "$mode" for (mode, aType, dev, ongpu) in MODES
         _rng = get_default_rng(mode)
         @test randn(_rng, 10, 2) != randn(_rng, 10, 2)
-        @test randn(Lux.replicate(_rng), 10, 2) == randn(Lux.replicate(_rng), 10, 2) broken = (
-            mode == "amdgpu"
-        )
+        @test randn(Lux.replicate(_rng), 10, 2) == randn(Lux.replicate(_rng), 10, 2)
     end
 end
 
@@ -117,10 +116,20 @@ end
     rng = StableRNG(12345)
 
     @testset "$mode" for (mode, aType, dev, ongpu) in MODES
-        rnn = RNNCell(3 => 5; init_state=Lux.zeros32)
-        x = randn(rng, Float32, 3, 2, 2)
-        @test Lux.Utils.init_rnn_hidden_state(rng, rnn, view(dev(x), :, 1, :)) ==
-            aType(zeros(Float32, 5, 2))
+        x = view(dev(randn(rng, Float32, 3, 2, 2)), :, 1, :)
+        for init_fn in (Lux.zeros32, Lux.zeros32(), Lux.zeros32(rng), Lux.zeros64)
+            rnn = RNNCell(3 => 5; init_state=init_fn)
+            @test Lux.Utils.init_rnn_hidden_state(rng, rnn, x) ==
+                aType(zeros(Float32, 5, 2))
+        end
+        for init_fn in (Lux.ones32, Lux.ones32(), Lux.ones32(rng), Lux.ones64)
+            rnn = RNNCell(3 => 5; init_state=init_fn)
+            @test Lux.Utils.init_rnn_hidden_state(rng, rnn, x) == aType(ones(Float32, 5, 2))
+        end
+        rnn_custom = RNNCell(3 => 5; init_state=Lux.glorot_uniform)
+        h_custom = Lux.Utils.init_rnn_hidden_state(rng, rnn_custom, x)
+        @test h_custom isa aType{Float32,2}
+        @test size(h_custom) == (5, 2)
     end
 end
 
@@ -318,4 +327,12 @@ end
 
     y_t = first(nn(x_t, ps, st))
     @test y_t isa AbstractArray{<:ReverseDiff.TrackedReal}
+end
+
+@testset "Utils.calculate_gain" begin
+    @test Lux.Utils.calculate_gain(relu, nothing) ≈ √2.0f0
+    @test Lux.Utils.calculate_gain(NNlib.relu, nothing) ≈ √2.0f0
+    @test Lux.Utils.calculate_gain(identity, nothing) == 1.0f0
+    @test Lux.Utils.calculate_gain(tanh, nothing) == 5.0f0 / 3.0f0
+    @test Lux.Utils.calculate_gain(NNlib.leakyrelu, 0.0f0) ≈ √2.0f0
 end

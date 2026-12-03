@@ -13,11 +13,6 @@ function (rnn::AbstractRecurrentCell)((x, carry), ps, st::NamedTuple)
     return (vec(y), vec.(carry₂)), stₙ
 end
 
-abstract type AbstractTimeSeriesDataBatchOrdering end
-
-struct TimeLastIndex <: AbstractTimeSeriesDataBatchOrdering end
-struct BatchLastIndex <: AbstractTimeSeriesDataBatchOrdering end
-
 function time_dimension_size(x::AbstractArray, ::BatchLastIndex)
     ndims(x) == 2 && return size(x, ndims(x))
     return size(x, ndims(x) - 1)
@@ -43,7 +38,7 @@ LuxOps.eachslice(x::AbstractMatrix, ::BatchLastIndex) = LuxOps.eachslice(x, Val(
 function init_rnn_weight(rng::AbstractRNG, init_weight, hidden_dims, dims)
     if init_weight === nothing
         bound = inv(sqrt(hidden_dims))
-        y = randn32(rng, dims...)
+        y = rand32(rng, dims...)
         @. y = (y - 0.5f0) * 2 * bound
         return y
     end
@@ -67,9 +62,9 @@ automatically operate over a sequence of inputs.
 
 !!! warning "Relation to `Flux.Recur`"
 
-    This is completely distinct from `Flux.Recur`. It doesn't make the `cell` stateful,
+    This is completely distinct from [`Flux.Recur`](@extref Flux :doc:`guide/models/recurrence`). It doesn't make the `cell` stateful,
     rather allows operating on an entire sequence of inputs at once. See
-    [`StatefulRecurrentCell`](@ref) for functionality similar to `Flux.Recur`.
+    [`StatefulRecurrentCell`](@ref) for functionality similar to [`Flux.Recur`](@extref Flux :doc:`guide/models/recurrence`).
 
 ## Arguments
 
@@ -168,17 +163,80 @@ function (r::Recurrence{False})(x::Union{AbstractVector,NTuple}, ps, st::NamedTu
     return out, st
 end
 
+struct _RecurrenceNode{O}
+    prev::Union{Nothing,_RecurrenceNode{O}}
+    val::O
+end
+
+_RecurrenceNode(::Nothing, val::O) where {O} = _RecurrenceNode{O}(nothing, val)
+_RecurrenceNode(prev::_RecurrenceNode{O}, val::O) where {O} = _RecurrenceNode{O}(prev, val)
+
+function _widen_recurrence_node(::Type{P}, node::_RecurrenceNode) where {P}
+    prev = node.prev === nothing ? nothing : _widen_recurrence_node(P, node.prev)
+    val = node.val isa P ? node.val : convert(P, node.val)
+    return _RecurrenceNode{P}(prev, val)
+end
+
+function _RecurrenceNode(prev::_RecurrenceNode{O}, val::V) where {O,V}
+    P = promote_type(O, V)
+    val_p = val isa P ? val : convert(P, val)
+    return _RecurrenceNode{P}(_widen_recurrence_node(P, prev), val_p)
+end
+
+function _collect_recurrence_outputs(node::_RecurrenceNode{O}, len::Int) where {O}
+    res = Vector{O}(undef, len)
+    curr = node
+    for i in len:-1:1
+        res[i] = curr.val
+        curr = curr.prev
+    end
+    return res
+end
+
+_collect_recurrence_outputs(::Nothing, ::Int) = []
+
+function CRC.rrule(
+    ::typeof(_collect_recurrence_outputs), node::_RecurrenceNode{O}, len::Int
+) where {O}
+    y = _collect_recurrence_outputs(node, len)
+    ∇_collect_recurrence_outputs = @closure Δy -> begin
+        if Δy isa CRC.AbstractZero
+            return (CRC.NoTangent(), CRC.ZeroTangent(), CRC.NoTangent())
+        end
+        Δy_u = CRC.unthunk(Δy)
+        curr_tangent = CRC.NoTangent()
+        for Δᵢ in Δy_u
+            Δval = if Δᵢ === nothing
+                CRC.NoTangent()
+            elseif Δᵢ isa CRC.AbstractZero
+                CRC.ZeroTangent()
+            else
+                CRC.unthunk(Δᵢ)
+            end
+            curr_tangent = CRC.Tangent{_RecurrenceNode{O}}(; prev=curr_tangent, val=Δval)
+        end
+        return (CRC.NoTangent(), curr_tangent, CRC.NoTangent())
+    end
+    return y, ∇_collect_recurrence_outputs
+end
+
+function CRC.rrule(::typeof(_collect_recurrence_outputs), ::Nothing, len::Int)
+    return [], Returns((CRC.NoTangent(), CRC.ZeroTangent(), CRC.NoTangent()))
+end
+
 function (r::Recurrence{True})(x::AbstractVector, ps, st::NamedTuple)
+    isempty(x) && return Vector{Base.promote_op(similar, eltype(x))}(undef, 0), st
     function recur_op(::Nothing, input)
         (out, carry), state = apply(r.cell, input, ps, st)
-        return [out], carry, state
+        return _RecurrenceNode(nothing, out), carry, state
     end
     function recur_op((outputs, carry, state), input)
         (out, carry), state = apply(r.cell, (input, carry), ps, state)
-        return vcat(outputs, [out]), carry, state
+        return _RecurrenceNode(outputs, out), carry, state
     end
     results = foldl_init(recur_op, x)
-    return first(results), last(results)
+    outputs = _collect_recurrence_outputs(first(results), length(x))
+    return outputs, last(results)
 end
 
 function (r::Recurrence{True})(x::NTuple, ps, st::NamedTuple)
@@ -239,6 +297,8 @@ end
 function initialstates(rng::AbstractRNG, r::StatefulRecurrentCell)
     return (cell=initialstates(rng, r.cell), carry=nothing)
 end
+
+preserves_state_type(::StatefulRecurrentCell) = false
 
 function (r::StatefulRecurrentCell)(x, ps, st::NamedTuple)
     (out, carry), stₙ = applyrecurrentcell(r.cell, x, ps, st.cell, st.carry)
@@ -889,6 +949,7 @@ function PrettyPrinting.printable_children(l::BidirectionalRNN)
 end
 
 (rnn::BidirectionalRNN)(x, ps, st::NamedTuple) = rnn.model(x, ps, st)
+(rnn::BidirectionalRNN)(x::Tuple, ps, st::NamedTuple) = rnn.model((x, x), ps, st)
 
 function BidirectionalRNN(
     cell::AbstractRecurrentCell,
@@ -908,7 +969,9 @@ function BidirectionalRNN(
             fuse_op;
             forward_rnn=layer,
             backward_rnn=Chain(;
-                rev1=ReverseSequence(), rnn=backward_rnn_layer, rev2=ReverseSequence()
+                rev1=ReverseSequence(ordering),
+                rnn=backward_rnn_layer,
+                rev2=ReverseSequence(),
             ),
         ),
     )

@@ -78,7 +78,6 @@ function CRC.rrule(
 
     # Without custom derivatives use ForwardDiff for the looped implementation
     if fast_scalar_indexing(x) && fast_scalar_indexing(y)
-        x_dual = Dual{Nothing,eltype(x),1}.(x, (Partials{1,eltype(x)}((one(eltype(x)),)),))
         x_partials = similar(x)
         T = eltype(x)
         res = Core.Compiler.return_type(op, Tuple{T,eltype(y)})(0)
@@ -145,7 +144,8 @@ function l1_hinge_loss(x::T1, y::T2) where {T1,T2}
 end
 has_custom_derivative(::typeof(l1_hinge_loss)) = true
 function derivative(::typeof(l1_hinge_loss), x::T1, y::T2) where {T1,T2}
-    return T1(ifelse(x * y ≥ 1, false, true))
+    agreement = x * y
+    return convert(T1, ifelse(agreement ≥ 1, false, -y))
 end
 
 function l2_hinge_loss(x::T1, y::T2) where {T1,T2}
@@ -155,7 +155,7 @@ end
 has_custom_derivative(::typeof(l2_hinge_loss)) = true
 function derivative(::typeof(l2_hinge_loss), x::T1, y::T2) where {T1,T2}
     agreement = x * y
-    return T1(ifelse(agreement ≥ 1, false, 2 * (agreement - true)))
+    return convert(T1, ifelse(agreement ≥ 1, false, 2 * y * (agreement - true)))
 end
 
 function siamese_contrastive_loss(x::T1, y::T2, margin=true) where {T1,T2}
@@ -169,10 +169,24 @@ function msle_loss(x::T1, y::T2, ϵ) where {T1,T2}
     return log((x + ϵ) / (y + ϵ))^2
 end
 
+@inline function _num_classes(y, dims::Integer)
+    return size(y, dims)
+end
+@inline function _num_classes(y, ::Colon)
+    return length(y)
+end
+@inline function _num_classes(y, dims)
+    return prod(Base.Fix1(size, y), dims)
+end
+@non_differentiable _num_classes(::Any, ::Any)
+
 label_smoothing(::Nothing, y, ::Type{T}) where {T} = y
-function label_smoothing(label_smoothing, y, ::Type{T}) where {T}
+label_smoothing(::Nothing, y, dims, ::Type{T}) where {T} = y
+label_smoothing(ls, y, ::Type{T}) where {T} = label_smoothing(ls, y, 1, T)
+function label_smoothing(label_smoothing, y, dims, ::Type{T}) where {T}
     label_smoothing = T(label_smoothing)
-    return y .* (1 - label_smoothing) .+ label_smoothing ./ size(y, ndims(y) - 1)
+    K = _num_classes(y, dims)
+    return y .* (1 - label_smoothing) .+ label_smoothing ./ T(K)
 end
 
 label_smoothing_binary(::Nothing, y, ::Type{T}) where {T} = y
@@ -293,7 +307,7 @@ end
     BinaryFocalLoss(; gamma = 2, agg = mean, epsilon = nothing)
 
 Return the binary focal loss [lin2017focal](@cite). The model input, $\hat{y}$, is expected
-to be normalized (i.e. softmax output).
+to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output).
 
 For $\gamma = 0$ this is equivalent to [`BinaryCrossEntropyLoss`](@ref).
 
@@ -335,7 +349,7 @@ end
     )
 
 Return the cross entropy loss which is used in multi-class classification tasks. The input,
-$\hat{y}$, is expected to be normalized (i.e. `softmax` output) if `logits` is `false` or
+$\hat{y}$, is expected to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output) if `logits` is `false` or
 `Val(false)`.
 
 The loss is calculated as:
@@ -347,9 +361,10 @@ using label smoothing. If `label_smoothing` is `nothing`, then no label smoothin
 applied. If `label_smoothing` is a real number $\in [0, 1]$, then the value of
 $\tilde{y}$ is calculated as:
 
-$$\tilde{y} = (1 - \alpha) * y + \alpha * \text{size along dim}$$
+$$\tilde{y} = (1 - \alpha) * y + \frac{\alpha}{K}$$
 
-where $\alpha$ is the value of `label_smoothing`.
+where $\alpha$ is the value of `label_smoothing`, and $K$ is the number of classes along
+`dims`.
 
 # Extended Help
 
@@ -403,7 +418,7 @@ end
 function unsafe_apply_loss(loss::CrossEntropyLoss, ŷ, y)
     T = promote_type(eltype(ŷ), eltype(y))
     ϵ = LossFunctionImpl.get_ϵ(T, loss.epsilon)
-    ỹ = LossFunctionImpl.label_smoothing(loss.label_smoothing, y, T)
+    ỹ = LossFunctionImpl.label_smoothing(loss.label_smoothing, y, loss.dims, T)
     return compute_cross_entropy(loss.logits, loss, ŷ, ỹ, ϵ)
 end
 
@@ -465,7 +480,7 @@ end
 
 Return the focal loss [lin2017focal](@cite) which can be used in classification tasks with
 highly imbalanced classes. It down-weights well-classified examples and focuses on hard
-examples. The input, $\hat{y}$, is expected to be normalized (i.e. `softmax` output).
+examples. The input, $\hat{y}$, is expected to be normalized (i.e. [`softmax`](@extref NNlib.softmax) output).
 
 The modulating factor $\gamma$, controls the down-weighting strength. For $\gamma = 0$ this
 is equivalent to [`CrossEntropyLoss`](@ref).
@@ -779,7 +794,7 @@ true
 ## Special Note
 
 This function takes any of the
-[`LossFunctions.jl`](https://juliaml.github.io/LossFunctions.jl/stable/) public functions
+[`LossFunctions.jl`](@extref LossFunctions :doc:`index`) public functions
 into the Lux Losses API with efficient aggregation.
 """
 @concrete struct GenericLossFunction <: AbstractLossFunction

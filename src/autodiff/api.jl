@@ -7,19 +7,20 @@ products efficiently using mixed-mode AD.
 
 ## Backends & AD Packages
 
-| Supported Backends | Packages Needed             | Notes                                             |
-| :----------------- | :-------------------------- | :------------------------------------------------ |
-| `AutoEnzyme`       | `Enzyme.jl` / `Reactant.jl` | For nested AD support directly using `Enzyme.jl`. |
-| `AutoZygote`       | `Zygote.jl`                 |                                                   |
+| Supported Backends                               | Packages Needed                                                           | Notes                                                                            |
+| :----------------------------------------------- | :------------------------------------------------------------------------ | :------------------------------------------------------------------------------- |
+| [`AutoEnzyme`](@extref ADTypes.AutoEnzyme)       | [`Enzyme.jl`](@extref Enzyme :doc:`index`) / [`Reactant.jl`](@extref Reactant :doc:`index`) | For nested AD support directly using [`Enzyme.jl`](@extref Enzyme :doc:`index`). |
+| [`AutoZygote`](@extref ADTypes.AutoZygote)       | [`Zygote.jl`](@extref Zygote :doc:`index`)                                |                                                                                  |
 
 !!! warning "Only for ChainRules-based AD like Zygote"
 
-    Gradient wrt `u` in the reverse pass is always dropped.
+    Gradient wrt `u` in the reverse pass is always dropped (applies to
+    [`ChainRulesCore`](@extref ChainRulesCore :doc:`index`)-based AD).
 
 ## Arguments
 
   - `f`: The function to compute the jacobian of.
-  - `backend`: The backend to use for computing the VJP.
+  - `backend`: The [`ADTypes.AbstractADType`](@extref) backend to use for computing the VJP.
   - `x`: The input to the function.
   - `u`: An object of the same structure as `f(x)`.
 
@@ -51,19 +52,20 @@ products efficiently using mixed-mode AD.
 
 ## Backends & AD Packages
 
-| Supported Backends | Packages Needed             | Notes                                             |
-| :----------------- | :-------------------------- | :------------------------------------------------ |
-| `AutoEnzyme`       | `Enzyme.jl` / `Reactant.jl` | For nested AD support directly using `Enzyme.jl`. |
-| `AutoForwardDiff`  |                             |                                                   |
+| Supported Backends                                    | Packages Needed                                                           | Notes                                                                            |
+| :---------------------------------------------------- | :------------------------------------------------------------------------ | :------------------------------------------------------------------------------- |
+| [`AutoEnzyme`](@extref ADTypes.AutoEnzyme)            | [`Enzyme.jl`](@extref Enzyme :doc:`index`) / [`Reactant.jl`](@extref Reactant :doc:`index`) | For nested AD support directly using [`Enzyme.jl`](@extref Enzyme :doc:`index`). |
+| [`AutoForwardDiff`](@extref ADTypes.AutoForwardDiff)  |                                                                           |                                                                                  |
 
 !!! warning "Only for ChainRules-based AD like Zygote"
 
-    Gradient wrt `u` in the reverse pass is always dropped.
+    Gradient wrt `u` in the reverse pass is always dropped (applies to
+    [`ChainRulesCore`](@extref ChainRulesCore :doc:`index`)-based AD).
 
 ## Arguments
 
   - `f`: The function to compute the jacobian of.
-  - `backend`: The backend to use for computing the JVP.
+  - `backend`: The [`ADTypes.AbstractADType`](@extref) backend to use for computing the JVP.
   - `x`: The input to the function.
   - `u`: An object of the same structure as `x`.
 
@@ -97,16 +99,16 @@ the following properties for `y = f(x)`:
 
 ## Backends & AD Packages
 
-| Supported Backends | Packages Needed |
-|:------------------ |:--------------- |
-| `AutoEnzyme`       | `Reactant.jl`   |
-| `AutoForwardDiff`  |                 |
-| `AutoZygote`       | `Zygote.jl`     |
+| Supported Backends                                   | Packages Needed                              |
+|:---------------------------------------------------- |:-------------------------------------------- |
+| [`AutoEnzyme`](@extref ADTypes.AutoEnzyme)           | [`Reactant.jl`](@extref Reactant :doc:`index`) |
+| [`AutoForwardDiff`](@extref ADTypes.AutoForwardDiff) |                                              |
+| [`AutoZygote`](@extref ADTypes.AutoZygote)           | [`Zygote.jl`](@extref Zygote :doc:`index`)   |
 
 ## Arguments
 
   - `f`: The function to compute the jacobian of.
-  - `backend`: The backend to use for computing the jacobian.
+  - `backend`: The [`ADTypes.AbstractADType`](@extref) backend to use for computing the jacobian.
   - `x`: The input to the function. Must have `ndims(x) ≥ 2`.
 
 ## Returns

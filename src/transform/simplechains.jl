@@ -1,25 +1,25 @@
 """
     ToSimpleChainsAdaptor(input_dims, convert_to_array::Bool=false)
 
-Adaptor for converting a Lux Model to SimpleChains. The returned model is still a Lux model,
+Adaptor for converting a Lux Model to [SimpleChains](@extref SimpleChains :doc:`index`). The returned model is still a Lux model,
 and satisfies the `AbstractLuxLayer` interfacem but all internal calculations are
 performed using SimpleChains.
 
 !!! warning
 
     There is no way to preserve trained parameters and states when converting to
-    `SimpleChains.jl`.
+    [`SimpleChains.jl`](@extref SimpleChains :doc:`index`).
 
 !!! warning
 
     Any kind of initialization function is not preserved when converting to
-    `SimpleChains.jl`.
+    [`SimpleChains.jl`](@extref SimpleChains :doc:`index`).
 
 ## Arguments
 
   - `input_dims`: Tuple of input dimensions excluding the batch dimension. These must be of
-    `static` type as `SimpleChains` expects.
-  - `convert_to_array`: SimpleChains.jl by default outputs `StrideArraysCore.StrideArray`,
+    `static` type as [`SimpleChains`](@extref SimpleChains :doc:`index`) expects.
+  - `convert_to_array`: [SimpleChains.jl](@extref SimpleChains :doc:`index`) by default outputs `StrideArraysCore.StrideArray`,
     but this might not compose well with other packages. If `convert_to_array` is set to
     `true`, the output will be converted to a regular `Array`.
 
