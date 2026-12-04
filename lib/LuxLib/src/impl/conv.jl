@@ -58,6 +58,27 @@ function conv!(
     )
     return nothing
 end
+# NNlib's Metal extension implements 2D convolutions and their gradients with MPSGraph
+# (including groups > 1); other dimensionalities still use the fallback below.
+function conv!(
+    y::AbstractArray{yT,4},
+    ::Type{<:MetalDevice},
+    x::AbstractArray{xT,4},
+    weight::AbstractArray{wT,4},
+    cdims::ConvDims,
+) where {yT,xT,wT}
+    if xT !== wT !== yT
+        safe_warning(
+            "Mixed Precision Inputs received for GPU convolution [weight: $(wT)] and \
+             [x: $(xT)]. Promoting to $(yT).",
+            1,
+        )
+    end
+    NNlib.conv!(
+        y, contiguous(ofeltype_array(yT, x)), contiguous(ofeltype_array(yT, weight)), cdims
+    )
+    return nothing
+end
 function conv!(
     y::AbstractArray{yT,N},
     dev::Type{<:AbstractGPUDevice},
@@ -103,6 +124,15 @@ function conv(
     ::Type{<:Union{CPUDevice,CUDADevice,AMDGPUDevice,ReactantDevice}},
     x′,
     weight′,
+    cdims::ConvDims,
+)
+    x, weight = get_conv_input_weight(x′, weight′)
+    return NNlib.conv(x, weight, cdims)
+end
+function conv(
+    ::Type{<:MetalDevice},
+    x′::AbstractArray{<:Any,4},
+    weight′::AbstractArray{<:Any,4},
     cdims::ConvDims,
 )
     x, weight = get_conv_input_weight(x′, weight′)
