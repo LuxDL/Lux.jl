@@ -18,6 +18,7 @@ using Lux:
     MaxPool,
     SamePad
 using NNlib: NNlib
+using Static: known
 
 Lux.is_extension_loaded(::Val{:SimpleChains}) = true
 
@@ -87,7 +88,52 @@ end
 Lux.make_simplechain_network(layer) = throw(SimpleChainsModelConversionException(layer))
 
 function LuxCore.initialparameters(rng::AbstractRNG, layer::SimpleChainsLayer)
-    return (; params=Array(SimpleChains.init_params(layer.layer; rng)))
+    θ = flatten_to_simplechains_params(rng, layer.lux_layer)
+    θ === nothing && return (; params=Array(SimpleChains.init_params(layer.layer; rng)))
+    n = Int(SimpleChains.numparam(layer.layer))
+    if length(θ) != n
+        @warn "`lux_layer` has $(length(θ)) parameters but the SimpleChains model has \
+               $(n); check `input_dims`. Falling back to `SimpleChains.init_params`."
+        return (; params=Array(SimpleChains.init_params(layer.layer; rng)))
+    end
+    return (; params=θ)
+end
+
+function flatten_to_simplechains_params(rng::AbstractRNG, lux_layer)
+    has_simplechains_param_layout(lux_layer) || return nothing
+    blocks = simplechains_param_blocks(lux_layer, LuxCore.initialparameters(rng, lux_layer))
+    isempty(blocks) && return nothing
+    return Array(reduce(vcat, blocks))
+end
+
+has_simplechains_param_layout(layer) = false
+has_simplechains_param_layout(::Union{Dense,Conv,Dropout,FlattenLayer,MaxPool}) = true
+function has_simplechains_param_layout(layer::Chain)
+    return all(has_simplechains_param_layout, layer.layers)
+end
+
+simplechains_param_blocks(::Union{Dropout,FlattenLayer,MaxPool}, ps) = ()
+
+# `TurboDense` stores `[weight bias]` as a single `out_dims × (in_dims + 1)` matrix
+function simplechains_param_blocks(layer::Dense, ps)
+    Lux.has_bias(layer) && return (vec(ps.weight), vec(ps.bias))
+    return (vec(ps.weight),)
+end
+
+# `SimpleChains.Conv` performs cross-correlation and always has a bias
+function simplechains_param_blocks(layer::Conv, ps)
+    weight = if known(layer.cross_correlation)
+        ps.weight
+    else
+        reverse(ps.weight; dims=ntuple(identity, ndims(ps.weight) - 2))
+    end
+    bias = Lux.has_bias(layer) ? vec(ps.bias) : zeros(eltype(weight), layer.out_chs)
+    return (vec(weight), bias)
+end
+
+function simplechains_param_blocks(layer::Chain, ps)
+    blocks = map(k -> simplechains_param_blocks(layer.layers[k], ps[k]), keys(layer.layers))
+    return reduce((x, y) -> (x..., y...), blocks; init=())
 end
 
 # Some type-piracy for nicer interaction with NNlib
