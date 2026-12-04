@@ -13,11 +13,11 @@ using Reactant:
 using Reactant: @compile, @opcall
 using ReactantCore: ReactantCore, @trace
 using Setfield: @set!
-using Static: True, False
+using Static: True, False, known
 
 using Lux: Lux, LuxOps, Training, Utils, StatefulLuxLayer
 using Lux.Training: TrainingBackendCache, ReactantBackend
-using Lux: get_time_dimension, time_dimension_size, init_recurrent_state
+using Lux: init_recurrent_state
 using LuxCore: LuxCore, AbstractLuxLayer
 using LuxLib: LuxLib
 using MLDataDevices: MLDataDevices, ReactantDevice, get_device
