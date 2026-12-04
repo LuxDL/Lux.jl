@@ -239,9 +239,9 @@ function CRC.rrule(
         old_threads = maybe_reduce_BLAS_threads(weight)
         Δ = NNlib.colmajor(recursive_unthunk(Δ))
         _, _, ∂y, ∂b = ∇bias_activation(Δ)
-        ∂w, ∂x, _ = ∇conv_bias(∂y, ∂b, weight, x, bias, cdims)
+        ∂x = ∇conv_data(∂y, weight, cdims)
         reset_BLAS_threads(old_threads)
-        return ∂∅, ∂∅, ∂∅, 𝒫w(∂w), 𝒫x(∂x), 𝒫b(∂b), ∂∅
+        return ∂∅, ∂∅, ∂∅, ∇conv_filter_lazy(x, ∂y, cdims, 𝒫w), 𝒫x(∂x), 𝒫b(∂b), ∂∅
     end
 
     return z, ∇fused_conv_cached
@@ -262,16 +262,22 @@ function ∇fused_conv(Δ′, weight, x, bias, cdims::ConvDims, z, tmp, 𝒫w, �
     old_threads = maybe_reduce_BLAS_threads(weight)
     Δ = NNlib.colmajor(recursive_unthunk(Δ′))
     ∂y = ∇activation(Δ, z, act, tmp)
-    ∂w, ∂x, ∂b = ∇conv_bias(∂y, weight, x, bias, cdims)
+    ∂x = ∇conv_data(∂y, weight, cdims)
     reset_BLAS_threads(old_threads)
-    return ∂∅, ∂∅, ∂∅, 𝒫w(∂w), 𝒫x(∂x), 𝒫b(∂b), ∂∅
+    ∂b = CRC.@thunk 𝒫b(∇bias_add(bias, ∂y))
+    return ∂∅, ∂∅, ∂∅, ∇conv_filter_lazy(x, ∂y, cdims, 𝒫w), 𝒫x(∂x), ∂b, ∂∅
 end
 
-function ∇conv_bias(∂y, weight, x, bias, cdims::ConvDims)
-    return ∇conv_bias(∂y, ∇bias_add(bias, ∂y), weight, x, bias, cdims)
-end
-function ∇conv_bias(∂y, ∂b, weight, x, _, cdims::ConvDims)
-    return ∇conv_filter(x, ∂y, cdims), ∇conv_data(∂y, weight, cdims), ∂b
+# The filter cotangent is a thunk: when the weight isn't being differentiated (e.g. a frozen
+# layer whose parameters live in the state), the AD never asks for it and `∇conv_filter`, which
+# costs as much as the forward convolution, is skipped.
+function ∇conv_filter_lazy(x, ∂y, cdims::ConvDims, 𝒫w)
+    return CRC.@thunk begin
+        old_threads = maybe_reduce_BLAS_threads(x)
+        ∂w = ∇conv_filter(x, ∂y, cdims)
+        reset_BLAS_threads(old_threads)
+        𝒫w(∂w)
+    end
 end
 
 # Special handling for AMDGPU: AMDGPU doesn't support Float64 convolutions, so we need to
