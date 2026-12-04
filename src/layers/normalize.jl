@@ -817,13 +817,18 @@ parameterlength(l::RMSNorm) = has_affine(l) ? prod(l.normalized_shape) : 0
     # Don't use `match_eltype` here, since often times the eltypes are intentionally
     # different.
     ϵ = T(rms.epsilon)
-    mean_sq = mean(abs2, x; dims=Tuple(1:length(rms.normalized_shape)))
+    scale = has_affine(rms) ? ps.scale : nothing
+    return rms_normalize(x, scale, Tuple(1:length(rms.normalized_shape)), ϵ), st
+end
 
-    if has_affine(rms)
-        norm_x = @. (x * LuxOps.rsqrt(mean_sq + ϵ)) * ps.scale
-    else
-        norm_x = @. x * LuxOps.rsqrt(mean_sq + ϵ)
+# `NNlib.rmsnorm` has fused kernels and a reverse rule. It's used when it computes the same
+# thing as the broadcasts: for full-precision `x`, and a scale of the same eltype (it returns
+# the eltype of `x`, while the broadcasts promote).
+function rms_normalize(x::AbstractArray{T}, scale, dims, ϵ) where {T}
+    if T <: Union{Float32,Float64} && (scale === nothing || eltype(scale) === T)
+        return NNlib.rmsnorm(scale, x; dims, eps=ϵ)
     end
-
-    return norm_x, st
+    mean_sq = mean(abs2, x; dims)
+    scale === nothing && return @. x * LuxOps.rsqrt(mean_sq + ϵ)
+    return @. (x * LuxOps.rsqrt(mean_sq + ϵ)) * scale
 end
