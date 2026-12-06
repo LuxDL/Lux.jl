@@ -3,15 +3,11 @@ using Enzyme: Enzyme, Active, Const, Duplicated
 using Lux:
            Lux,
            BidirectionalRNN,
-           Chain,
-           Dense,
            GroupNorm,
+           InstanceNorm,
            LSTMCell,
            LayerNorm,
-           NoOpLayer,
-           Parallel,
            Recurrence,
-           RepeatedLayer,
            TimeLastIndex,
            reactant_device,
            relu
@@ -20,8 +16,8 @@ using Random: Random
 using Reactant: Reactant, @code_hlo, @compile
 using Statistics: Statistics
 
-const WARMUPS = 5
-const TIMED_RUNS = 30
+const WARMUPS = 50
+const TIMED_RUNS = 200
 
 # --- CLI Argument Parsing ---
 
@@ -29,6 +25,8 @@ function parse_args(args::Vector{String})
     label = "baseline"
     output = nothing
     only = nothing
+    warmups = WARMUPS
+    runs = TIMED_RUNS
     i = 1
     while i <= length(args)
         arg = args[i]
@@ -50,6 +48,18 @@ function parse_args(args::Vector{String})
             only = Set(strip.(split(args[i], ",")))
         elseif startswith(arg, "--only=")
             only = Set(strip.(split(split(arg, "="; limit=2)[2], ",")))
+        elseif arg == "--warmups"
+            i += 1
+            i <= length(args) || error("Missing value for --warmups")
+            warmups = parse(Int, args[i])
+        elseif startswith(arg, "--warmups=")
+            warmups = parse(Int, split(arg, "="; limit=2)[2])
+        elseif arg == "--runs"
+            i += 1
+            i <= length(args) || error("Missing value for --runs")
+            runs = parse(Int, args[i])
+        elseif startswith(arg, "--runs=")
+            runs = parse(Int, split(arg, "="; limit=2)[2])
         elseif arg == "-h" || arg == "--help"
             println(
                 """
@@ -59,6 +69,8 @@ function parse_args(args::Vector{String})
                   --label <name>                 Label for this benchmark run (default: "baseline")
                   --output <json_path>           Output JSON path (default: benchmarks/reactant/results/<label>.json)
                   --only <comma_separated_names> Run only specified workloads
+                  --warmups <int>                Warmup iterations (default: $(WARMUPS))
+                  --runs <int>                   Timed iterations (default: $(TIMED_RUNS))
                   -h, --help                     Show this help message
                 """,
             )
@@ -71,7 +83,7 @@ function parse_args(args::Vector{String})
     if output === nothing
         output = joinpath(@__DIR__, "results", "$(label).json")
     end
-    return (; label, output, only)
+    return (; label, output, only, warmups, runs)
 end
 
 # --- Minimal Stdlib JSON Writer ---
@@ -160,8 +172,9 @@ function layer_loss(model, ps, st, x)
     return _loss_fn(y)
 end
 
-function layer_grad!(dps, model, ps, st, x)
+function layer_grad!(dps, dx, model, ps, st, x)
     Enzyme.make_zero!(dps)
+    Enzyme.make_zero!(dx)
     Enzyme.autodiff(
         Enzyme.set_abi(Enzyme.Reverse, Reactant.ReactantABI),
         Const(layer_loss),
@@ -169,34 +182,12 @@ function layer_grad!(dps, model, ps, st, x)
         Const(model),
         Duplicated(ps, dps),
         Const(st),
-        Const(x)
+        Duplicated(x, dx)
     )
-    return dps
+    return dps, dx
 end
 
-function sdpa_fwd(q, k, v)
-    return LuxLib.scaled_dot_product_attention(q, k, v; is_causal=true, token_dim=3)
-end
-
-function sdpa_loss(q, k, v)
-    y, _ = sdpa_fwd(q, k, v)
-    return sum(abs2, y)
-end
-
-function sdpa_grad!(dq, dk, dv, q, k, v)
-    Enzyme.make_zero!(dq)
-    Enzyme.make_zero!(dk)
-    Enzyme.make_zero!(dv)
-    Enzyme.autodiff(
-        Enzyme.set_abi(Enzyme.Reverse, Reactant.ReactantABI),
-        Const(sdpa_loss),
-        Active,
-        Duplicated(q, dq),
-        Duplicated(k, dk),
-        Duplicated(v, dv)
-    )
-    return dq, dk, dv
-end
+causal_mask_fwd(x, len::Int) = LuxLib.Impl.make_causal_mask(x, len, len)
 
 # --- Benchmarking Helpers ---
 
@@ -212,56 +203,55 @@ function time_compiled_fn(fn, args...; warmups::Int=WARMUPS, runs::Int=TIMED_RUN
         fn(args...)
         times_ns[i] = time_ns() - t0
     end
-    return round(Statistics.median(times_ns) / 1.0e6; digits=4)
+    return (;
+        median_ms=round(Statistics.median(times_ns) / 1.0e6; digits=4),
+        min_ms=round(minimum(times_ns) / 1.0e6; digits=4)
+    )
 end
 
-function benchmark_sdpa(name::String, shape::NTuple{4, Int}, dev, rng)
-    q = dev(randn(rng, Float32, shape...))
-    k = dev(randn(rng, Float32, shape...))
-    v = dev(randn(rng, Float32, shape...))
-    dq = Enzyme.make_zero(q)
-    dk = Enzyme.make_zero(k)
-    dv = Enzyme.make_zero(v)
+function benchmark_causal_mask(
+        name::String, len::Int, dev; warmups::Int=WARMUPS, runs::Int=TIMED_RUNS
+)
+    x = dev(zeros(Float32, len, len))
 
-    fwd_hlo_lines = count_hlo_lines(@code_hlo sdpa_fwd(q, k, v))
+    fwd_hlo_lines = count_hlo_lines(@code_hlo causal_mask_fwd(x, len))
     t0 = time_ns()
-    fwd_fn = @compile sync=true sdpa_fwd(q, k, v)
+    fwd_fn = @compile sync=true causal_mask_fwd(x, len)
     fwd_compile_s = round((time_ns() - t0) / 1.0e9; digits=4)
-    fwd_median_ms = time_compiled_fn(fwd_fn, q, k, v)
-
-    grad_hlo_lines = count_hlo_lines(@code_hlo sdpa_grad!(dq, dk, dv, q, k, v))
-    t0 = time_ns()
-    grad_fn = @compile sync=true sdpa_grad!(dq, dk, dv, q, k, v)
-    grad_compile_s = round((time_ns() - t0) / 1.0e9; digits=4)
-    grad_median_ms = time_compiled_fn(grad_fn, dq, dk, dv, q, k, v)
+    fwd_stats = time_compiled_fn(fwd_fn, x, len; warmups, runs)
 
     return (;
         name,
         fwd_hlo_lines,
-        grad_hlo_lines,
+        grad_hlo_lines=nothing,
         fwd_compile_s,
-        grad_compile_s,
-        fwd_median_ms,
-        grad_median_ms
+        grad_compile_s=nothing,
+        fwd_median_ms=fwd_stats.median_ms,
+        fwd_min_ms=fwd_stats.min_ms,
+        grad_median_ms=nothing,
+        grad_min_ms=nothing
     )
 end
 
-function benchmark_lux_layer(name::String, model, x_shape::Tuple, dev, rng)
+function benchmark_lux_layer(
+        name::String, model, x_shape::Tuple, dev, rng; warmups::Int=WARMUPS, runs::Int=TIMED_RUNS
+)
     ps, st = dev(Lux.setup(rng, model))
     dps = Enzyme.make_zero(ps)
     x = dev(randn(rng, Float32, x_shape...))
+    dx = Enzyme.make_zero(x)
 
     fwd_hlo_lines = count_hlo_lines(@code_hlo model(x, ps, st))
     t0 = time_ns()
     fwd_fn = @compile sync=true model(x, ps, st)
     fwd_compile_s = round((time_ns() - t0) / 1.0e9; digits=4)
-    fwd_median_ms = time_compiled_fn(fwd_fn, x, ps, st)
+    fwd_stats = time_compiled_fn(fwd_fn, x, ps, st; warmups, runs)
 
-    grad_hlo_lines = count_hlo_lines(@code_hlo layer_grad!(dps, model, ps, st, x))
+    grad_hlo_lines = count_hlo_lines(@code_hlo layer_grad!(dps, dx, model, ps, st, x))
     t0 = time_ns()
-    grad_fn = @compile sync=true layer_grad!(dps, model, ps, st, x)
+    grad_fn = @compile sync=true layer_grad!(dps, dx, model, ps, st, x)
     grad_compile_s = round((time_ns() - t0) / 1.0e9; digits=4)
-    grad_median_ms = time_compiled_fn(grad_fn, dps, model, ps, st, x)
+    grad_stats = time_compiled_fn(grad_fn, dps, dx, model, ps, st, x; warmups, runs)
 
     return (;
         name,
@@ -269,8 +259,10 @@ function benchmark_lux_layer(name::String, model, x_shape::Tuple, dev, rng)
         grad_hlo_lines,
         fwd_compile_s,
         grad_compile_s,
-        fwd_median_ms,
-        grad_median_ms
+        fwd_median_ms=fwd_stats.median_ms,
+        fwd_min_ms=fwd_stats.min_ms,
+        grad_median_ms=grad_stats.median_ms,
+        grad_min_ms=grad_stats.min_ms
     )
 end
 
@@ -278,69 +270,84 @@ end
 
 function build_workloads()
     return [
-        ("causal_sdpa_256",
-            (dev, rng) -> benchmark_sdpa("causal_sdpa_256", (64, 8, 256, 8), dev, rng)),
-        ("causal_sdpa_512",
-            (dev, rng) -> benchmark_sdpa("causal_sdpa_512", (64, 8, 512, 8), dev, rng)),
         (
-            "stacked_lstm_64",
-            (dev, rng) -> benchmark_lux_layer(
-                "stacked_lstm_64",
-                Chain(
-                    Recurrence(
-                        LSTMCell(64 => 64); return_sequence=true, ordering=TimeLastIndex()),
-                    Recurrence(LSTMCell(64 => 64); return_sequence=false,
-                        ordering=TimeLastIndex())
-                ),
-                (64, 64, 16),
-                dev,
-                rng
+            "make_causal_mask_512",
+            (dev, rng; warmups, runs) -> benchmark_causal_mask(
+                "make_causal_mask_512", 512, dev; warmups, runs
             )
         ),
         (
             "bidir_lstm_64",
-            (dev, rng) -> benchmark_lux_layer(
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
                 "bidir_lstm_64",
                 BidirectionalRNN(LSTMCell(64 => 64); ordering=TimeLastIndex()),
                 (64, 64, 16),
                 dev,
-                rng
+                rng;
+                warmups,
+                runs
             )
         ),
         (
             "single_lstm_64",
-            (dev, rng) -> benchmark_lux_layer(
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
                 "single_lstm_64",
                 Recurrence(
                     LSTMCell(64 => 64); return_sequence=false, ordering=TimeLastIndex()),
                 (64, 64, 16),
                 dev,
-                rng
-            )
-        ),
-        (
-            "repeated_layer_32",
-            (dev, rng) -> benchmark_lux_layer(
-                "repeated_layer_32",
-                RepeatedLayer(
-                    Parallel(+, Dense(64 => 64, relu), NoOpLayer());
-                    repeats=32,
-                    input_injection=true
-                ),
-                (64, 32),
-                dev,
-                rng
+                rng;
+                warmups,
+                runs
             )
         ),
         (
             "layernorm_512",
-            (dev, rng) -> benchmark_lux_layer(
-                "layernorm_512", LayerNorm((512,)), (512, 128, 16), dev, rng)
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
+                "layernorm_512",
+                LayerNorm((512,)),
+                (512, 128, 16),
+                dev,
+                rng;
+                warmups,
+                runs
+            )
+        ),
+        (
+            "layernorm_512_d1",
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
+                "layernorm_512_d1",
+                LayerNorm((512,); dims=(1,)),
+                (512, 128, 16),
+                dev,
+                rng;
+                warmups,
+                runs
+            )
         ),
         (
             "groupnorm_64",
-            (dev, rng) -> benchmark_lux_layer(
-                "groupnorm_64", GroupNorm(64, 8, relu), (32, 32, 64, 16), dev, rng)
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
+                "groupnorm_64",
+                GroupNorm(64, 8, relu),
+                (32, 32, 64, 16),
+                dev,
+                rng;
+                warmups,
+                runs
+            )
+        ),
+        (
+            "instancenorm_64",
+            (dev, rng; warmups, runs) -> benchmark_lux_layer(
+                "instancenorm_64",
+                InstanceNorm(64, relu),
+                (32, 32, 64, 16),
+                dev,
+                rng;
+                warmups,
+                runs
+            )
         )
     ]
 end
@@ -354,10 +361,12 @@ function get_git_commit()
     end
 end
 
+fmt_val(x) = x === nothing ? "-" : string(x)
+
 function print_table(results)
     println()
     println(
-        rpad("Workload", 20),
+        rpad("Workload", 22),
         " | ",
         lpad("Fwd HLO", 8),
         " | ",
@@ -369,24 +378,32 @@ function print_table(results)
         " | ",
         lpad("Fwd Med(ms)", 11),
         " | ",
-        lpad("Grad Med(ms)", 12)
+        lpad("Fwd Min(ms)", 11),
+        " | ",
+        lpad("Grad Med(ms)", 12),
+        " | ",
+        lpad("Grad Min(ms)", 12)
     )
-    println("-"^98)
+    println("-"^128)
     for r in results
         println(
-            rpad(r.name, 20),
+            rpad(r.name, 22),
             " | ",
-            lpad(string(r.fwd_hlo_lines), 8),
+            lpad(fmt_val(r.fwd_hlo_lines), 8),
             " | ",
-            lpad(string(r.grad_hlo_lines), 9),
+            lpad(fmt_val(r.grad_hlo_lines), 9),
             " | ",
-            lpad(string(r.fwd_compile_s), 11),
+            lpad(fmt_val(r.fwd_compile_s), 11),
             " | ",
-            lpad(string(r.grad_compile_s), 12),
+            lpad(fmt_val(r.grad_compile_s), 12),
             " | ",
-            lpad(string(r.fwd_median_ms), 11),
+            lpad(fmt_val(r.fwd_median_ms), 11),
             " | ",
-            lpad(string(r.grad_median_ms), 12)
+            lpad(fmt_val(r.fwd_min_ms), 11),
+            " | ",
+            lpad(fmt_val(r.grad_median_ms), 12),
+            " | ",
+            lpad(fmt_val(r.grad_min_ms), 12)
         )
     end
     println()
@@ -417,14 +434,14 @@ function main()
     rng = Random.Xoshiro(1234)
     git_commit = get_git_commit()
 
-    @info "Running Reactant/XLA benchmarks" label=opts.label backend git_commit output=opts.output workloads=first.(workloads)
+    @info "Running Reactant/XLA benchmarks" label=opts.label backend git_commit warmups=opts.warmups runs=opts.runs output=opts.output workloads=first.(workloads)
 
     results = NamedTuple[]
     for (name, runner) in workloads
         @info "Benchmarking $(name)..."
-        res = runner(dev, rng)
+        res = runner(dev, rng; warmups=opts.warmups, runs=opts.runs)
         push!(results, res)
-        @info "Completed $(name)" fwd_hlo_lines=res.fwd_hlo_lines grad_hlo_lines=res.grad_hlo_lines fwd_compile_s=res.fwd_compile_s grad_compile_s=res.grad_compile_s fwd_median_ms=res.fwd_median_ms grad_median_ms=res.grad_median_ms
+        @info "Completed $(name)" fwd_hlo_lines=res.fwd_hlo_lines grad_hlo_lines=res.grad_hlo_lines fwd_compile_s=res.fwd_compile_s grad_compile_s=res.grad_compile_s fwd_median_ms=res.fwd_median_ms fwd_min_ms=res.fwd_min_ms grad_median_ms=res.grad_median_ms grad_min_ms=res.grad_min_ms
     end
 
     print_table(results)
@@ -436,8 +453,8 @@ function main()
         julia_version=string(VERSION),
         timestamp=Dates.format(
             Dates.now(Dates.UTC), Dates.dateformat"yyyy-mm-ddTHH:MM:SSZ"),
-        warmups=WARMUPS,
-        runs=TIMED_RUNS,
+        warmups=opts.warmups,
+        runs=opts.runs,
         results
     )
 
