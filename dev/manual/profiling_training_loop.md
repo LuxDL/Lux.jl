@@ -14,4 +14,10 @@ To profile the training loop, wrap the training loop with [`Reactant.with_profil
 
 A simple example is shown below:
 
+```ansi
+E1207 04:59:26.868406    9078 profiler_controller.cc:86] UNIMPLEMENTED: `collect_data` is not implemented by this profiler
+=== Source Location Trace: ===
+external/xla/xla/backends/profiler/plugin/plugin_tracer.cc:102
+```
+
 Once the run is completed, you can use [`xprof`](https://github.com/openxla/xprof) to analyze the traces. An example of the output is shown below:

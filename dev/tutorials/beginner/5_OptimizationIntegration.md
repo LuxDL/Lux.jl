@@ -51,36 +51,36 @@ Optimization.jl performs state estimation, which effectively means for a functio
 :::
 
 ```
-Iteration:     1, Loss: 3.146854e-01
-Iteration:    25, Loss: 9.171399e-02
-Iteration:    50, Loss: 1.433432e-02
-Iteration:    75, Loss: 5.710165e-02
-Iteration:   100, Loss: 2.170595e-01
-Iteration:   100, Loss: 1.297923e-02
-Iteration:     1, Loss: 6.214431e-01
-Iteration:    25, Loss: 3.519612e-02
-Iteration:     1, Loss: 3.327096e-02
-Iteration:    25, Loss: 6.666873e-02
-Iteration:    50, Loss: 3.349925e-02
-Iteration:    75, Loss: 2.704228e-02
-Iteration:   100, Loss: 2.532385e-02
-Iteration:   125, Loss: 2.451053e-02
-Iteration:   150, Loss: 2.384717e-02
-Iteration:   175, Loss: 2.323011e-02
-Iteration:   200, Loss: 2.261983e-02
-Iteration:   225, Loss: 2.197919e-02
-Iteration:   250, Loss: 2.127309e-02
-Iteration:   275, Loss: 2.045317e-02
-Iteration:   300, Loss: 1.942823e-02
-Iteration:   325, Loss: 1.799388e-02
-Iteration:   350, Loss: 1.626297e-02
-Iteration:   375, Loss: 1.461102e-02
-Iteration:   400, Loss: 1.281290e-02
-Iteration:   425, Loss: 1.142842e-02
-Iteration:   450, Loss: 1.371082e-02
-Iteration:   475, Loss: 8.442196e-03
-Iteration:   500, Loss: 1.015444e-02
-Iteration:   500, Loss: 7.335085e-03
+Iteration:     1, Loss: 1.091728e-01
+Iteration:    25, Loss: 1.268475e-01
+Iteration:    50, Loss: 3.067913e-02
+Iteration:    75, Loss: 8.570752e-02
+Iteration:   100, Loss: 2.495282e-01
+Iteration:   100, Loss: 2.300215e-02
+Iteration:     1, Loss: 4.031463e-01
+Iteration:    25, Loss: 4.663489e-02
+Iteration:     1, Loss: 4.510724e-02
+Iteration:    25, Loss: 5.172262e-02
+Iteration:    50, Loss: 4.180307e-02
+Iteration:    75, Loss: 3.640055e-02
+Iteration:   100, Loss: 3.335958e-02
+Iteration:   125, Loss: 3.097223e-02
+Iteration:   150, Loss: 2.916062e-02
+Iteration:   175, Loss: 2.776381e-02
+Iteration:   200, Loss: 2.663092e-02
+Iteration:   225, Loss: 2.564204e-02
+Iteration:   250, Loss: 2.469880e-02
+Iteration:   275, Loss: 2.371876e-02
+Iteration:   300, Loss: 2.260890e-02
+Iteration:   325, Loss: 2.127764e-02
+Iteration:   350, Loss: 3.072020e-02
+Iteration:   375, Loss: 2.062085e-02
+Iteration:   400, Loss: 1.914766e-02
+Iteration:   425, Loss: 1.808575e-02
+Iteration:   450, Loss: 1.708121e-02
+Iteration:   475, Loss: 2.215781e-02
+Iteration:   500, Loss: 1.765095e-02
+Iteration:   500, Loss: 1.702789e-02
 
 ```
 

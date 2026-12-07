@@ -86,9 +86,9 @@ There is no way to preserve trained parameters and states when converting to [`S
 
 :::
 
-::: warning Warning
+::: tip Note
 
-Any kind of initialization function is not preserved when converting to [`SimpleChains.jl`](https://pumasai.github.io/SimpleChains.jl/stable/).
+The parameters of the converted model are initialized by calling `LuxCore.initialparameters` on the original Lux model and flattening the result into the `SimpleChains.jl` parameter layout, so initialization functions such as `init_weight` and `init_bias` are preserved. `Conv` kernels are flipped when `cross_correlation = false`, since `SimpleChains.jl` performs cross-correlation, and a `Conv` without bias gets a zero-initialized bias, since `SimpleChains.Conv` always has one.
 
 :::
 
@@ -110,6 +110,6 @@ Wraps a [`SimpleChains`](https://pumasai.github.io/SimpleChains.jl/stable/) laye
 
 * `layer`: SimpleChains layer
 
-* `lux_layer`: Potentially equivalent Lux layer that is used for printing
+* `lux_layer`: Potentially equivalent Lux layer that is used for printing and, if it is not `nothing`, for initializing the parameters
 
 source

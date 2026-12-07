@@ -30,106 +30,106 @@ reconstruct_images (generic function with 1 method)
 
 ```
 Total Trainable Parameters: 0.1493 M
-Epoch 1, Iter 39, Loss: 24633.8261719, Throughput: 24.902346 im/s
-Epoch 1, Train Loss: 40261.7812500, Time: 200.6289s, Throughput: 24.881764 im/s
-Epoch 2, Iter 39, Loss: 18985.8125000, Throughput: 99.531633 im/s
-Epoch 2, Train Loss: 20957.4453125, Time: 50.1551s, Throughput: 99.531321 im/s
-Epoch 3, Iter 39, Loss: 16768.5546875, Throughput: 100.957666 im/s
-Epoch 3, Train Loss: 17247.0468750, Time: 49.4467s, Throughput: 100.957266 im/s
-Epoch 4, Iter 39, Loss: 14513.4121094, Throughput: 99.537865 im/s
-Epoch 4, Train Loss: 15633.9697266, Time: 50.1520s, Throughput: 99.537472 im/s
-Epoch 5, Iter 39, Loss: 14582.3867188, Throughput: 101.136034 im/s
-Epoch 5, Train Loss: 14582.8779297, Time: 49.3595s, Throughput: 101.135647 im/s
-Epoch 6, Iter 39, Loss: 13313.7705078, Throughput: 99.970177 im/s
-Epoch 6, Train Loss: 13817.9521484, Time: 49.9351s, Throughput: 99.969835 im/s
-Epoch 7, Iter 39, Loss: 13630.5390625, Throughput: 98.449556 im/s
-Epoch 7, Train Loss: 13276.6347656, Time: 50.7063s, Throughput: 98.449241 im/s
-Epoch 8, Iter 39, Loss: 12112.9042969, Throughput: 99.021964 im/s
-Epoch 8, Train Loss: 12839.2939453, Time: 50.4132s, Throughput: 99.021589 im/s
-Epoch 9, Iter 39, Loss: 12247.0878906, Throughput: 98.429263 im/s
-Epoch 9, Train Loss: 12555.1757812, Time: 50.7168s, Throughput: 98.428884 im/s
-Epoch 10, Iter 39, Loss: 12163.6640625, Throughput: 98.401009 im/s
-Epoch 10, Train Loss: 12305.1962891, Time: 50.7314s, Throughput: 98.400664 im/s
-Epoch 11, Iter 39, Loss: 12329.8017578, Throughput: 99.202521 im/s
-Epoch 11, Train Loss: 12082.5468750, Time: 50.3215s, Throughput: 99.202215 im/s
-Epoch 12, Iter 39, Loss: 11537.0224609, Throughput: 100.297646 im/s
-Epoch 12, Train Loss: 11827.8281250, Time: 49.7720s, Throughput: 100.297310 im/s
-Epoch 13, Iter 39, Loss: 11644.3867188, Throughput: 98.632696 im/s
-Epoch 13, Train Loss: 11831.9521484, Time: 50.6122s, Throughput: 98.632336 im/s
-Epoch 14, Iter 39, Loss: 11541.7275391, Throughput: 97.926051 im/s
-Epoch 14, Train Loss: 11514.6669922, Time: 50.9774s, Throughput: 97.925711 im/s
-Epoch 15, Iter 39, Loss: 11701.2089844, Throughput: 96.878255 im/s
-Epoch 15, Train Loss: 11366.0966797, Time: 51.5288s, Throughput: 96.877932 im/s
-Epoch 16, Iter 39, Loss: 11016.5097656, Throughput: 96.927927 im/s
-Epoch 16, Train Loss: 11277.0615234, Time: 51.5023s, Throughput: 96.927616 im/s
-Epoch 17, Iter 39, Loss: 10934.3125000, Throughput: 97.454320 im/s
-Epoch 17, Train Loss: 11225.5136719, Time: 51.2242s, Throughput: 97.454004 im/s
-Epoch 18, Iter 39, Loss: 10774.6787109, Throughput: 98.172931 im/s
-Epoch 18, Train Loss: 11065.3066406, Time: 50.8492s, Throughput: 98.172566 im/s
-Epoch 19, Iter 39, Loss: 11121.5664062, Throughput: 99.266348 im/s
-Epoch 19, Train Loss: 10915.5830078, Time: 50.2891s, Throughput: 99.266032 im/s
-Epoch 20, Iter 39, Loss: 11091.0966797, Throughput: 100.177643 im/s
-Epoch 20, Train Loss: 10828.3701172, Time: 49.8316s, Throughput: 100.177331 im/s
-Epoch 21, Iter 39, Loss: 10704.9677734, Throughput: 99.754564 im/s
-Epoch 21, Train Loss: 10743.3242188, Time: 50.0430s, Throughput: 99.754247 im/s
-Epoch 22, Iter 39, Loss: 10659.0048828, Throughput: 97.642251 im/s
-Epoch 22, Train Loss: 10722.6181641, Time: 51.1256s, Throughput: 97.641943 im/s
-Epoch 23, Iter 39, Loss: 11447.7089844, Throughput: 98.402902 im/s
-Epoch 23, Train Loss: 10663.2998047, Time: 50.7304s, Throughput: 98.402600 im/s
-Epoch 24, Iter 39, Loss: 10227.4414062, Throughput: 99.567815 im/s
-Epoch 24, Train Loss: 10565.6816406, Time: 50.1369s, Throughput: 99.567466 im/s
-Epoch 25, Iter 39, Loss: 10198.8535156, Throughput: 99.902184 im/s
-Epoch 25, Train Loss: 10514.1728516, Time: 49.9690s, Throughput: 99.901881 im/s
-Epoch 26, Iter 39, Loss: 9561.2246094, Throughput: 98.748929 im/s
-Epoch 26, Train Loss: 10405.9306641, Time: 50.5526s, Throughput: 98.748618 im/s
-Epoch 27, Iter 39, Loss: 10695.3359375, Throughput: 98.907508 im/s
-Epoch 27, Train Loss: 10439.6816406, Time: 50.4716s, Throughput: 98.907171 im/s
-Epoch 28, Iter 39, Loss: 10586.4550781, Throughput: 99.968796 im/s
-Epoch 28, Train Loss: 10315.9277344, Time: 49.9357s, Throughput: 99.968486 im/s
-Epoch 29, Iter 39, Loss: 9969.8945312, Throughput: 100.037494 im/s
-Epoch 29, Train Loss: 10280.5380859, Time: 49.9014s, Throughput: 100.037181 im/s
-Epoch 30, Iter 39, Loss: 9817.3798828, Throughput: 99.159784 im/s
-Epoch 30, Train Loss: 10216.5693359, Time: 50.3432s, Throughput: 99.159455 im/s
-Epoch 31, Iter 39, Loss: 9722.4316406, Throughput: 98.598804 im/s
-Epoch 31, Train Loss: 10211.8759766, Time: 50.6296s, Throughput: 98.598471 im/s
-Epoch 32, Iter 39, Loss: 10394.8974609, Throughput: 99.878072 im/s
-Epoch 32, Train Loss: 10135.4990234, Time: 49.9811s, Throughput: 99.877724 im/s
-Epoch 33, Iter 39, Loss: 10230.5957031, Throughput: 99.865024 im/s
-Epoch 33, Train Loss: 10109.2431641, Time: 49.9876s, Throughput: 99.864716 im/s
-Epoch 34, Iter 39, Loss: 11109.6523438, Throughput: 100.476758 im/s
-Epoch 34, Train Loss: 10069.6796875, Time: 49.6833s, Throughput: 100.476397 im/s
-Epoch 35, Iter 39, Loss: 10305.3027344, Throughput: 99.554373 im/s
-Epoch 35, Train Loss: 10030.8593750, Time: 50.1436s, Throughput: 99.554015 im/s
-Epoch 36, Iter 39, Loss: 10321.2363281, Throughput: 100.453524 im/s
-Epoch 36, Train Loss: 9968.8964844, Time: 49.6948s, Throughput: 100.453176 im/s
-Epoch 37, Iter 39, Loss: 10298.7451172, Throughput: 99.260150 im/s
-Epoch 37, Train Loss: 10037.4541016, Time: 50.2922s, Throughput: 99.259844 im/s
-Epoch 38, Iter 39, Loss: 10008.2167969, Throughput: 99.324883 im/s
-Epoch 38, Train Loss: 9901.3906250, Time: 50.2595s, Throughput: 99.324599 im/s
-Epoch 39, Iter 39, Loss: 10951.1171875, Throughput: 99.911553 im/s
-Epoch 39, Train Loss: 9922.6367188, Time: 49.9644s, Throughput: 99.911235 im/s
-Epoch 40, Iter 39, Loss: 9404.2519531, Throughput: 99.762056 im/s
-Epoch 40, Train Loss: 9833.2265625, Time: 50.0392s, Throughput: 99.761761 im/s
-Epoch 41, Iter 39, Loss: 10264.6894531, Throughput: 100.299000 im/s
-Epoch 41, Train Loss: 9774.4042969, Time: 49.7714s, Throughput: 100.298644 im/s
-Epoch 42, Iter 39, Loss: 9596.2626953, Throughput: 100.464991 im/s
-Epoch 42, Train Loss: 9827.1005859, Time: 49.6891s, Throughput: 100.464655 im/s
-Epoch 43, Iter 39, Loss: 9613.6308594, Throughput: 99.970646 im/s
-Epoch 43, Train Loss: 9781.8203125, Time: 49.9348s, Throughput: 99.970329 im/s
-Epoch 44, Iter 39, Loss: 9954.0263672, Throughput: 100.098442 im/s
-Epoch 44, Train Loss: 9703.1513672, Time: 49.8711s, Throughput: 100.098099 im/s
-Epoch 45, Iter 39, Loss: 9008.7685547, Throughput: 100.739665 im/s
-Epoch 45, Train Loss: 9665.6982422, Time: 49.5536s, Throughput: 100.739312 im/s
-Epoch 46, Iter 39, Loss: 9879.0068359, Throughput: 100.537402 im/s
-Epoch 46, Train Loss: 9601.9257812, Time: 49.6533s, Throughput: 100.537053 im/s
-Epoch 47, Iter 39, Loss: 8969.3349609, Throughput: 99.461365 im/s
-Epoch 47, Train Loss: 9609.7763672, Time: 50.1905s, Throughput: 99.461022 im/s
-Epoch 48, Iter 39, Loss: 9624.5224609, Throughput: 100.743370 im/s
-Epoch 48, Train Loss: 9532.7353516, Time: 49.5518s, Throughput: 100.743010 im/s
-Epoch 49, Iter 39, Loss: 10209.2021484, Throughput: 99.354114 im/s
-Epoch 49, Train Loss: 9557.9433594, Time: 50.2447s, Throughput: 99.353751 im/s
-Epoch 50, Iter 39, Loss: 9984.0429688, Throughput: 99.087777 im/s
-Epoch 50, Train Loss: 9515.1308594, Time: 50.3798s, Throughput: 99.087427 im/s
+Epoch 1, Iter 39, Loss: 25082.0644531, Throughput: 18.715727 im/s
+Epoch 1, Train Loss: 40393.4023438, Time: 266.9857s, Throughput: 18.697632 im/s
+Epoch 2, Iter 39, Loss: 18128.2988281, Throughput: 147.173851 im/s
+Epoch 2, Train Loss: 20565.7441406, Time: 33.9193s, Throughput: 147.173010 im/s
+Epoch 3, Iter 39, Loss: 16500.3437500, Throughput: 146.627252 im/s
+Epoch 3, Train Loss: 17037.6035156, Time: 34.0457s, Throughput: 146.626541 im/s
+Epoch 4, Iter 39, Loss: 15543.1884766, Throughput: 146.828526 im/s
+Epoch 4, Train Loss: 15474.0917969, Time: 33.9990s, Throughput: 146.827765 im/s
+Epoch 5, Iter 39, Loss: 13471.6250000, Throughput: 146.739983 im/s
+Epoch 5, Train Loss: 14490.3046875, Time: 34.0195s, Throughput: 146.739236 im/s
+Epoch 6, Iter 39, Loss: 12503.1679688, Throughput: 147.182703 im/s
+Epoch 6, Train Loss: 13890.0400391, Time: 33.9172s, Throughput: 147.181987 im/s
+Epoch 7, Iter 39, Loss: 12354.3984375, Throughput: 147.045482 im/s
+Epoch 7, Train Loss: 13242.9433594, Time: 33.9488s, Throughput: 147.044832 im/s
+Epoch 8, Iter 39, Loss: 13071.7148438, Throughput: 146.443723 im/s
+Epoch 8, Train Loss: 13020.9667969, Time: 34.0883s, Throughput: 146.443002 im/s
+Epoch 9, Iter 39, Loss: 12374.7558594, Throughput: 146.813948 im/s
+Epoch 9, Train Loss: 12584.3242188, Time: 34.0024s, Throughput: 146.813058 im/s
+Epoch 10, Iter 39, Loss: 11584.8652344, Throughput: 146.646286 im/s
+Epoch 10, Train Loss: 12274.4707031, Time: 34.0413s, Throughput: 146.645553 im/s
+Epoch 11, Iter 39, Loss: 12697.7968750, Throughput: 147.000116 im/s
+Epoch 11, Train Loss: 12106.7470703, Time: 33.9593s, Throughput: 146.999376 im/s
+Epoch 12, Iter 39, Loss: 11293.7070312, Throughput: 146.648044 im/s
+Epoch 12, Train Loss: 11994.9492188, Time: 34.0409s, Throughput: 146.647324 im/s
+Epoch 13, Iter 39, Loss: 11711.6767578, Throughput: 147.824138 im/s
+Epoch 13, Train Loss: 11778.4775391, Time: 33.7700s, Throughput: 147.823473 im/s
+Epoch 14, Iter 39, Loss: 11297.2695312, Throughput: 146.918983 im/s
+Epoch 14, Train Loss: 11665.7783203, Time: 33.9781s, Throughput: 146.918292 im/s
+Epoch 15, Iter 39, Loss: 11074.0957031, Throughput: 147.426230 im/s
+Epoch 15, Train Loss: 11385.1640625, Time: 33.8611s, Throughput: 147.425611 im/s
+Epoch 16, Iter 39, Loss: 10950.3691406, Throughput: 147.481436 im/s
+Epoch 16, Train Loss: 11390.5976562, Time: 33.8485s, Throughput: 147.480791 im/s
+Epoch 17, Iter 39, Loss: 10797.6308594, Throughput: 146.915499 im/s
+Epoch 17, Train Loss: 11307.4287109, Time: 33.9789s, Throughput: 146.914729 im/s
+Epoch 18, Iter 39, Loss: 11701.5585938, Throughput: 147.540014 im/s
+Epoch 18, Train Loss: 11096.0009766, Time: 33.8351s, Throughput: 147.539295 im/s
+Epoch 19, Iter 39, Loss: 11158.6660156, Throughput: 147.029886 im/s
+Epoch 19, Train Loss: 10975.9853516, Time: 33.9524s, Throughput: 147.029180 im/s
+Epoch 20, Iter 39, Loss: 10868.2324219, Throughput: 146.119697 im/s
+Epoch 20, Train Loss: 10951.3632812, Time: 34.1639s, Throughput: 146.119009 im/s
+Epoch 21, Iter 39, Loss: 10465.5029297, Throughput: 145.831834 im/s
+Epoch 21, Train Loss: 10940.7373047, Time: 34.2314s, Throughput: 145.830820 im/s
+Epoch 22, Iter 39, Loss: 10753.2919922, Throughput: 146.058590 im/s
+Epoch 22, Train Loss: 10786.7402344, Time: 34.1782s, Throughput: 146.057856 im/s
+Epoch 23, Iter 39, Loss: 11425.3085938, Throughput: 146.189857 im/s
+Epoch 23, Train Loss: 10710.7753906, Time: 34.1475s, Throughput: 146.189172 im/s
+Epoch 24, Iter 39, Loss: 11064.7363281, Throughput: 145.425663 im/s
+Epoch 24, Train Loss: 10666.0771484, Time: 34.3270s, Throughput: 145.424719 im/s
+Epoch 25, Iter 39, Loss: 10070.2871094, Throughput: 146.362063 im/s
+Epoch 25, Train Loss: 10537.8437500, Time: 34.1073s, Throughput: 146.361415 im/s
+Epoch 26, Iter 39, Loss: 11051.2128906, Throughput: 146.868860 im/s
+Epoch 26, Train Loss: 10560.9609375, Time: 33.9897s, Throughput: 146.868074 im/s
+Epoch 27, Iter 39, Loss: 10661.0244141, Throughput: 147.149005 im/s
+Epoch 27, Train Loss: 10570.1083984, Time: 33.9250s, Throughput: 147.148298 im/s
+Epoch 28, Iter 39, Loss: 10373.4648438, Throughput: 146.543588 im/s
+Epoch 28, Train Loss: 10405.0986328, Time: 34.0651s, Throughput: 146.542857 im/s
+Epoch 29, Iter 39, Loss: 10130.5175781, Throughput: 146.815554 im/s
+Epoch 29, Train Loss: 10362.2861328, Time: 34.0020s, Throughput: 146.814803 im/s
+Epoch 30, Iter 39, Loss: 10370.6894531, Throughput: 145.267323 im/s
+Epoch 30, Train Loss: 10312.9355469, Time: 34.3644s, Throughput: 145.266566 im/s
+Epoch 31, Iter 39, Loss: 9989.4697266, Throughput: 145.376029 im/s
+Epoch 31, Train Loss: 10281.4072266, Time: 34.3387s, Throughput: 145.375178 im/s
+Epoch 32, Iter 39, Loss: 10525.7265625, Throughput: 146.501958 im/s
+Epoch 32, Train Loss: 10221.1464844, Time: 34.0748s, Throughput: 146.501244 im/s
+Epoch 33, Iter 39, Loss: 9794.1914062, Throughput: 146.764823 im/s
+Epoch 33, Train Loss: 10130.5585938, Time: 34.0138s, Throughput: 146.764124 im/s
+Epoch 34, Iter 39, Loss: 9594.8486328, Throughput: 146.735510 im/s
+Epoch 34, Train Loss: 10155.4960938, Time: 34.0206s, Throughput: 146.734741 im/s
+Epoch 35, Iter 39, Loss: 10067.3837891, Throughput: 145.813786 im/s
+Epoch 35, Train Loss: 10019.8916016, Time: 34.2356s, Throughput: 145.813156 im/s
+Epoch 36, Iter 39, Loss: 9538.0742188, Throughput: 146.850390 im/s
+Epoch 36, Train Loss: 10090.7011719, Time: 33.9939s, Throughput: 146.849690 im/s
+Epoch 37, Iter 39, Loss: 9472.4785156, Throughput: 146.681068 im/s
+Epoch 37, Train Loss: 10031.8349609, Time: 34.0332s, Throughput: 146.680361 im/s
+Epoch 38, Iter 39, Loss: 10509.7011719, Throughput: 146.695171 im/s
+Epoch 38, Train Loss: 9990.2773438, Time: 34.0299s, Throughput: 146.694542 im/s
+Epoch 39, Iter 39, Loss: 9686.8173828, Throughput: 147.016034 im/s
+Epoch 39, Train Loss: 9998.8574219, Time: 33.9557s, Throughput: 147.015194 im/s
+Epoch 40, Iter 39, Loss: 9941.8476562, Throughput: 145.837777 im/s
+Epoch 40, Train Loss: 9945.1582031, Time: 34.2300s, Throughput: 145.837036 im/s
+Epoch 41, Iter 39, Loss: 10233.5019531, Throughput: 146.889552 im/s
+Epoch 41, Train Loss: 9884.1640625, Time: 33.9849s, Throughput: 146.888834 im/s
+Epoch 42, Iter 39, Loss: 9470.1718750, Throughput: 146.687736 im/s
+Epoch 42, Train Loss: 9862.7275391, Time: 34.0316s, Throughput: 146.686998 im/s
+Epoch 43, Iter 39, Loss: 9713.3398438, Throughput: 146.992355 im/s
+Epoch 43, Train Loss: 9816.0126953, Time: 33.9611s, Throughput: 146.991641 im/s
+Epoch 44, Iter 39, Loss: 9895.1816406, Throughput: 146.974944 im/s
+Epoch 44, Train Loss: 9866.4707031, Time: 33.9651s, Throughput: 146.974187 im/s
+Epoch 45, Iter 39, Loss: 10367.6181641, Throughput: 146.662072 im/s
+Epoch 45, Train Loss: 9777.3681641, Time: 34.0376s, Throughput: 146.661408 im/s
+Epoch 46, Iter 39, Loss: 10203.3193359, Throughput: 146.958091 im/s
+Epoch 46, Train Loss: 9798.5644531, Time: 33.9690s, Throughput: 146.957490 im/s
+Epoch 47, Iter 39, Loss: 9133.2724609, Throughput: 146.223869 im/s
+Epoch 47, Train Loss: 9738.7744141, Time: 34.1396s, Throughput: 146.223051 im/s
+Epoch 48, Iter 39, Loss: 9312.3789062, Throughput: 146.710183 im/s
+Epoch 48, Train Loss: 9664.6777344, Time: 34.0264s, Throughput: 146.709428 im/s
+Epoch 49, Iter 39, Loss: 9380.0273438, Throughput: 146.404383 im/s
+Epoch 49, Train Loss: 9665.0390625, Time: 34.0975s, Throughput: 146.403674 im/s
+Epoch 50, Iter 39, Loss: 9479.3828125, Throughput: 146.746427 im/s
+Epoch 50, Train Loss: 9558.8544922, Time: 34.0180s, Throughput: 146.745810 im/s
 
 ```
 
@@ -144,9 +144,9 @@ Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 9V45 96-Core Processor
+  CPU: 4 × AMD EPYC 7763 64-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver3)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
