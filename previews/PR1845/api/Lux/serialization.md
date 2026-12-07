@@ -6,25 +6,13 @@ url: /previews/PR1845/api/Lux/serialization.md
 
 ## TensorFlow SavedModel {#TensorFlow-SavedModel}
 
-```julia
-export_as_tf_saved_model(
-    model_dir::String,
-    model::AbstractLuxLayer,
-    x,
-    ps,
-    st;
-    mode=:inference,
-    force::Bool=false,
-)
-```
-
 Serializes a Lux model to a TensorFlow SavedModel format.
 
 A SavedModel contains a complete TensorFlow program, including trained parameters (i.e, tf.Variables) and computation. It does not require the original model building code to run, which makes it useful for sharing or deploying with [TFLite](https://tensorflow.org/lite), [TensorFlow.js](https://js.tensorflow.org/), [TensorFlow Serving](https://www.tensorflow.org/tfx/serving/tutorials/Serving_REST_simple), or [TensorFlow Hub](https://tensorflow.org/hub). Refer to the [official documentation](https://www.tensorflow.org/guide/saved_model) for more details.
 
 ::: warning Load `Reactant.jl` before using this function
 
-This function requires `Reactant.jl` to be loaded (`using Reactant`). Exporting is implemented natively in Julia and does not require `PythonCall.jl` or Python `tensorflow` (on `Reactant` versions prior to `v0.2.305`, `PythonCall.jl` with Python `tensorflow` was also required).
+This function requires [`Reactant.jl`](https://enzymead.github.io/Reactant.jl/stable/index) to be loaded (`using Reactant`). Exporting is implemented natively in Julia and does not require `PythonCall.jl` or Python `tensorflow` (on `Reactant` versions prior to `v0.2.305`, `PythonCall.jl` with Python `tensorflow` was also required).
 
 :::
 
@@ -67,30 +55,6 @@ When providing inputs to the loaded model, ensure that the input tensors are tra
 **Example**
 
 Export the model to a TensorFlow SavedModel format.
-
-```julia
-using Lux, Reactant, Random
-
-dev = reactant_device()
-
-model = Chain(
-    Conv((5, 5), 1 => 6, relu),
-    BatchNorm(6),
-    MaxPool((2, 2)),
-    Conv((5, 5), 6 => 16, relu),
-    BatchNorm(16),
-    MaxPool((2, 2)),
-    FlattenLayer(3),
-    Chain(Dense(256 => 128, relu), Dense(128 => 84, relu), Dense(84 => 10)),
-)
-
-rng = Random.default_rng()
-ps, st = Lux.setup(rng, model) |> dev;
-
-x = rand(Float32, 28, 28, 1, 4) |> dev;
-
-Lux.Serialization.export_as_tf_saved_model("/tmp/testing_tf_saved_model", model, x, ps, st)
-```
 
 Load the model and run inference on a random input tensor.
 

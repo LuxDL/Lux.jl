@@ -8,10 +8,6 @@ Backend for Lux.jl
 
 ## Apply Activation {#Apply-Activation}
 
-```julia
-fast_activation(σ::F, x::AbstractArray) where {F}
-```
-
 Compute `σ.(x)` with the best possible implementation available. On CPUs we unroll the loop and use LoopVectorization.jl to vectorize the computation. On GPUs we use simply use broadcasting.
 
 ::: tip Note
@@ -31,10 +27,6 @@ This function doesn't replace `σ` with `NNlib.fast_act(σ, ...)`, that needs to
 * Output Array with the same size as `x`
 
 source
-
-```julia
-fast_activation!!(σ::F, x::AbstractArray) where {F}
-```
 
 Compute `σ.(x)` with the best possible implementation available. If it is possible to rewrite `x` in-place, it does so. If `x` is an immutable array, it falls back to the generic implementation.
 
@@ -63,14 +55,6 @@ Certain activation functions are replaced with specialized implementations from 
 source
 
 ## Attention {#Attention}
-
-```julia
-scaled_dot_product_attention(
-    query, key, value; head_dim=1, token_dim=3,
-    scale=nothing, mask=nothing, is_causal=nothing, bias=nothing,
-    fdrop=identity, return_attention_weights=true
-)
-```
 
 Compute scaled dot-product attention for general tensors.
 
@@ -149,19 +133,6 @@ source
 
 ## Batched Operations {#Batched-Operations}
 
-```julia
-batched_matmul(x::AbstractMatrix, y::AbstractArray{yT,3}) where {yT}
-batched_matmul(x::AbstractArray{xT,3}, y::AbstractMatrix) where {xT}
-batched_matmul(
-    x::AbstractArray{xT,N},
-    y::AbstractArray{yT,N};
-    lhs_contracting_dim::Int=2,
-    rhs_contracting_dim::Int=1,
-    lhs_batching_dims::Dims{M}=ntuple(Base.Fix2(+, 2), Val(N - 2)),
-    rhs_batching_dims::Dims{M}=ntuple(Base.Fix2(+, 2), Val(N - 2)),
-) where {xT,yT,N,M}
-```
-
 Computes the batched matrix multiplication of `x` and `y`. The following types are supported for `x` and `y`:
 
 * `AbstractMatrix` and `AbstractArray{<:Number,3}`: `x` is treated as a tensor with batch size `1`.
@@ -208,10 +179,6 @@ source
 
 ## Bias Activation {#Bias-Activation}
 
-```julia
-bias_activation(σ, x, bias)
-```
-
 Applies the activation function `σ` elementwise to the result of broadcasted addition of `x` and `bias` along the penultimate dimension. A vector `x` is treated as a matrix with a single last dimension.
 
 **Arguments**
@@ -226,10 +193,6 @@ See also [`bias_activation!!`](/api/NN_Primitives/LuxLib#LuxLib.API.bias_activat
 
 source
 
-```julia
-bias_activation!!(σ, x, bias)
-```
-
 Same as [`bias_activation`](/api/NN_Primitives/LuxLib#LuxLib.API.bias_activation) but might update `x` in-place if possible. Users should not rely on `x` being mutated, it is recommended to use it like `y = bias_activation!!(σ, x, bias)`. If `x` is updated in-place, `y` aliases `x`.
 
 See also [`bias_activation`](/api/NN_Primitives/LuxLib#LuxLib.API.bias_activation), [`fast_activation!!`](/api/NN_Primitives/LuxLib#LuxLib.API.fast_activation!!).
@@ -237,11 +200,6 @@ See also [`bias_activation`](/api/NN_Primitives/LuxLib#LuxLib.API.bias_activatio
 source
 
 ## Convolutional Layers {#Convolutional-Layers}
-
-```julia
-fused_conv_bias_activation(σ::F, weight::AbstractArray, x::AbstractArray,
-    b::Optional{<:AbstractVector}, cdims::ConvDims) where {F}
-```
 
 Computes `σ.(conv(x, weight, cdims) .+ b)` (`b` is not exactly broadcasted like this, rather it is reshaped and broadcasted to the penultimate dimension) with the best possible implementation available. This operation fuses operations into a single kernel if possible, and minimizes reallocations by reusing the output buffer for multiple operations.
 
@@ -271,11 +229,6 @@ source
 
 ## Dropout {#Dropout}
 
-```julia
-alpha_dropout(rng::AbstractRNG, x, p, training)
-alpha_dropout(rng::AbstractRNG, x, p, training, α, A, B)
-```
-
 Alpha Dropout: Dropout ensuring that the mean and variance of the output remains same as the input. For details see [Klambauer *et al.* \[8\]](/references#klambauer2017self). Use the second call signature to avoid recomputing the constants for a fixed dropout probability.
 
 **Arguments**
@@ -301,12 +254,6 @@ Alpha Dropout: Dropout ensuring that the mean and variance of the output remains
 * Updated state for the random number generator
 
 source
-
-```julia
-dropout(rng::AbstractRNG, x, p, training, invp, dims)
-dropout(rng::AbstractRNG, x, mask, p, training, update_mask::Union{Val, StaticBool},
-    invp, dims)
-```
 
 Dropout: Simple Way to prevent Neural Networks for Overfitting. For details see [Srivastava *et al.* \[9\]](/references#srivastava2014dropout).
 
@@ -337,11 +284,6 @@ Dropout: Simple Way to prevent Neural Networks for Overfitting. For details see 
 source
 
 ## Fully Connected Layers {#Fully-Connected-Layers}
-
-```julia
-fused_dense_bias_activation(σ::F, weight::AbstractMatrix, x::AbstractMatrix,
-    b::Optional{<:AbstractVector}) where {F}
-```
 
 Compute `σ.(weight * x .+ b)` with the best possible implementation available. Currently this implementation attempts to minimize reallocations by reusing the output buffer for multiple operations.
 
@@ -375,11 +317,6 @@ source
 
 ## Normalization {#Normalization}
 
-```julia
-batchnorm(x, scale, bias, running_mean, running_var, training,
-    σ=identity, momentum = 0.1f0, epsilon = eps(eltype(x)) ^ (5 // 7))
-```
-
 Batch Normalization. For details see [Ioffe and Szegedy \[10\]](/references#ioffe2015batch).
 
 Batch Normalization computes the mean and variance for each $D_1 \times ... \times D\_{N - 2} \times 1 \times D_N$ input slice and normalises the input accordingly.
@@ -410,11 +347,6 @@ Normalized Array of same size as `x`. And a Named Tuple containing the updated r
 
 source
 
-```julia
-groupnorm(x, scale, bias, groups::Int, σ::F=identity,
-    epsilon=eps(eltype(x)) ^ (5 // 7))
-```
-
 Group Normalization. For details see [Wu and He \[11\]](/references#wu2018group).
 
 This op is similar to batch normalization, but statistics are shared across equally-sized groups of channels and not shared across batch dimension. Thus, group normalization does not depend on the batch composition and does not require maintaining internal state for storing statistics.
@@ -438,12 +370,6 @@ This op is similar to batch normalization, but statistics are shared across equa
 The normalized array is returned.
 
 source
-
-```julia
-instancenorm(x, scale, bias, training, act, epsilon = eps(eltype(x)) ^ (5 // 7))
-instancenorm(x, scale, bias, running_mean, running_var, training, act, momentum,
-    epsilon = eps(eltype(x)) ^ (5 // 7))
-```
 
 Instance Normalization. For details see [Ulyanov *et al.* \[4\]](/references#ulyanov2016instance).
 
@@ -475,11 +401,6 @@ Normalized Array of same size as `x`. And a Named Tuple containing the updated r
 
 source
 
-```julia
-layernorm(x::AbstractArray{xT, N}, scale, bias, σ = identity, dims=1:(N - 1),
-    epsilon = eps(eltype(x)) ^ (5 / 7)) where {xT, N}
-```
-
 Layer Normalization. For details see [Ba *et al.* \[12\]](/references#ba2016layer).
 
 Given an input array $x$, this layer computes
@@ -510,11 +431,6 @@ source
 
 ## Helper Functions {#Helper-Functions}
 
-```julia
-internal_operation_mode(xs::Tuple)
-internal_operation_mode(x::AbstractArray)
-```
-
 Returns the internal operation mode for the given array(s). This is useful to define custom implementations using different backends like simple Julia broadcasting, Kernel Abstractions, Loop Vectorization, etc.
 
 Currently supported modes are:
@@ -537,3 +453,27 @@ Currently supported modes are:
 * `LoopedArrayOp`: CPU arrays that can be optimized using SIMD Loops, ideally using `LoopVectorization.jl` or `Polyester.jl`.
 
 source
+
+## Relationship with NNlib.jl {#Relationship-with-NNlib.jl}
+
+Lux doesn't re-export all of `NNlib`; directly loading `NNlib` is the recommended approach for accessing general primitives and activation functions. See the [NNlib.jl Reference](https://fluxml.ai/NNlib.jl/stable/reference/), [NNlib Activation Functions](https://fluxml.ai/NNlib.jl/stable/reference/#Activation-Functions), and [Flux Activation Functions](https://fluxml.ai/Flux.jl/stable/reference/models/activation/).
+
+When working with Lux, prefer `LuxLib` over the following `NNlib` functions:
+
+::: tip Tip
+
+Use `LuxLib.API.bias_activation!!` or `LuxLib.API.bias_activation` instead of `NNlib.bias_act!`.
+
+:::
+
+::: tip Tip
+
+Use `LuxLib.API.dropout` instead of `NNlib.dropout`.
+
+:::
+
+::: tip Tip
+
+`NNlib.within_gradient` currently doesn't work for Enzyme. Prefer to use `LuxLib.Utils.within_autodiff` if needed. Though pay heed that this function is not part of the public API.
+
+:::

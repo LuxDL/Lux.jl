@@ -4,7 +4,7 @@ url: /previews/PR1845/manual/migrate_from_flux.md
 
 # Migrating from Flux to Lux {#migrate-from-flux}
 
-For the core library layers like [`Dense`](/api/Lux/layers#Lux.Dense), [`Conv`](/api/Lux/layers#Lux.Conv), etc. we have intentionally kept the API very similar to Flux. In most cases, replacing `using Flux` with `using Lux` should be enough to get you started. We cover the additional changes that you will have to make in the following example.
+Core layers such as [`Dense`](/api/Lux/layers#Lux.Dense) and [`Conv`](/api/Lux/layers#Lux.Conv) intentionally mirror the [Flux](https://fluxml.ai/Flux.jl/stable/guide/models/quickstart/) API. The main difference is that Lux separates parameters (`ps`) and states (`st`) from the layer struct:
 
 :::code-group
 
@@ -38,15 +38,15 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
+See [Building a Flux model](https://fluxml.ai/Flux.jl/stable/tutorials/linear_regression/#Building-a-Flux-model) and [Automatic Differentiation in Flux](https://fluxml.ai/Flux.jl/stable/reference/training/gradients/#Automatic-Differentiation-in-Flux) for details on the Flux side (including [`Zygote.gradient`](https://fluxml.ai/Zygote.jl/stable/#Zygote.gradient-Tuple%7BAny%2C%20Vararg%7BAny%7D%7D)).
+
 ## Implementing Custom Layers {#Implementing-Custom-Layers}
 
-Flux and Lux operate under extremely different design philosophies regarding how layers should be implemented. A summary of the differences would be:
+Flux stores weights and non-trainable state inside a single struct and uses [`Functors.@functor`](https://fluxml.ai/Functors.jl/stable/api/#Functors.%40functor) and [`Optimisers.trainable`](https://fluxml.ai/Optimisers.jl/stable/api/#Optimisers.trainable) to separate them and enable device movement (see [Flux's functors reference](https://fluxml.ai/Flux.jl/stable/reference/models/functors/), [Functors usage](https://fluxml.ai/Functors.jl/stable/#Basic-Usage-and-Implementation), and [Optimisers non-trainable parameters](https://fluxml.ai/Optimisers.jl/stable/#Non-trainable-Parameters)).
 
-* Flux stores everything in a single struct and relies on `Functors.@functor` and `Flux.trainable` to distinguish between trainable and non-trainable parameters.
+Lux instead keeps layers immutable and requires defining [`LuxCore.initialparameters`](/api/Building_Blocks/LuxCore#LuxCore.initialparameters) (`Lux.initialparameters`) and [`LuxCore.initialstates`](/api/Building_Blocks/LuxCore#LuxCore.initialstates) (`Lux.initialstates`). Device utilities such as [`gpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.gpu_device) and [`cpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.cpu_device) are applied to `(ps, st)` rather than the layer struct.
 
-* Lux relies on the user to define `Lux.initialparameters` and `Lux.initialstates` to distinguish between trainable parameters (called "parameters") and non-trainable parameters (called "states"). Additionally, Lux layers define the model architecture, hence device transfer utilities like [`gpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.gpu_device), [`cpu_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.cpu_device), etc. cannot be applied on Lux layers, instead they need to be applied on the parameters and states.
-
-Let's work through a concrete example to demonstrate this. We will implement a very simple layer that computes $A \times B \times x$ where $A$ is not trainable and $B$ is trainable.
+Below is a concrete example implementing a layer that computes $A \times B \times x$ where $A$ is non-trainable and $B$ is trainable:
 
 :::code-group
 
@@ -59,8 +59,8 @@ struct LuxLinear <: Lux.AbstractLuxLayer
 end
 
 function LuxLinear(A::AbstractArray, B::AbstractArray)
-    # Storing Arrays or any mutable structure inside a Lux Layer is not recommended
-    # instead we will convert this to a function to perform lazy initialization
+    # Storing Arrays or any mutable structure inside a Lux Layer is not recommended;
+    # wrap them in closures for lazy initialization instead.
     return LuxLinear(() -> copy(A), () -> copy(B))
 end
 
@@ -98,7 +98,7 @@ Flux.@functor FluxLinear
 
 :::
 
-Now let us run the model.
+Now let us run and differentiate the model:
 
 :::code-group
 
@@ -128,18 +128,18 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
-To reiterate some important points:
+Key rules when porting custom layers:
 
-* Don't store mutables like Arrays inside a Lux Layer.
+* Never store mutable objects like `Array`s inside a Lux layer struct.
 
-* Parameters and States should be constructured inside the respective `initial*` functions.
+* Allocate parameters and states inside [`LuxCore.initialparameters`](/api/Building_Blocks/LuxCore#LuxCore.initialparameters) and [`LuxCore.initialstates`](/api/Building_Blocks/LuxCore#LuxCore.initialstates).
 
 ## Certain Important Implementation Details {#Certain-Important-Implementation-Details}
 
 ### Training/Inference Mode {#Training/Inference-Mode}
 
-Flux supports a mode called `:auto` which automatically decides if the user is training the model or running inference. This is the default mode for `Flux.BatchNorm`, `Flux.GroupNorm`, `Flux.Dropout`, etc. Lux doesn't support this mode (specifically to keep code simple and do exactly what the user wants), hence our default mode is `training`. This can be changed using `Lux.testmode`.
+Unlike Flux layers such as [`Flux.BatchNorm`](https://fluxml.ai/Flux.jl/stable/reference/models/layers/#Flux.BatchNorm), which default to an `:auto` mode (see [Flux layers](https://fluxml.ai/Flux.jl/stable/reference/models/layers/)), Lux does not implement `:auto` mode so that layer behavior remains explicit. Lux layers default to training mode and must be switched explicitly using [`LuxCore.testmode`](/api/Building_Blocks/LuxCore#LuxCore.testmode) (`Lux.testmode`).
 
 ## Can we still use Flux Layers? {#Can-we-still-use-Flux-Layers?}
 
-If you have `Flux` loaded in your code, you can use the function [`FromFluxAdaptor`](/api/Lux/interop#Lux.FromFluxAdaptor) to automatically convert your model to `Lux`. Note that in case a native Lux counterpart isn't available, we fallback to using `Optimisers.destructure`.
+If `Flux` is loaded, [`FromFluxAdaptor`](/api/Lux/interop#Lux.FromFluxAdaptor) converts Flux models to Lux layers. When no native Lux counterpart exists, it falls back to [`Optimisers.destructure`](https://fluxml.ai/Optimisers.jl/stable/api/#Optimisers.destructure) (see [Flux destructure](https://fluxml.ai/Flux.jl/stable/reference/destructure/)).

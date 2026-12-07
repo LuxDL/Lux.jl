@@ -16,7 +16,7 @@ Lux v1 is a Major Release, mostly to signify the stability of the API. In this p
 
 ### New Major Features {#New-Major-Features}
 
-* Dense layers now support CUDA backend for Enzyme (starting `v1.1`). Wider support for other operations with Enzyme + CUDA is being actively worked on.
+* Dense layers now support [CUDA](https://cuda.juliagpu.org/stable/) backend for [Enzyme](https://enzyme.mit.edu/julia/stable/) (starting `v1.1`). Wider support for other operations with Enzyme + CUDA is being actively worked on.
 
 ## `LuxCore.jl` {#LuxCore.jl}
 
@@ -37,7 +37,7 @@ Lux v1 is a Major Release, mostly to signify the stability of the API. In this p
   * Fallback implementation has been moved to `Lux.jl`. (i.e. users using Lux shouldn't see a difference, but if `Lux.jl` isn't loaded, this function has error.)
     * Internally this uses a `NilArray` that is able to compute sizes without actually running the computation.
 
-* `Functors` and `Setfield` have been made into optional dependencies. Certain `LuxCore` functionality that rely on these functions, will throw an error if these packages are not loaded.
+* [`Functors`](https://fluxml.ai/Functors.jl/stable/) and `Setfield` have been made into optional dependencies. Certain `LuxCore` functionality that rely on these functions, will throw an error if these packages are not loaded.
 
 ### New Major Features {#New-Major-Features-2}
 
@@ -65,13 +65,13 @@ This also marks the deprecation of the `LuxDeviceUtils.jl` package. We won't be 
 
 ### New Major Features {#New-Major-Features-3}
 
-* [`DeviceIterator`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.DeviceIterator) provides a generalization of `CUDA.CuIterator` and works for all backends and more data types (using `Functors.jl`). `MLUtils.DataLoader |> gdev` now returns a `DeviceIterator` instead of being a no-op.
+* [`DeviceIterator`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.DeviceIterator) provides a generalization of `CUDA.CuIterator` and works for all backends and more data types (using [`Functors.jl`](https://fluxml.ai/Functors.jl/stable/)). [`MLUtils.DataLoader`](https://juliaml.github.io/MLUtils.jl/stable/api/#MLUtils.DataLoader) `|> gdev` now returns a `DeviceIterator` instead of being a no-op.
 
 ## `Lux.jl` {#Lux.jl}
 
 ### Breaking Changes (Removed Functionality) {#Breaking-Changes-Removed-Functionality}
 
-* Direct reexport of `NNlib` has been removed. We reexport selected functionality from `NNlib`. Direactly load `NNlib` if you need to use the other functions.
+* Direct reexport of [`NNlib`](https://fluxml.ai/NNlib.jl/stable/) has been removed. We reexport selected functionality from `NNlib`. Direactly load `NNlib` if you need to use the other functions.
 
 * Flattening of [`Chain`](/api/Lux/layers#Lux.Chain) layers has been removed, and the corresponding `disable_optimizations` kwarg has been removed.
 
@@ -101,7 +101,7 @@ This also marks the deprecation of the `LuxDeviceUtils.jl` package. We won't be 
 
 * `st_fixed_path` kwarg has been removed from [`Lux.StatefulLuxLayer`](/api/Building_Blocks/LuxCore#LuxCore.StatefulLuxLayerImpl.StatefulLuxLayer), instead use it as `StatefulLuxLayer{st_fixed_path}(...)`.
 
-* Strings as inputs to [`Lux.Experimental.layer_map`](/api/Lux/contrib#Lux.Experimental.layer_map) and [`Lux.Experimental.@debug_mode`](/api/Lux/contrib#Lux.Experimental.@debug_mode) are removed, use `Functors.KeyPath` instead.
+* Strings as inputs to [`Lux.Experimental.layer_map`](/api/Lux/contrib#Lux.Experimental.layer_map) and [`Lux.Experimental.@debug_mode`](/api/Lux/contrib#Lux.Experimental.@debug_mode) are removed, use [`Functors.KeyPath`](https://fluxml.ai/Functors.jl/stable/api/#Functors.KeyPath) instead.
 
 * `CrossCor` has been removed. Use `Conv(args...; kwargs..., cross_correlation=true)` instead.
 

@@ -8,7 +8,7 @@ url: /previews/PR1845/api/Lux/interop.md
 
 ### Flux Models to Lux Models {#flux-to-lux-migrate-api}
 
-`Flux.jl` has been around in the Julia ecosystem for a long time and has a large userbase, hence we provide a way to convert `Flux` models to `Lux` models.
+[`Flux.jl`](https://fluxml.ai/Flux.jl/stable/) has been around in the Julia ecosystem for a long time and has a large userbase, hence we provide a way to convert `Flux` models to `Lux` models.
 
 ::: tip Tip
 
@@ -16,19 +16,11 @@ Accessing these functions require manually loading `Flux`, i.e., `using Flux` mu
 
 :::
 
-```julia
-Adapt.adapt(from::FromFluxAdaptor, L)
-```
-
-Adapt a Flux model `L` to Lux model. See [`FromFluxAdaptor`](/api/Lux/interop#Lux.FromFluxAdaptor) for more details.
+Adapt a [Flux](https://fluxml.ai/Flux.jl/stable/) model `L` to Lux model. See [`FromFluxAdaptor`](/api/Lux/interop#Lux.FromFluxAdaptor) for more details.
 
 source
 
-```julia
-FromFluxAdaptor(preserve_ps_st::Bool=false, force_preserve::Bool=false)
-```
-
-Convert a Flux Model to Lux Model.
+Convert a [Flux](https://fluxml.ai/Flux.jl/stable/) Model to Lux Model.
 
 ::: warning `active` field
 
@@ -44,30 +36,9 @@ This always ignores the `active` field of some of the Flux layers. This is almos
 
 **Example**
 
-```julia
-julia> import Flux
-
-julia> using Adapt, Lux, Random
-
-julia> m = Flux.Chain(Flux.Dense(2 => 3, relu), Flux.Dense(3 => 2));
-
-julia> m2 = adapt(FromFluxAdaptor(), m); # or FromFluxAdaptor()(m.layers)
-
-julia> x = randn(Float32, 2, 32);
-
-julia> ps, st = Lux.setup(Random.default_rng(), m2);
-
-julia> size(first(m2(x, ps, st)))
-(2, 32)
-```
-
 source
 
-```julia
-FluxLayer(layer)
-```
-
-Serves as a compatibility layer between Flux and Lux. This uses `Optimisers.destructure` API internally.
+Serves as a compatibility layer between [Flux](https://fluxml.ai/Flux.jl/stable/) and Lux. This uses [`Optimisers.destructure`](https://fluxml.ai/Optimisers.jl/stable/api/#Optimisers.destructure) API internally.
 
 ::: warning Warning
 
@@ -77,7 +48,7 @@ Lux was written to overcome the limitations of `destructure` + `Flux`. It is rec
 
 ::: warning Warning
 
-Introducing this Layer in your model will lead to type instabilities, given the way `Optimisers.destructure` works.
+Introducing this Layer in your model will lead to type instabilities, given the way [`Optimisers.destructure`](https://fluxml.ai/Optimisers.jl/stable/api/#Optimisers.destructure) works.
 
 :::
 
@@ -95,7 +66,7 @@ source
 
 ### Lux Models to Simple Chains {#Lux-Models-to-Simple-Chains}
 
-`SimpleChains.jl` provides a way to train Small Neural Networks really fast on CPUs. See [this blog post](https://julialang.org/blog/2022/04/simple-chains/) for more details. This section describes how to convert `Lux` models to `SimpleChains` models while preserving the [layer interface](/manual/interface#lux-interface).
+[`SimpleChains.jl`](https://pumasai.github.io/SimpleChains.jl/stable/) provides a way to train Small Neural Networks really fast on CPUs. See [this blog post](https://julialang.org/blog/2022/04/simple-chains/) for more details. This section describes how to convert `Lux` models to `SimpleChains` models while preserving the [layer interface](/manual/interface#lux-interface).
 
 ::: tip Tip
 
@@ -103,69 +74,35 @@ Accessing these functions require manually loading `SimpleChains`, i.e., `using 
 
 :::
 
-```julia
-Adapt.adapt(from::ToSimpleChainsAdaptor, L::AbstractLuxLayer)
-```
-
 Adapt a Simple Chains model to Lux model. See [`ToSimpleChainsAdaptor`](/api/Lux/interop#Lux.ToSimpleChainsAdaptor) for more details.
 
 source
 
-```julia
-ToSimpleChainsAdaptor(input_dims, convert_to_array::Bool=false)
-```
-
-Adaptor for converting a Lux Model to SimpleChains. The returned model is still a Lux model, and satisfies the `AbstractLuxLayer` interfacem but all internal calculations are performed using SimpleChains.
+Adaptor for converting a Lux Model to [SimpleChains](https://pumasai.github.io/SimpleChains.jl/stable/). The returned model is still a Lux model, and satisfies the `AbstractLuxLayer` interfacem but all internal calculations are performed using SimpleChains.
 
 ::: warning Warning
 
-There is no way to preserve trained parameters and states when converting to `SimpleChains.jl`.
+There is no way to preserve trained parameters and states when converting to [`SimpleChains.jl`](https://pumasai.github.io/SimpleChains.jl/stable/).
 
 :::
 
-::: warning Warning
+::: tip Note
 
-Any kind of initialization function is not preserved when converting to `SimpleChains.jl`.
+The parameters of the converted model are initialized by calling `LuxCore.initialparameters` on the original Lux model and flattening the result into the `SimpleChains.jl` parameter layout, so initialization functions such as `init_weight` and `init_bias` are preserved. `Conv` kernels are flipped when `cross_correlation = false`, since `SimpleChains.jl` performs cross-correlation, and a `Conv` without bias gets a zero-initialized bias, since `SimpleChains.Conv` always has one.
 
 :::
 
 **Arguments**
 
-* `input_dims`: Tuple of input dimensions excluding the batch dimension. These must be of `static` type as `SimpleChains` expects.
+* `input_dims`: Tuple of input dimensions excluding the batch dimension. These must be of `static` type as [`SimpleChains`](https://pumasai.github.io/SimpleChains.jl/stable/) expects.
 
-* `convert_to_array`: SimpleChains.jl by default outputs `StrideArraysCore.StrideArray`, but this might not compose well with other packages. If `convert_to_array` is set to `true`, the output will be converted to a regular `Array`.
+* `convert_to_array`: [SimpleChains.jl](https://pumasai.github.io/SimpleChains.jl/stable/) by default outputs `StrideArraysCore.StrideArray`, but this might not compose well with other packages. If `convert_to_array` is set to `true`, the output will be converted to a regular `Array`.
 
 **Example**
 
-```julia
-julia> import SimpleChains
-
-julia> using Adapt, Lux, Random
-
-julia> lux_model = Chain(Conv((5, 5), 1 => 6, relu), MaxPool((2, 2)),
-           Conv((5, 5), 6 => 16, relu), MaxPool((2, 2)), FlattenLayer(3),
-           Chain(Dense(256 => 128, relu), Dense(128 => 84, relu), Dense(84 => 10)));
-
-julia> adaptor = ToSimpleChainsAdaptor((28, 28, 1));
-
-julia> simple_chains_model = adapt(adaptor, lux_model); # or adaptor(lux_model)
-
-julia> ps, st = Lux.setup(Random.default_rng(), simple_chains_model);
-
-julia> x = randn(Float32, 28, 28, 1, 1);
-
-julia> size(first(simple_chains_model(x, ps, st)))
-(10, 1)
-```
-
 source
 
-```julia
-SimpleChainsLayer(layer, to_array::Union{Bool, Val}=Val(false))
-SimpleChainsLayer(layer, lux_layer, to_array)
-```
-
-Wraps a `SimpleChains` layer into a `Lux` layer. All operations are performed using `SimpleChains` but the layer satisfies the `AbstractLuxLayer` interface.
+Wraps a [`SimpleChains`](https://pumasai.github.io/SimpleChains.jl/stable/) layer into a `Lux` layer. All operations are performed using `SimpleChains` but the layer satisfies the `AbstractLuxLayer` interface.
 
 `ToArray` is a boolean flag that determines whether the output should be converted to a regular `Array` or not. Default is `false`.
 
@@ -173,6 +110,6 @@ Wraps a `SimpleChains` layer into a `Lux` layer. All operations are performed us
 
 * `layer`: SimpleChains layer
 
-* `lux_layer`: Potentially equivalent Lux layer that is used for printing
+* `lux_layer`: Potentially equivalent Lux layer that is used for printing and, if it is not `nothing`, for initializing the parameters
 
 source

@@ -22,35 +22,6 @@ This strategy allows users to choose their preferred framework while keeping you
 
 First, define your layer using the LuxCore interface:
 
-```julia
-using LuxCore, Random
-
-struct MyCustomLuxLayer{F} <: AbstractLuxLayer
-    # Layer configuration (no mutable state!)
-    feature_dim::Int
-    output_dim::Int
-    activation_fn::F
-end
-
-function MyCustomLuxLayer(feature_dim::Int, output_dim::Int; activation=identity)
-    return MyCustomLuxLayer(feature_dim, output_dim, activation)
-end
-
-# Define the Lux interface
-function LuxCore.initialparameters(rng::AbstractRNG, layer::MyCustomLuxLayer)
-    return (
-        weight = randn(rng, Float32, layer.output_dim, layer.feature_dim),
-        bias = zeros(Float32, layer.output_dim)
-    )
-end
-
-function (layer::MyCustomLuxLayer)(x, ps, st)
-    y = ps.weight * x .+ ps.bias
-    y = layer.activation_fn.(y)
-    return y, st
-end
-```
-
 ### 2. Wrap the layer in a StatefulLuxLayer {#2.-Wrap-the-layer-in-a-StatefulLuxLayer}
 
 [`StatefulLuxLayer`](/api/Building_Blocks/LuxCore#LuxCore.StatefulLuxLayerImpl.StatefulLuxLayer) is a convenience wrapper over Lux layers which stores the parameters and states (and handles updating the state internally). This layer is also compatible with `Flux.jl`.
@@ -59,59 +30,25 @@ end
 
 ### Using the Lux Interface {#Using-the-Lux-Interface}
 
-```julia
-using LuxCore, Random, Flux
-
-# Create layer and setup
-rng = Random.default_rng()
-layer = MyCustomLuxLayer(4, 2; activation=tanh)
-ps, st = LuxCore.setup(rng, layer)
-
-# Forward pass
-x = randn(Float32, 4, 32)  # batch of 32 samples
-y, st_new = layer(x, ps, st)
-```
-
 ```ansi
 (Float32[0.8389038 0.9993076 … 0.53918076 0.99998707; 0.9966145 -0.11863235 … 0.9981629 0.058118183], NamedTuple())
 ```
 
 ### Using the Flux Interface {#Using-the-Flux-Interface}
 
-```julia
-using Flux, LuxCore, Random
-
-# Create Flux-style layer
-model = MyCustomLuxLayer(4, 2; activation=tanh)
-ps, st = LuxCore.setup(Random.default_rng(), model)
-flux_model = LuxCore.StatefulLuxLayer(model, ps, st)
-
-# Use like any Flux layer
-x = randn(Float32, 4, 32)
-y_target = randn(Float32, 2, 32)
-
-y = flux_model(x)
-
-# Works with Flux training
-using Optimisers
-opt = Adam(0.01)
-opt_state = Optimisers.setup(opt, flux_model)
-
-# Training step
-loss_fn(m, x, y_target) = Flux.mse(m(x), y_target)
-loss, grads = Flux.withgradient(loss_fn, flux_model, x, y_target)
-opt_state, flux_model = Optimisers.update(opt_state, flux_model, grads[1])
-```
+Wrap the layer in [`StatefulLuxLayer`](/api/Building_Blocks/LuxCore#LuxCore.StatefulLuxLayerImpl.StatefulLuxLayer) to expose a standard Flux-compatible callable:
 
 ```ansi
 ((model = (), ps = (weight = [32mLeaf(Adam(eta=0.01, beta=(0.9, 0.999), epsilon=1.0e-8), [39m(Float32[-0.00738183, 0.00584962, -0.00600417, …], Float32[5.44906f-6, 3.42176f-6, 3.60496f-6, …], (0.81, 0.998001))[32m)[39m, bias = [32mLeaf(Adam(eta=0.01, beta=(0.9, 0.999), epsilon=1.0e-8), [39m(Float32[-0.0187933, -0.00834907], Float32[3.53183f-5, 6.9706f-6], (0.81, 0.998001))[32m)[39m), st = (), st_any = ()), StatefulLuxLayer{Val{true}, Main.MyCustomLuxLayer{typeof(tanh)}, @NamedTuple{weight::Matrix{Float32}, bias::Vector{Float32}}, @NamedTuple{}}(Main.MyCustomLuxLayer{typeof(tanh)}(4, 2, tanh), (weight = Float32[0.6957868 -0.40701553 -0.73492825 0.10898119; 1.4767253 0.08893849 -0.58276945 -0.5118015], bias = Float32[0.009999999, 0.009999999]), NamedTuple(), nothing, Val{true}()))
 ```
 
+From here, `flux_model` can be trained with standard Flux and Optimisers workflows; see [Flux's training guide](https://fluxml.ai/Flux.jl/stable/guide/training/training/), [Flux gradients](https://fluxml.ai/Flux.jl/stable/reference/training/gradients/), and [Optimisers optimisation rules](https://fluxml.ai/Optimisers.jl/stable/api/#Optimisation-Rules).
+
 ## Best Practices {#Best-Practices}
 
 1. **Use LuxCore for core definitions**: Depend on `LuxCore.jl` rather than full `Lux.jl` to minimize dependencies.
 
-2. **Lazy loading**: Use package extensions to avoid loading Flux unless needed.
+2. **Lazy loading**: Use package extensions to avoid loading `Flux.jl` unless needed.
 
 ## Common Gotchas {#Common-Gotchas}
 
@@ -119,6 +56,4 @@ opt_state, flux_model = Optimisers.update(opt_state, flux_model, grads[1])
 
 2. **Parameter sharing**: Be careful with parameter sharing when converting between interfaces.
 
-3. **Extension loading**: Users need to load Flux explicitly to access the Flux interface, even if your package supports it.
-
-By following this pattern, you can provide excellent support for both Flux and Lux users while maintaining clean, maintainable code.
+3. **Extension loading**: Users need to load `Flux.jl` explicitly to access the Flux interface, even if your package supports it.
