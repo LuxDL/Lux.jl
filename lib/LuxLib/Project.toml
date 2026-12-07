@@ -69,7 +69,7 @@ cuDNNExt = ["CUDA", "cuDNN"]
 
 [compat]
 AMDGPU = "2.11"
-AppleAccelerate = "0.7"
+AppleAccelerate = "0.7, 0.8"
 ArrayInterface = "7.30"
 BLISBLAS = "0.2"
 CPUSummary = "0.2"
