@@ -72,8 +72,17 @@ CRC.@non_differentiable get_non_heads_dim(::Any...)
 make_causal_mask(x; dims::Int) = make_causal_mask(x, size(x, dims), size(x, dims))
 
 function make_causal_mask(x, x_len, y_len)
-    mask = NNlib.trues_like(x, (x_len, y_len))
-    triu!(mask, min(0, y_len - x_len))
+    xl, yl = Int(x_len), Int(y_len)
+    k = Int32(min(0, yl - xl))
+    mask = similar(x, Bool, xl, yl)
+    row_idx = Int32(0):Int32(xl - 1)
+    col_idx = similar(x, Int32, 1, yl)
+    vec(col_idx) .= Int32(0):Int32(yl - 1)
+    if iszero(k)
+        mask .= row_idx .<= col_idx
+    else
+        mask .= (row_idx .+ k) .<= col_idx
+    end
     return mask
 end
 
