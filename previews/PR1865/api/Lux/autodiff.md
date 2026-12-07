@@ -6,22 +6,18 @@ url: /previews/PR1865/api/Lux/autodiff.md
 
 ## JVP & VJP Wrappers {#JVP-and-VJP-Wrappers}
 
-```julia
-jacobian_vector_product(f, backend::AbstractADType, x, u)
-```
-
 Compute the Jacobian-Vector Product $\left(\frac{\partial f}{\partial x}\right) u$. This is a wrapper around AD backends but allows us to compute gradients of jacobian-vector products efficiently using mixed-mode AD.
 
 **Backends & AD Packages**
 
-| Supported Backends | Packages Needed             | Notes                                             |
-|:------------------ |:--------------------------- |:------------------------------------------------- |
-| `AutoEnzyme`       | `Enzyme.jl` / `Reactant.jl` | For nested AD support directly using `Enzyme.jl`. |
-| `AutoForwardDiff`  |                             |                                                   |
+| Supported Backends                                                                      | Packages Needed                                                                                                            | Notes                                                                                     |
+|:--------------------------------------------------------------------------------------- |:-------------------------------------------------------------------------------------------------------------------------- |:----------------------------------------------------------------------------------------- |
+| [`AutoEnzyme`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoEnzyme)           | [`Enzyme.jl`](https://enzyme.mit.edu/julia/stable/) / [`Reactant.jl`](https://enzymead.github.io/Reactant.jl/stable/index) | For nested AD support directly using [`Enzyme.jl`](https://enzyme.mit.edu/julia/stable/). |
+| [`AutoForwardDiff`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoForwardDiff) |                                                                                                                            |                                                                                           |
 
 ::: warning Only for ChainRules-based AD like Zygote
 
-Gradient wrt `u` in the reverse pass is always dropped.
+Gradient wrt `u` in the reverse pass is always dropped (applies to [`ChainRulesCore`](https://juliadiff.org/ChainRulesCore.jl/stable/index.html)-based AD).
 
 :::
 
@@ -29,7 +25,7 @@ Gradient wrt `u` in the reverse pass is always dropped.
 
 * `f`: The function to compute the jacobian of.
 
-* `backend`: The backend to use for computing the JVP.
+* `backend`: The [`ADTypes.AbstractADType`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AbstractADType) backend to use for computing the JVP.
 
 * `x`: The input to the function.
 
@@ -41,22 +37,18 @@ Gradient wrt `u` in the reverse pass is always dropped.
 
 source
 
-```julia
-vector_jacobian_product(f, backend::AbstractADType, x, u)
-```
-
 Compute the Vector-Jacobian Product $\left(\frac{\partial f}{\partial x}\right)^T u$. This is a wrapper around AD backends but allows us to compute gradients of vector-jacobian products efficiently using mixed-mode AD.
 
 **Backends & AD Packages**
 
-| Supported Backends | Packages Needed             | Notes                                             |
-|:------------------ |:--------------------------- |:------------------------------------------------- |
-| `AutoEnzyme`       | `Enzyme.jl` / `Reactant.jl` | For nested AD support directly using `Enzyme.jl`. |
-| `AutoZygote`       | `Zygote.jl`                 |                                                   |
+| Supported Backends                                                            | Packages Needed                                                                                                            | Notes                                                                                     |
+|:----------------------------------------------------------------------------- |:-------------------------------------------------------------------------------------------------------------------------- |:----------------------------------------------------------------------------------------- |
+| [`AutoEnzyme`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoEnzyme) | [`Enzyme.jl`](https://enzyme.mit.edu/julia/stable/) / [`Reactant.jl`](https://enzymead.github.io/Reactant.jl/stable/index) | For nested AD support directly using [`Enzyme.jl`](https://enzyme.mit.edu/julia/stable/). |
+| [`AutoZygote`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoZygote) | [`Zygote.jl`](https://fluxml.ai/Zygote.jl/stable/)                                                                         |                                                                                           |
 
 ::: warning Only for ChainRules-based AD like Zygote
 
-Gradient wrt `u` in the reverse pass is always dropped.
+Gradient wrt `u` in the reverse pass is always dropped (applies to [`ChainRulesCore`](https://juliadiff.org/ChainRulesCore.jl/stable/index.html)-based AD).
 
 :::
 
@@ -64,7 +56,7 @@ Gradient wrt `u` in the reverse pass is always dropped.
 
 * `f`: The function to compute the jacobian of.
 
-* `backend`: The backend to use for computing the VJP.
+* `backend`: The [`ADTypes.AbstractADType`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AbstractADType) backend to use for computing the VJP.
 
 * `x`: The input to the function.
 
@@ -78,10 +70,6 @@ source
 
 ## Batched AD {#Batched-AD}
 
-```julia
-batched_jacobian(f, backend::AbstractADType, x::AbstractArray)
-```
-
 Computes the Jacobian of a function `f` with respect to a batch of inputs `x`. This expects the following properties for `y = f(x)`:
 
 1. `ndims(y) ≥ 2`
@@ -90,17 +78,17 @@ Computes the Jacobian of a function `f` with respect to a batch of inputs `x`. T
 
 **Backends & AD Packages**
 
-| Supported Backends | Packages Needed |
-|:------------------ |:--------------- |
-| `AutoEnzyme`       | `Reactant.jl`   |
-| `AutoForwardDiff`  |                 |
-| `AutoZygote`       | `Zygote.jl`     |
+| Supported Backends                                                                      | Packages Needed                                                      |
+|:--------------------------------------------------------------------------------------- |:-------------------------------------------------------------------- |
+| [`AutoEnzyme`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoEnzyme)           | [`Reactant.jl`](https://enzymead.github.io/Reactant.jl/stable/index) |
+| [`AutoForwardDiff`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoForwardDiff) |                                                                      |
+| [`AutoZygote`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AutoZygote)           | [`Zygote.jl`](https://fluxml.ai/Zygote.jl/stable/)                   |
 
 **Arguments**
 
 * `f`: The function to compute the jacobian of.
 
-* `backend`: The backend to use for computing the jacobian.
+* `backend`: The [`ADTypes.AbstractADType`](https://sciml.github.io/ADTypes.jl/stable/#ADTypes.AbstractADType) backend to use for computing the jacobian.
 
 * `x`: The input to the function. Must have `ndims(x) ≥ 2`.
 

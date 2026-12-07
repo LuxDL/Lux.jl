@@ -8,10 +8,6 @@ url: /previews/PR1865/api/Building_Blocks/LuxCore.md
 
 ## Abstract Types {#Abstract-Types}
 
-```julia
-abstract type AbstractLuxLayer
-```
-
 Abstract Type for all Lux Layers
 
 Users implementing their custom layer, **must** implement
@@ -30,10 +26,6 @@ See also [`AbstractLuxContainerLayer`](/api/Building_Blocks/LuxCore#LuxCore.Abst
 
 source
 
-```julia
-abstract type AbstractLuxWrapperLayer{layer} <: AbstractLuxLayer
-```
-
 See [`AbstractLuxContainerLayer`](/api/Building_Blocks/LuxCore#LuxCore.AbstractLuxContainerLayer) for detailed documentation. This abstract type is very similar to [`AbstractLuxContainerLayer`](/api/Building_Blocks/LuxCore#LuxCore.AbstractLuxContainerLayer) except that it allows for a single layer to be wrapped in a container.
 
 Additionally, on calling [`initialparameters`](/api/Building_Blocks/LuxCore#LuxCore.initialparameters) and [`initialstates`](/api/Building_Blocks/LuxCore#LuxCore.initialstates), the parameters and states are **not** wrapped in a `NamedTuple` with the same name as the field.
@@ -41,10 +33,6 @@ Additionally, on calling [`initialparameters`](/api/Building_Blocks/LuxCore#LuxC
 As a convenience, we define the fallback call `(::AbstractLuxWrapperLayer)(x, ps, st)`, which calls `getfield(x, layer)(x, ps, st)`.
 
 source
-
-```julia
-abstract type AbstractLuxContainerLayer{layers} <: AbstractLuxLayer
-```
 
 Abstract Container Type for certain Lux Layers. `layers` is a tuple containing fieldnames for the layer, and constructs the parameters and states using those.
 
@@ -72,10 +60,6 @@ source
 
 ## General {#General}
 
-```julia
-apply(model, x, ps, st)
-```
-
 In most cases this function simply calls `model(x, ps, st)`. However, it is still recommended to call `apply` instead of `model(x, ps, st)` directly. Some of the reasons for this include:
 
 1. For certain types of inputs `x`, we might want to perform preprocessing before calling `model`. For eg, if `x` is an Array of `ReverseDiff.TrackedReal`s this can cause significant regressions in `model(x, ps, st)` (since it won't hit any of the BLAS dispatches). In those cases, we would automatically convert `x` to a `ReverseDiff.TrackedArray`.
@@ -90,17 +74,9 @@ In most cases this function simply calls `model(x, ps, st)`. However, it is stil
 
 source
 
-```julia
-stateless_apply(model, x, ps)
-```
-
 Calls `apply` and only returns the first argument. This function requires that `model` has an empty state of `NamedTuple()`. Behavior of other kinds of models are undefined and it is the responsibility of the user to ensure that the model has an empty state.
 
 source
-
-```julia
-check_fmap_condition(cond, tmatch::Union{Type, Nothing}, x) -> Bool
-```
 
 `fmap`s into the structure `x` and see if `cond` is satisfied for any of the leaf elements.
 
@@ -118,33 +94,17 @@ A Boolean Value
 
 source
 
-```julia
-contains_lux_layer(l) -> Bool
-```
-
 Check if the structure `l` is a Lux AbstractLuxLayer or a container of such a layer.
 
 source
-
-```julia
-display_name(layer::AbstractLuxLayer)
-```
 
 Printed Name of the `layer`. If the `layer` has a field `name` that is used, else the type name is used.
 
 source
 
-```julia
-replicate(rng::AbstractRNG)
-```
-
 Creates a copy of the `rng` state depending on its type.
 
 source
-
-```julia
-setup(rng::AbstractRNG, layer)
-```
 
 Shorthand for getting the parameters and states of the layer `l`. Is equivalent to `(initialparameters(rng, l), initialstates(rng, l))`.
 
@@ -158,17 +118,9 @@ source
 
 ## Parameters {#Parameters}
 
-```julia
-initialparameters(rng::AbstractRNG, layer)
-```
-
 Generate the initial parameters of the layer `l`.
 
 source
-
-```julia
-parameterlength(layer)
-```
 
 Return the total number of parameters of the layer `l`.
 
@@ -176,41 +128,21 @@ source
 
 ## States {#States}
 
-```julia
-initialstates(rng::AbstractRNG, layer)
-```
-
 Generate the initial states of the layer `l`.
 
 source
-
-```julia
-statelength(layer)
-```
 
 Return the total number of states of the layer `l`.
 
 source
 
-```julia
-testmode(st::NamedTuple)
-```
-
 Make all occurrences of `training` in state `st` – `Val(false)`.
 
 source
 
-```julia
-trainmode(st::NamedTuple)
-```
-
 Make all occurrences of `training` in state `st` – `Val(true)`.
 
 source
-
-```julia
-update_state(st::NamedTuple, key::Symbol, value; exclude=Internal.isleaf)
-```
 
 Recursively update all occurrences of the `key` in the state `st` with the `value`. `exclude` is a function that is passed to `Functors.fmap_with_path`'s `exclude` keyword.
 
@@ -222,10 +154,6 @@ This function requires `Functors.jl` to be loaded.
 
 source
 
-```julia
-preserves_state_type(l::AbstractLuxLayer)
-```
-
 Return `true` if the layer `l` preserves the state type of the layer. For example, if the input state type for your layer is `T1` and the output state type is `T2`, then this function should return `T1 == T2`.
 
 By default this function returns `true` for `AbstractLuxLayer`. For container layers, this function returns `true` if all the layers in the container preserve the state type.
@@ -233,10 +161,6 @@ By default this function returns `true` for `AbstractLuxLayer`. For container la
 source
 
 ## Layer size {#Layer-size}
-
-```julia
-outputsize(layer, x, rng)
-```
 
 Return the output size of the layer.
 
@@ -257,11 +181,6 @@ Previously it was possible to override this function by defining `outputsize(lay
 source
 
 ## Stateful Layer {#Stateful-Layer}
-
-```julia
-StatefulLuxLayer{FT}(model, ps, st)
-StatefulLuxLayer(model, ps, st)
-```
 
 ::: warning Warning
 

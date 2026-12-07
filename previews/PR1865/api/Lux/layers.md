@@ -6,11 +6,6 @@ url: /previews/PR1865/api/Lux/layers.md
 
 ## Containers {#Containers}
 
-```julia
-BranchLayer(layers...; fusion=nothing)
-BranchLayer(; fusion=nothing, name=nothing, layers...)
-```
-
 Takes an input `x` and passes it through all the `layers` and returns a tuple of the outputs. If `fusion` is provided, applies fusion to the tuple of outputs.
 
 **Arguments**
@@ -64,20 +59,7 @@ This is slightly different from [`Parallel(nothing, layers...)`](/api/Lux/layers
 
 An easy way to replicate an input to an NTuple is to do
 
-```julia
-julia> BranchLayer(NoOpLayer(), NoOpLayer(), NoOpLayer())
-BranchLayer(
-    layer_(1-3) = NoOpLayer(),
-)         # Total: 0 parameters,
-          #        plus 0 states.
-```
-
 source
-
-```julia
-Chain(layers...; name=nothing)
-Chain(; layers..., name=nothing)
-```
 
 Collects multiple layers / functions to be called in sequence on a given input.
 
@@ -114,38 +96,7 @@ Input `x` is passed sequentially to each layer, and must conform to the input re
 
 **Example**
 
-```julia
-julia> Chain(Dense(2, 3, relu), BatchNorm(3), Dense(3, 2))
-Chain(
-    layer_1 = Dense(2 => 3, relu),                # 9 parameters
-    layer_2 = BatchNorm(3, affine=true, track_stats=true),  # 6 parameters, plus 7 non-trainable
-    layer_3 = Dense(3 => 2),                      # 8 parameters
-)         # Total: 23 parameters,
-          #        plus 7 states.
-
-julia> Chain(Dense(2, 3, relu), BatchNorm(3), Dense(3, 2); name="MyFancyChain")
-MyFancyChain(
-    layer_1 = Dense(2 => 3, relu),                # 9 parameters
-    layer_2 = BatchNorm(3, affine=true, track_stats=true),  # 6 parameters, plus 7 non-trainable
-    layer_3 = Dense(3 => 2),                      # 8 parameters
-)         # Total: 23 parameters,
-          #        plus 7 states.
-```
-
 source
-
-```julia
-PairwiseFusion(connection, layers...; name=nothing)
-PairwiseFusion(connection; name=nothing, layers...)
-PairwiseFusion(; connection, layers..., name=nothing)
-```
-
-```julia
-x1 → layer1 → y1 ↘
-                  connection → layer2 → y2 ↘
-              x2 ↗                          connection → y3
-                                        x3 ↗
-```
 
 **Arguments**
 
@@ -164,21 +115,7 @@ Layer behaves differently based on input type:
 
 1. If the input `x` is a tuple of length `N + 1`, then the `layers` must be a tuple of length `N`. The computation is as follows
 
-   ```julia
-   y = x[1]
-   for i in 1:N
-       y = connection(x[i + 1], layers[i](y))
-   end
-   ```
-
 2. Any other kind of input
-
-   ```julia
-   y = x
-   for i in 1:N
-       y = connection(x, layers[i](y))
-   end
-   ```
 
 **Returns**
 
@@ -195,12 +132,6 @@ Layer behaves differently based on input type:
 * States of each `layer` wrapped in a NamedTuple with `fields = layer_1, layer_2, ..., layer_N` (naming changes if using the kwargs API)
 
 source
-
-```julia
-Parallel(connection, layers...; name=nothing)
-Parallel(connection; name=nothing, layers...)
-Parallel(; connection, layers..., name=nothing)
-```
 
 Create a layer which passes an input to each path in `layers`, before reducing the output with `connection`.
 
@@ -241,29 +172,7 @@ See also [`SkipConnection`](/api/Lux/layers#Lux.SkipConnection) which is `Parall
 
 **Example**
 
-```julia
-julia> model = Parallel(nothing, Dense(2, 1), Dense(2, 1))
-Parallel(
-    layer_(1-2) = Dense(2 => 1),                  # 6 (3 x 2) parameters
-)         # Total: 6 parameters,
-          #        plus 0 states.
-
-julia> using Random;
-       rng = Random.seed!(123);
-       ps, st = Lux.setup(rng, model);
-       x1 = randn(rng, Float32, 2);
-       x2 = randn(rng, Float32, 2);
-
-julia> size.(first(model((x1, x2), ps, st)))
-((1,), (1,))
-```
-
 source
-
-```julia
-SkipConnection(layers, connection; name=nothing)
-SkipConnection(; layers, connection, name=nothing)
-```
 
 Create a skip connection which consists of a layer or [`Chain`](/api/Lux/layers#Lux.Chain) of consecutive layers and a shortcut connection linking the block's input to the output through a user-supplied 2-argument callable. The first argument to the callable will be propagated through the given `layer` while the second is the unchanged, "skipped" input.
 
@@ -306,29 +215,11 @@ See [`Parallel`](/api/Lux/layers#Lux.Parallel) for a more general implementation
 
 source
 
-```julia
-RepeatedLayer(model; repeats::Val = Val(10), input_injection::Val = Val(false))
-```
-
 Iteratively applies `model` for `repeats` number of times. The initial input is passed into the model repeatedly if `input_injection = Val(true)`. This layer unrolls the computation, however, semantically this is same as:
 
 * `input_injection = Val(false)`
 
-  ```julia
-  res = x
-  for i in 1:repeats
-      res, st = model(res, ps, st)
-  end
-  ```
-
 * `input_injection = Val(true)`
-
-  ```julia
-  res = x
-  for i in 1:repeats
-      res, st = model((res, x), ps, st)
-  end
-  ```
 
 It is expected that `repeats` will be a reasonable number below `20`, beyond that compile times for gradients might be unreasonably high.
 
@@ -364,11 +255,6 @@ It is expected that `repeats` will be a reasonable number below `20`, beyond tha
 
 source
 
-```julia
-AlternatePrecision{T}(layer)
-AlternatePrecision(::Type{T}, layer)
-```
-
 This layer is used to convert the input to a different precision (`T`), execute the layer, and then convert the output back to the original precision.
 
 **Arguments**
@@ -390,12 +276,6 @@ This layer is used to convert the input to a different precision (`T`), execute 
 source
 
 ## Convolutional Layers {#Convolutional-Layers}
-
-```julia
-Conv(k::NTuple{N,Integer}, (in_chs => out_chs)::Pair{<:Integer,<:Integer},
-     activation=identity; init_weight=nothing, init_bias=nothing, stride=1,
-     pad=0, dilation=1, groups=1, use_bias=True(), cross_correlation=False())
-```
 
 Standard convolutional layer.
 
@@ -442,7 +322,7 @@ Frameworks like [`Pytorch`](https://pytorch.org/docs/stable/generated/torch.nn.C
 
   * the singleton `SamePad()`, to calculate padding such that `size(output,d) == size(x,d) / stride` (possibly rounded) for each spatial dimension.
 
-  * Periodic padding can achieved by pre-empting the layer with a `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))`
+  * Periodic padding can achieved by pre-empting the layer with a `WrappedFunction(x -> NNlib.pad_circular(x, N_pad; dims=pad_dims))` (see [`NNlib.pad_circular`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.pad_circular))
 
 * `groups`: Expected to be an `Int`. It specifies the number of groups to divide a           convolution into (set `groups = in_chs` for Depthwise Convolutions). `in_chs`           and `out_chs` must be divisible by `groups`.
 
@@ -469,13 +349,6 @@ $$O_i = \left\lfloor\frac{I_i + p_i + p\_{(i + N) % |p|} - d_i \times (k_i - 1)}
 * `bias`: Bias (present if `use_bias=true`)
 
 source
-
-```julia
-ConvTranspose(k::NTuple{N,Integer}, (in_chs => out_chs)::Pair{<:Integer,<:Integer},
-              activation=identity; init_weight=glorot_uniform, init_bias=zeros32,
-              stride=1, pad=0, outpad=0, dilation=1, groups=1, use_bias=True(),
-              cross_correlation=False())
-```
 
 Standard convolutional transpose layer.
 
@@ -538,10 +411,6 @@ source
 
 ## Dropout Layers {#Dropout-Layers}
 
-```julia
-AlphaDropout(p::Real)
-```
-
 AlphaDropout layer.
 
 **Arguments**
@@ -572,10 +441,6 @@ Call [`Lux.testmode`](/api/Building_Blocks/LuxCore#LuxCore.testmode) to switch t
 See also [`Lux.Dropout`](/api/Lux/layers#Lux.Dropout), [`VariationalHiddenDropout`](/api/Lux/layers#Lux.VariationalHiddenDropout)
 
 source
-
-```julia
-Dropout(p; dims=:)
-```
 
 Dropout layer.
 
@@ -608,10 +473,6 @@ Call [`Lux.testmode`](/api/Building_Blocks/LuxCore#LuxCore.testmode) to switch t
 See also [`AlphaDropout`](/api/Lux/layers#Lux.AlphaDropout), [`VariationalHiddenDropout`](/api/Lux/layers#Lux.VariationalHiddenDropout)
 
 source
-
-```julia
-VariationalHiddenDropout(p; dims=:)
-```
 
 VariationalHiddenDropout layer. The only difference from Dropout is that the `mask` is retained until [`Lux.update_state(l, :update_mask, Val(true))`](/api/Building_Blocks/LuxCore#LuxCore.update_state) is called.
 
@@ -651,10 +512,6 @@ source
 
 ## Pooling Layers {#Pooling-Layers}
 
-```julia
-AdaptiveLPPool(output_size; p=2)
-```
-
 Adaptive LP Pooling layer. Calculates the necessary window size such that its output has `size(y)[1:N] == output_size`.
 
 **Arguments**
@@ -679,10 +536,6 @@ This layer is currently only supported on CPU.
 
 source
 
-```julia
-AdaptiveMaxPool(output_size)
-```
-
 Adaptive Max Pooling layer. Calculates the necessary window size such that its output has `size(y)[1:N] == output_size`.
 
 **Arguments**
@@ -701,10 +554,6 @@ Adaptive Max Pooling layer. Calculates the necessary window size such that its o
 
 source
 
-```julia
-AdaptiveMeanPool(output_size)
-```
-
 Adaptive Mean Pooling layer. Calculates the necessary window size such that its output has `size(y)[1:N] == output_size`.
 
 **Arguments**
@@ -722,10 +571,6 @@ Adaptive Mean Pooling layer. Calculates the necessary window size such that its 
 * Empty `NamedTuple()`
 
 source
-
-```julia
-GlobalLPPool(; p=2)
-```
 
 Global LP Pooling layer. Transforms `(w, h, c, b)`-shaped input into `(1, 1, c, b)`-shaped output, by performing mean pooling on the complete `(w, h)`-shaped feature maps.
 
@@ -747,10 +592,6 @@ This layer is currently only supported on CPU.
 
 source
 
-```julia
-GlobalMaxPool()
-```
-
 Global Max Pooling layer. Transforms `(w, h, c, b)`-shaped input into `(1, 1, c, b)`-shaped output, by performing mean pooling on the complete `(w, h)`-shaped feature maps.
 
 **Inputs**
@@ -765,10 +606,6 @@ Global Max Pooling layer. Transforms `(w, h, c, b)`-shaped input into `(1, 1, c,
 
 source
 
-```julia
-GlobalMeanPool()
-```
-
 Global Mean Pooling layer. Transforms `(w, h, c, b)`-shaped input into `(1, 1, c, b)`-shaped output, by performing mean pooling on the complete `(w, h)`-shaped feature maps.
 
 **Inputs**
@@ -782,10 +619,6 @@ Global Mean Pooling layer. Transforms `(w, h, c, b)`-shaped input into `(1, 1, c
 * Empty `NamedTuple()`
 
 source
-
-```julia
-LPPool(window; stride=window, pad=0, dilation=1, p=2)
-```
 
 LP Pooling layer, which replaces all pixels in a block of size `window` with the reduction operation: lp.
 
@@ -830,10 +663,6 @@ $$    O_i = \left\lfloor\frac{I_i + p_i + p\_{(i + N) % |p|} - d_i \times (k_i -
 
 source
 
-```julia
-MaxPool(window; stride=window, pad=0, dilation=1)
-```
-
 Max Pooling layer, which replaces all pixels in a block of size `window` with the reduction operation: max.
 
 **Arguments**
@@ -870,10 +699,6 @@ $$    O_i = \left\lfloor\frac{I_i + p_i + p\_{(i + N) % |p|} - d_i \times (k_i -
 * Empty `NamedTuple()`
 
 source
-
-```julia
-MeanPool(window; stride=window, pad=0, dilation=1)
-```
 
 Mean Pooling layer, which replaces all pixels in a block of size `window` with the reduction operation: mean.
 
@@ -913,12 +738,6 @@ $$    O_i = \left\lfloor\frac{I_i + p_i + p\_{(i + N) % |p|} - d_i \times (k_i -
 source
 
 ## Recurrent Layers {#Recurrent-Layers}
-
-```julia
-GRUCell((in_dims, out_dims)::Pair{<:Int,<:Int}; use_bias=true, train_state::Bool=false,
-        init_weight=glorot_uniform, init_recurrent_weight=init_weight,
-        init_bias=nothing, init_state=zeros32)
-```
 
 Gated Recurrent Unit (GRU) Cell
 
@@ -981,13 +800,6 @@ h\_{new} &= (1 - z) \cdot n + z \cdot h\_{prev}
 * `rng`: Controls the randomness (if any) in the initial state generation
 
 source
-
-```julia
-LSTMCell(in_dims => out_dims; use_bias::Bool=true, train_state::Bool=false,
-         train_memory::Bool=false, init_weight=nothing,
-         init_recurrent_weight=init_weight,
-         init_bias=nothing, init_state=zeros32, init_memory=zeros32)
-```
 
 Long Short-Term (LSTM) Cell
 
@@ -1063,12 +875,6 @@ h\_{new} &= o \cdot \tanh(c\_{new})
 
 source
 
-```julia
-RNNCell(in_dims => out_dims, activation=tanh; use_bias=True(), train_state=False(),
-    init_bias=nothing, init_weight=nothing, init_recurrent_weight=init_weight,
-    init_state=zeros32)
-```
-
 An Elman RNNCell cell with `activation` (typically set to `tanh` or `relu`).
 
 $h\_{new} = activation(weight\_{ih} \times x + bias\_{ih} + weight\_{hh} \times h\_{prev} + bias\_{hh})$
@@ -1128,20 +934,11 @@ $h\_{new} = activation(weight\_{ih} \times x + bias\_{ih} + weight\_{hh} \times 
 
 source
 
-```julia
-Recurrence(
-    cell;
-    ordering::AbstractTimeSeriesDataBatchOrdering=BatchLastIndex(),
-    return_sequence::Bool=false,
-    mincut::Bool=false,
-)
-```
-
 Wraps a recurrent cell (like [`RNNCell`](/api/Lux/layers#Lux.RNNCell), [`LSTMCell`](/api/Lux/layers#Lux.LSTMCell), [`GRUCell`](/api/Lux/layers#Lux.GRUCell)) to automatically operate over a sequence of inputs.
 
 ::: warning Relation to `Flux.Recur`
 
-This is completely distinct from `Flux.Recur`. It doesn't make the `cell` stateful, rather allows operating on an entire sequence of inputs at once. See [`StatefulRecurrentCell`](/api/Lux/layers#Lux.StatefulRecurrentCell) for functionality similar to `Flux.Recur`.
+This is completely distinct from [`Flux.Recur`](https://fluxml.ai/Flux.jl/stable/guide/models/recurrence/). It doesn't make the `cell` stateful, rather allows operating on an entire sequence of inputs at once. See [`StatefulRecurrentCell`](/api/Lux/layers#Lux.StatefulRecurrentCell) for functionality similar to [`Flux.Recur`](https://fluxml.ai/Flux.jl/stable/guide/models/recurrence/).
 
 :::
 
@@ -1176,24 +973,11 @@ This is completely distinct from `Flux.Recur`. It doesn't make the `cell` statef
 
 Frameworks like Tensorflow have special implementation of [`StackedRNNCells`](https://www.tensorflow.org/api_docs/python/tf/keras/layers/StackedRNNCells) to handle sequentially composed RNN Cells. In Lux, one can simple stack multiple `Recurrence` blocks in a `Chain` to achieve the same.
 
-```julia
-Chain(
-    Recurrence(RNNCell(inputsize => latentsize); return_sequence=true),
-    Recurrence(RNNCell(latentsize => latentsize); return_sequence=true),
-    :
-    x -> stack(x; dims=2)
-)
-```
-
 For some discussion on this topic, see https://github.com/LuxDL/Lux.jl/issues/472.
 
 :::
 
 source
-
-```julia
-StatefulRecurrentCell(cell)
-```
 
 Wraps a recurrent cell (like [`RNNCell`](/api/Lux/layers#Lux.RNNCell), [`LSTMCell`](/api/Lux/layers#Lux.LSTMCell), [`GRUCell`](/api/Lux/layers#Lux.GRUCell)) and makes it stateful.
 
@@ -1221,13 +1005,6 @@ To avoid undefined behavior, once the processing of a single sequence of data is
   * `carry`: The carry state of the `cell`.
 
 source
-
-```julia
-BidirectionalRNN(cell::AbstractRecurrentCell,
-    backward_cell::Union{AbstractRecurrentCell, Nothing}=nothing;
-    merge_mode::Union{Function, Nothing}=vcat,
-    ordering::AbstractTimeSeriesDataBatchOrdering=BatchLastIndex())
-```
 
 Bidirectional RNN wrapper.
 
@@ -1269,13 +1046,6 @@ Bidirectional RNN wrapper.
 source
 
 ## Linear Layers {#Linear-Layers}
-
-```julia
-Bilinear((in1_dims, in2_dims) => out, activation=identity; init_weight=nothing,
-         init_bias=nothing, use_bias=True())
-Bilinear(in12_dims => out, activation=identity; init_weight=nothing,
-         init_bias=nothing, use_bias=True())
-```
 
 Create a fully connected layer between two inputs and an output, and otherwise similar to [`Dense`](/api/Lux/layers#Lux.Dense). Its output, given vectors `x` & `y`, is another vector `z` with, for all `i in 1:out`:
 
@@ -1326,11 +1096,6 @@ If `x` and `y` are matrices, then each column of the output `z = B(x, y)` is of 
 
 source
 
-```julia
-Dense(in_dims => out_dims, activation=identity; init_weight=nothing,
-      init_bias=nothing, use_bias=True())
-```
-
 Create a traditional fully connected layer, whose forward pass is given by: `y = activation.(weight * x .+ bias)`
 
 **Arguments**
@@ -1366,10 +1131,6 @@ Create a traditional fully connected layer, whose forward pass is given by: `y =
 * `bias`: Bias of size `(out_dims, 1)` (present if `use_bias=true`)
 
 source
-
-```julia
-Scale(dims, activation=identity; init_weight=ones32, init_bias=zeros32, use_bias=True())
-```
 
 Create a Sparsely Connected Layer with a very specific structure (only Diagonal Elements are non-zero). The forward pass is given by: `y = activation.(weight .* x .+ bias)`
 
@@ -1407,12 +1168,6 @@ source
 
 ## Attention Layers {#Attention-Layers}
 
-```julia
-MultiHeadAttention(dims; nheads=1, dense_kwargs=(; use_bias=False()),
-                   attention_dropout_probability=0.0f0,
-                   is_causal::Union{Bool,Nothing}=nothing)
-```
-
 The multi-head dot-product attention layer used in Transformer architectures \[[1](/references#vaswani2017attention)].
 
 **Arguments**
@@ -1441,12 +1196,6 @@ The multi-head dot-product attention layer used in Transformer architectures \[[
 
 **Forward Pass Signature(s)**
 
-```julia
-(m::MultiHeadAttention)(qkv, ps, st::NamedTuple)
-(m::MultiHeadAttention)((q, kv), ps, st::NamedTuple)
-(m::MultiHeadAttention)((q, k, v, [mask = nothing]), ps, st::NamedTuple)
-```
-
 **Inputs**
 
 * `qkv`: a single input tensor for query, key and value. This corresponds to self-attention.
@@ -1469,41 +1218,9 @@ The query tensor `q` is expected to have shape `(q_in_dim, q_len, batch_size)`, 
 
 **Examples**
 
-```julia
-julia> m = MultiHeadAttention(64; nheads=8);
-
-julia> ps, st = Lux.setup(Random.default_rng(), m);
-
-julia> q = randn(Float32, 64, 10, 32);
-
-julia> k = randn(Float32, 64, 20, 32);
-
-julia> v = randn(Float32, 64, 20, 32);
-
-julia> (y, α), st_new = m((q, k, v), ps, st);
-
-julia> size(y)
-(64, 10, 32)
-
-julia> size(α)
-(20, 10, 8, 32)
-
-julia> (y, α), st_new = m(q, ps, st);  # self-attention
-
-julia> size(y)
-(64, 10, 32)
-
-julia> size(α)
-(10, 10, 8, 32)
-```
-
 source
 
 ## Embedding Layers {#Embedding-Layers}
-
-```julia
-Embedding(in_dims => out_dims; init_weight=rand32)
-```
 
 A lookup table that stores embeddings of dimension `out_dims` for a vocabulary of size `in_dims`. When the vocabulary is multi-dimensional, the input is expected to be a tuple of Cartesian indices.
 
@@ -1547,15 +1264,6 @@ Tracker.jl produces incorrect gradients for this layer if indices in the input a
 
 source
 
-```julia
-RotaryPositionalEmbedding(
-    dim::IntegerType;
-    max_sequence_length::IntegerType=4096,
-    base::IntegerType=10000,
-    low_memory_variant::Bool=true,
-)
-```
-
 Rotary Positional Embedding. For details see [Su *et al.* \[2\]](/references#su2024roformer).
 
 The traditional implementation rotates consecutive pairs of elements in the feature dimension while the default implementation rotates pairs with stride half the feature dimensions for efficiency.
@@ -1589,13 +1297,6 @@ The traditional implementation rotates consecutive pairs of elements in the feat
 
 source
 
-```julia
-SinusoidalPositionalEmbedding(
-    dims::IntegerType; min_freq=0.0001f0, max_freq=1.0f0,
-    scale=nothing, full_turns::Bool=false
-)
-```
-
 Sinusoidal Positional Embedding. For details see [Vaswani *et al.* \[1\]](/references#vaswani2017attention).
 
 **Arguments**
@@ -1628,14 +1329,6 @@ source
 
 ### Functional API {#Functional-API}
 
-```julia
-apply_rotary_embedding(x::AbstractArray{T,4}, cos_cache::AbstractMatrix,
-                       sin_cache::AbstractMatrix; seq_dim::Integer)
-apply_rotary_embedding(x::AbstractArray{T,4}, input_positions::AbstractVector{<:Integer},
-                       cos_cache::AbstractMatrix, sin_cache::AbstractMatrix;
-                       seq_dim::Integer)
-```
-
 Apply rotary embedding to the input `x` using the `cos_cache` and `sin_cache` parameters. If `input_positions` is provided, then we extract the cosine and sine cache for the corresponding positions in the sequence. Otherwise, we use the entire cache up to the sequence length of `x`.
 
 **Arguments**
@@ -1655,12 +1348,6 @@ Apply rotary embedding to the input `x` using the `cos_cache` and `sin_cache` pa
 * Output of the rotary embedding.
 
 source
-
-```julia
-compute_rotary_embedding_params(head_dim::Integer, max_sequence_length::Integer;
-                                base::Number=10000, dtype::Type{T}=Float32,
-                                low_memory_variant::Bool=true)
-```
 
 Computes the cosine and sine cache for rotary positional embeddings.
 
@@ -1682,10 +1369,6 @@ source
 
 ## Misc. Helper Layers {#Misc.-Helper-Layers}
 
-```julia
-FlattenLayer(; N = nothing)
-```
-
 Flattens the passed array into a matrix.
 
 **Keyword Arguments**
@@ -1704,27 +1387,7 @@ Flattens the passed array into a matrix.
 
 **Example**
 
-```julia
-julia> model = FlattenLayer()
-FlattenLayer{Nothing}(nothing)
-
-julia> rng = Random.default_rng();
-       Random.seed!(rng, 0);
-       ps, st = Lux.setup(rng, model);
-       x = randn(rng, Float32, (2, 2, 2, 2));
-
-julia> y, st_new = model(x, ps, st);
-       size(y)
-(8, 2)
-```
-
 source
-
-```julia
-Maxout(layers...)
-Maxout(; layers...)
-Maxout(f::Function, n_alts::Int)
-```
 
 This contains a number of internal layers, each of which receives the same input. Its output is the elementwise maximum of the the internal layers' outputs.
 
@@ -1763,33 +1426,11 @@ See also [`Parallel`](/api/Lux/layers#Lux.Parallel) to reduce with other operato
 
 source
 
-```julia
-NoOpLayer()
-```
-
 As the name suggests does nothing but allows pretty printing of layers. Whatever input is passed is returned.
 
 **Example**
 
-```julia
-julia> model = NoOpLayer()
-NoOpLayer()
-
-julia> rng = Random.default_rng();
-       Random.seed!(rng, 0);
-       ps, st = Lux.setup(rng, model);
-       x = 1
-1
-
-julia> y, st_new = model(x, ps, st)
-(1, NamedTuple())
-```
-
 source
-
-```julia
-ReshapeLayer(dims)
-```
 
 Reshapes the passed array to have a size of `(dims..., :)`
 
@@ -1809,25 +1450,7 @@ Reshapes the passed array to have a size of `(dims..., :)`
 
 **Example**
 
-```julia
-julia> model = ReshapeLayer((2, 2))
-ReshapeLayer(output_dims = (2, 2, :))
-
-julia> rng = Random.default_rng();
-       Random.seed!(rng, 0);
-       ps, st = Lux.setup(rng, model);
-       x = randn(rng, Float32, (4, 1, 3));
-
-julia> y, st_new = model(x, ps, st);
-       size(y)
-(2, 2, 3)
-```
-
 source
-
-```julia
-SelectDim(dim, i)
-```
 
 Return a view of all the data of the input `x` where the index for dimension `dim` equals `i`. Equivalent to `view(x,:,:,...,i,:,:,...)` where `i` is any valid index for index slot `d` (e.g. an integer or a unit range).  Note that it may be inefficient to use non-contiguous views.
 
@@ -1849,10 +1472,6 @@ Return a view of all the data of the input `x` where the index for dimension `di
 
 source
 
-```julia
-WrappedFunction(f)
-```
-
 Wraps a stateless and parameter less function. Might be used when a function is added to `Chain`. For example, `Chain(x -> relu.(x))` would not work and the right thing to do would be `Chain((x, ps, st) -> (relu.(x), st))`. An easier thing to do would be `Chain(WrappedFunction(Base.Fix1(broadcast, relu)))`
 
 **Arguments**
@@ -1871,50 +1490,29 @@ Wraps a stateless and parameter less function. Might be used when a function is 
 
 source
 
-```julia
-ReverseSequence(dim = nothing)
-```
-
-Reverse the specified dimension `dims` of the passed array
+Reverse the specified dimension of the passed array or sequence.
 
 **Arguments**
 
-* `dim`: Dimension that need to be reversed. If `nothing`, for AbstractVector{T} it reverses itself (dimension 1), for other arrays, reverse the dimension `ndims(x) - 1`.
+* `dim`: Dimension that need to be reversed. If `nothing`, for `AbstractVector` it reverses itself (dimension 1), for other arrays, reverse the dimension `ndims(x) - 1`. If an `AbstractTimeSeriesDataBatchOrdering` (e.g. `TimeLastIndex()`, `BatchLastIndex()`), reverse the sequence along the time dimension.
+
+* `ordering`: An `AbstractTimeSeriesDataBatchOrdering`. Can be specified instead of `dim`.
 
 **Inputs**
 
-* `x`: AbstractArray.
+* `x`: AbstractArray or Tuple.
 
 **Returns**
 
-* AbstractArray with the same dimensions as the input
+* Array or Tuple with the same dimensions / shape as the input
 
 * Empty `NamedTuple()`
 
 **Example**
 
-```julia
-julia> model = ReverseSequence()
-ReverseSequence{Nothing}(nothing)
-
-julia> rng = Random.default_rng();
-       Random.seed!(rng, 0);
-       ps, st = Lux.setup(rng, model);
-       x = [1.0, 2.0, 3.0];
-
-julia> y, st_new = model(x, ps, st)
-([3.0, 2.0, 1.0], NamedTuple())
-```
-
 source
 
 ## Normalization Layers {#Normalization-Layers}
-
-```julia
-BatchNorm(chs::Integer, activation=identity; init_bias=zeros32, init_scale=ones32,
-          affine=True(), track_stats=True(), epsilon=1f-5, momentum=0.1f0,
-          use_decomposed_implementation=False())
-```
 
 [Batch Normalization](https://arxiv.org/abs/1502.03167) layer.
 
@@ -1982,17 +1580,6 @@ Use `Lux.testmode` during inference.
 
 **Example**
 
-```julia
-julia> Chain(Dense(784 => 64), BatchNorm(64, relu), Dense(64 => 10), BatchNorm(10))
-Chain(
-    layer_1 = Dense(784 => 64),                   # 50_240 parameters
-    layer_2 = BatchNorm(64, relu, affine=true, track_stats=true),  # 128 parameters, plus 129 non-trainable
-    layer_3 = Dense(64 => 10),                    # 650 parameters
-    layer_4 = BatchNorm(10, affine=true, track_stats=true),  # 20 parameters, plus 21 non-trainable
-)         # Total: 51_038 parameters,
-          #        plus 150 states.
-```
-
 ::: warning Warning
 
 Passing a batch size of 1, during training will result in an error.
@@ -2002,11 +1589,6 @@ Passing a batch size of 1, during training will result in an error.
 See also [`BatchNorm`](/api/Lux/layers#Lux.BatchNorm), [`InstanceNorm`](/api/Lux/layers#Lux.InstanceNorm), [`LayerNorm`](/api/Lux/layers#Lux.LayerNorm), [`WeightNorm`](/api/Lux/layers#Lux.WeightNorm)
 
 source
-
-```julia
-GroupNorm(chs::Integer, groups::Integer, activation=identity; init_bias=zeros32,
-          init_scale=ones32, affine=true, epsilon=1f-5)
-```
 
 [Group Normalization](https://arxiv.org/abs/1803.08494) layer.
 
@@ -2056,25 +1638,9 @@ Use `Lux.testmode` during inference.
 
 **Example**
 
-```julia
-julia> Chain(Dense(784 => 64), GroupNorm(64, 4, relu), Dense(64 => 10), GroupNorm(10, 5))
-Chain(
-    layer_1 = Dense(784 => 64),                   # 50_240 parameters
-    layer_2 = GroupNorm(64, 4, relu, affine=true),  # 128 parameters
-    layer_3 = Dense(64 => 10),                    # 650 parameters
-    layer_4 = GroupNorm(10, 5, affine=true),      # 20 parameters
-)         # Total: 51_038 parameters,
-          #        plus 0 states.
-```
-
 See also [`GroupNorm`](/api/Lux/layers#Lux.GroupNorm), [`InstanceNorm`](/api/Lux/layers#Lux.InstanceNorm), [`LayerNorm`](/api/Lux/layers#Lux.LayerNorm), [`WeightNorm`](/api/Lux/layers#Lux.WeightNorm)
 
 source
-
-```julia
-InstanceNorm(chs::Integer, activation=identity; init_bias=zeros32, init_scale=ones32,
-             affine=False(), track_stats=False(), epsilon=1f-5, momentum=0.1f0)
-```
 
 Instance Normalization. For details see [Ulyanov *et al.* \[4\]](/references#ulyanov2016instance).
 
@@ -2138,26 +1704,9 @@ Use `Lux.testmode` during inference.
 
 **Example**
 
-```julia
-julia> Chain(Dense(784 => 64), InstanceNorm(64, relu; affine=true), Dense(64 => 10),
-           InstanceNorm(10, relu; affine=true))
-Chain(
-    layer_1 = Dense(784 => 64),                   # 50_240 parameters
-    layer_2 = InstanceNorm(64, relu, affine=true, track_stats=false),  # 128 parameters, plus 1 non-trainable
-    layer_3 = Dense(64 => 10),                    # 650 parameters
-    layer_4 = InstanceNorm(10, relu, affine=true, track_stats=false),  # 20 parameters, plus 1 non-trainable
-)         # Total: 51_038 parameters,
-          #        plus 2 states.
-```
-
 See also [`BatchNorm`](/api/Lux/layers#Lux.BatchNorm), [`GroupNorm`](/api/Lux/layers#Lux.GroupNorm), [`LayerNorm`](/api/Lux/layers#Lux.LayerNorm), [`WeightNorm`](/api/Lux/layers#Lux.WeightNorm)
 
 source
-
-```julia
-LayerNorm(shape::NTuple{N, Int}, activation=identity; epsilon=1f-5, dims=Colon(),
-          affine=true, init_bias=zeros32, init_scale=ones32)
-```
 
 Computes mean and standard deviation over the whole input array, and uses these to normalize the whole array. Optionally applies an elementwise affine transformation afterwards.
 
@@ -2207,11 +1756,6 @@ where $\gamma$ & $\beta$ are trainable parameters if `affine=true`.
 
 source
 
-```julia
-WeightNorm(layer::AbstractLuxLayer, which_params::NTuple{N, Symbol},
-           dims::Union{Tuple, Nothing}=nothing)
-```
-
 Applies [weight normalization](https://arxiv.org/abs/1602.07868) to a parameter in the given layer.
 
 $$w = g\frac{v}{|v|}$$
@@ -2248,11 +1792,6 @@ Weight normalization is a reparameterization that decouples the magnitude of a w
 
 source
 
-```julia
-RMSNorm(normalized_shape::Dims; epsilon=1.0f-5, affine=true)
-RMSNorm(dim::Integer...; kwargs...)
-```
-
 Root Mean Square Normalization layer. It normalizes the input by computing the root mean square (RMS) of the first `N` dimensions of the input where `N` is the length of `normalized_shape`.
 
 $$\begin{align}
@@ -2285,13 +1824,9 @@ source
 
 ## Upsampling {#Upsampling}
 
-```julia
-PixelShuffle(r::Int)
-```
-
 Pixel shuffling layer with upscale factor `r`. Usually used for generating higher resolution images while upscaling them.
 
-See `NNlib.pixel_shuffle` for more details.
+See [`NNlib.pixel_shuffle`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.pixel_shuffle) for more details.
 
 **Arguments**
 
@@ -2306,11 +1841,6 @@ See `NNlib.pixel_shuffle` for more details.
 * Output of size `(r x W, r x H, C, N)` for 4D-arrays, and `(r x W, r x H, ..., C, N)` for D-dimensional data, where `D = ndims(x) - 2`
 
 source
-
-```julia
-Upsample(mode = :nearest; [scale, size, align_corners=false])
-Upsample(scale, mode = :nearest)
-```
 
 Upsampling Layer.
 
@@ -2334,11 +1864,11 @@ Exactly one of two keywords must be specified:
 
 Currently supported upsampling `mode`s and corresponding NNlib's methods are:
 
-* `:nearest` -> `NNlib.upsample_nearest`
+* `:nearest` -> [`NNlib.upsample_nearest`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_nearest)
 
-* `:bilinear` -> `NNlib.upsample_bilinear`
+* `:bilinear` -> [`NNlib.upsample_bilinear`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_bilinear)
 
-* `:trilinear` -> `NNlib.upsample_trilinear`
+* `:trilinear` -> [`NNlib.upsample_trilinear`](https://fluxml.ai/NNlib.jl/stable/reference/#NNlib.upsample_trilinear)
 
 **Extended Help**
 

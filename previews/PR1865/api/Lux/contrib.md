@@ -14,10 +14,6 @@ All features listed on this page are **experimental** which means:
 
 ## Parameter Freezing {#Parameter-Freezing}
 
-```julia
-FrozenLayer(l::AbstractLuxLayer, which_params::Optional{Tuple})
-```
-
 Freeze the parameters with name `which_params` of the layer `l`.
 
 ::: tip Use `Lux.Experimental.freeze` instead
@@ -56,43 +52,21 @@ The inner layer should work with `NamedTuple` parameters. In order to support cu
 
 **Example**
 
-```julia
-julia> Lux.Experimental.FrozenLayer(Dense(2 => 2), (:weight,))
-FrozenLayer(Dense(2 => 2), (:weight,))  # 2 parameters, plus 4 non-trainable
-```
-
 See also [`Lux.Experimental.freeze`](/api/Lux/contrib#Lux.Experimental.freeze), [`Lux.Experimental.unfreeze`](/api/Lux/contrib#Lux.Experimental.unfreeze).
 
 source
-
-```julia
-freeze(l::AbstractLuxLayer, which_params::Optional{Tuple} = nothing)
-```
 
 Constructs a version of `l` with `which_params` frozen. If `which_params` is nothing, then all parameters are frozen.
 
 source
 
-```julia
-freeze(l::AbstractLuxLayer, ps, st::NamedTuple,
-    which_params::Optional{Tuple} = nothing)
-```
-
 Construct a [`Lux.Experimental.FrozenLayer`](/api/Lux/contrib#Lux.Experimental.FrozenLayer) for `l` with the current parameters and states. If `which_params` is nothing, then all parameters are frozen.
 
 source
 
-```julia
-unfreeze(l::FrozenLayer)
-```
-
 Unfreezes the layer `l`.
 
 source
-
-```julia
-unfreeze(l::FrozenLayer, ps, st::NamedTuple)
-```
 
 Unwraps a [`Lux.Experimental.FrozenLayer`](/api/Lux/contrib#Lux.Experimental.FrozenLayer) `l` with the current parameters and states.
 
@@ -102,11 +76,7 @@ For detailed usage example look at the [manual page](/manual/freezing_model_para
 
 ## Map over Layer {#Map-over-Layer}
 
-```julia
-layer_map(f, l::AbstractLuxLayer, ps, st::NamedTuple)
-```
-
-Map the function `f` over the model `l`, with the parameters `ps` and states `st`. This is different from `Functors.fmap` since it zips the layers, parameters, and states and invokes the function on all of them together.
+Map the function `f` over the model `l`, with the parameters `ps` and states `st`. This is different from [`Functors.fmap`](https://fluxml.ai/Functors.jl/stable/api/#Functors.fmap) since it zips the layers, parameters, and states and invokes the function on all of them together.
 
 ::: tip KeyPath provided to the function
 
@@ -116,7 +86,7 @@ The `KeyPath` depths on the structure of the parameters and states. This is of c
 
 **Call Signature for `f`**
 
-* Must take 4 inputs – `AbstractLuxLayer`, Corresponding Parameters, Corresponding States, and the `Functors.KeyPath` to the layer.
+* Must take 4 inputs – `AbstractLuxLayer`, Corresponding Parameters, Corresponding States, and the [`Functors.KeyPath`](https://fluxml.ai/Functors.jl/stable/api/#Functors.KeyPath) to the layer.
 
 * Must return a tuple of 3 elements – `AbstractLuxLayer`, new parameters and the new states.
 
@@ -124,59 +94,17 @@ The `KeyPath` depths on the structure of the parameters and states. This is of c
 
 **Example**
 
-```julia
-julia> using Lux, Random
-
-julia> c = Parallel(
-           +; chain=Chain(; dense_1=Dense(2 => 3), bn=BatchNorm(3), dense_2=Dense(3 => 5)),
-           dense_3=Dense(5 => 1));
-
-julia> rng = Random.default_rng();
-
-julia> ps, st = Lux.setup(rng, c);
-
-julia> # Makes parameters of Dense Layers inside Chain zero
-       function zero_dense_params(l, ps, st, name)
-           if l isa Dense
-               println("zeroing params of $name")
-               ps = merge(ps, (; weight=zero.(ps.weight), bias=zero.(ps.bias)))
-           end
-           return l, ps, st
-       end;
-
-julia> _, ps_new, _ = Lux.Experimental.layer_map(zero_dense_params, c, ps, st);
-zeroing params of KeyPath(:chain, :dense_1)
-zeroing params of KeyPath(:chain, :dense_2)
-zeroing params of KeyPath(:dense_3,)
-
-julia> all(iszero, (ps_new.chain.dense_1.weight, ps_new.chain.dense_1.bias,
-                    ps_new.chain.dense_2.weight, ps_new.chain.dense_2.bias,
-                    ps_new.dense_3.weight, ps_new.dense_3.bias))
-true
-```
-
 source
 
 ## Debugging Functionality {#Debugging-Functionality}
 
 Model not working properly! Here are some functionalities to help you debug you Lux model.
 
-```julia
-@debug_mode layer kwargs...
-```
-
 Recurses into the `layer` and replaces the inner most non Container Layers with a [`Lux.Experimental.DebugLayer`](/api/Lux/contrib#Lux.Experimental.DebugLayer).
 
 See [`Lux.Experimental.DebugLayer`](/api/Lux/contrib#Lux.Experimental.DebugLayer) for details about the Keyword Arguments.
 
 source
-
-```julia
-DebugLayer(layer::AbstractLuxLayer;
-    nan_check::Union{Symbol, StaticSymbol, Val}=static(:both),
-    error_check::Union{StaticBool, Bool, Val{true}, Val{false}}=True(),
-    location::KeyPath=KeyPath())
-```
 
 A wrapper over Lux layers that adds checks for NaNs and errors. This is useful for debugging.
 
@@ -218,11 +146,6 @@ source
 
 ## Tied Parameters {#Tied-Parameters}
 
-```julia
-share_parameters(ps, sharing)
-share_parameters(ps, sharing, new_parameters)
-```
-
 Updates the parameters in `ps` with a common set of parameters `new_parameters` that are shared between each list in the nested list `sharing`. (That was kind of a mouthful, the example should make it clear).
 
 **Arguments**
@@ -239,34 +162,9 @@ Updated Parameters having the same structure as `ps`.
 
 **Example**
 
-```julia
-julia> model = Chain(; d1=Dense(2 => 4, tanh),
-           d3=Chain(; l1=Dense(4 => 2), l2=Dense(2 => 4)), d2=Dense(4 => 2))
-Chain(
-    d1 = Dense(2 => 4, tanh),                     # 12 parameters
-    d3 = Chain(
-        l1 = Dense(4 => 2),                       # 10 parameters
-        l2 = Dense(2 => 4),                       # 12 parameters
-    ),
-    d2 = Dense(4 => 2),                           # 10 parameters
-)         # Total: 44 parameters,
-          #        plus 0 states.
-
-julia> ps, st = Lux.setup(Xoshiro(0), model);
-
-julia> # share parameters of (d1 and d3.l1) and (d3.l2 and d2)
-       ps = Lux.Experimental.share_parameters(ps, (("d3.l2", "d1"), ("d2", "d3.l1")));
-
-julia> ps.d3.l2.weight === ps.d1.weight &&
-           ps.d3.l2.bias === ps.d1.bias &&
-           ps.d2.weight === ps.d3.l1.weight &&
-           ps.d2.bias === ps.d3.l1.bias
-true
-```
-
 ::: danger ComponentArrays
 
-ComponentArrays doesn't allow sharing parameters. Converting the returned parameters to a ComponentArray will silently cause the parameter sharing to be undone.
+[ComponentArrays](https://sciml.github.io/ComponentArrays.jl/stable/) doesn't allow sharing parameters. Converting the returned parameters to a ComponentArray will silently cause the parameter sharing to be undone.
 
 :::
 
