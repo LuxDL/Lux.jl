@@ -70,6 +70,29 @@ using LuxTestUtils: check_approx
             end
         end
 
+        @testset "BidirectionalRNN" begin
+            @testset for ordering in (BatchLastIndex(), TimeLastIndex())
+                model = BidirectionalRNN(LSTMCell(4 => 4); ordering)
+                ps, st = Lux.setup(rng, model)
+                ps_ra, st_ra = dev((ps, st))
+                x = if ordering isa TimeLastIndex
+                    rand(rng, Float32, 4, 12, 16)
+                else
+                    rand(rng, Float32, 4, 16, 12)
+                end
+                x_ra = dev(x)
+
+                y_ra, _ = @jit model(x_ra, ps_ra, st_ra)
+                y, _ = model(x, ps, st)
+
+                @test Array(parent(y_ra)) ≈ stack(y) atol = 1.0e-2 rtol = 1.0e-2
+
+                hlo = repr(@code_hlo model(x_ra, ps_ra, st_ra))
+                @test count("stablehlo.while", hlo) == 2
+                @test count("stablehlo.concatenate", hlo) <= 1
+            end
+        end
+
         @testset "RNG state preservation with random init_state" begin
             @testset for cell in (RNNCell, LSTMCell, GRUCell)
                 model = Recurrence(cell(4 => 4; init_state=Lux.randn32))
