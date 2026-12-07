@@ -39,10 +39,11 @@ end
 # Forward to a function that doesn't have this _pullback defined so that it triggers the
 # rrule
 for fType in Lux.AutoDiffInternalImpl.AD_CONVERTIBLE_FUNCTIONS,
-    (fdiff_func, cfg_func) in ((:jacobian, :JacobianConfig), (:gradient, :GradientConfig))
+    (fdiff_func, cfg_func) in ((:jacobian, :JacobianConfig), (:gradient, :GradientConfig)),
+    ctxType in (Zygote.AContext, Zygote.Context{false})
 
     @eval function Zygote._pullback(
-        cx::Zygote.AContext, ::typeof(ForwardDiff.$fdiff_func), f::$fType, x::AbstractArray
+        cx::$ctxType, ::typeof(ForwardDiff.$fdiff_func), f::$fType, x::AbstractArray
     )
         return Zygote._pullback(
             cx, ForwardDiff.$fdiff_func, f, x, ForwardDiff.$(cfg_func)(f, x), Val(true)
