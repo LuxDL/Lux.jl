@@ -8,13 +8,6 @@ url: /previews/PR1848/api/Accelerator_Support/MLDataDevices.md
 
 ## Preferences {#Preferences}
 
-```julia
-gpu_backend!() = gpu_backend!("")
-gpu_backend!(backend) = gpu_backend!(string(backend))
-gpu_backend!(backend::AbstractGPUDevice)
-gpu_backend!(backend::String)
-```
-
 Creates a `LocalPreferences.toml` file with the desired GPU backend.
 
 If `backend == ""`, then the `gpu_backend` preference is deleted. Otherwise, `backend` is validated to be one of the possible backends and the preference is set to `backend`.
@@ -25,10 +18,6 @@ source
 
 ## Data Transfer {#Data-Transfer}
 
-```julia
-cpu_device(eltype=missing) -> CPUDevice
-```
-
 Return a `CPUDevice` object which can be used to transfer data to CPU.
 
 The `eltype` parameter controls element type conversion:
@@ -38,18 +27,6 @@ The `eltype` parameter controls element type conversion:
 * `Type{<:AbstractFloat}`: Converts floating-point arrays to the specified type
 
 source
-
-```julia
-gpu_device(
-    eltype::Union{Missing, Nothing, Type{<:AbstractFloat}}=missing;
-    kwargs...
-) -> AbstractDevice
-gpu_device(
-    device_id::Union{Nothing, Integer}=nothing
-    eltype::Union{Missing, Nothing, Type{<:AbstractFloat}}=missing;
-    force::Bool=false
-) -> AbstractDevice
-```
 
 Selects GPU device based on the following criteria:
 
@@ -90,13 +67,6 @@ Selects GPU device based on the following criteria:
 
 source
 
-```julia
-reactant_device(;
-    force::Bool=false, client=missing, device=missing, sharding=missing, eltype=missing,
-    track_numbers::Type{TN}=Union{}
-) -> Union{ReactantDevice, CPUDevice}
-```
-
 Return a `ReactantDevice` object if functional. Otherwise, throw an error if `force` is `true`. Falls back to `CPUDevice` if `force` is `false`.
 
 `client` and `device` are used to specify the client and particular device to use. If not specified, then the default client and index are used.
@@ -115,17 +85,9 @@ source
 
 ## Miscellaneous {#Miscellaneous}
 
-```julia
-reset_gpu_device!()
-```
-
 Resets the selected GPU device. This is useful when automatic GPU selection needs to be run again.
 
 source
-
-```julia
-supported_gpu_backends() -> Tuple{String, ...}
-```
 
 Return a tuple of supported GPU backends.
 
@@ -137,17 +99,9 @@ This is not the list of functional backends on the system, but rather backends w
 
 source
 
-```julia
-default_device_rng(::AbstractDevice)
-```
-
 Returns the default RNG for the device. This can be used to directly generate parameters and states on the device using [WeightInitializers.jl](https://github.com/LuxDL/WeightInitializers.jl).
 
 source
-
-```julia
-get_device(x) -> dev::AbstractDevice | Exception | Nothing
-```
 
 If all arrays (on the leaves of the structure) are on the same device, we return that device. Otherwise, we throw an error. If the object is device agnostic, we return `nothing`.
 
@@ -167,10 +121,6 @@ See also [`get_device_type`](/api/Accelerator_Support/MLDataDevices#MLDataDevice
 
 source
 
-```julia
-get_device_type(x) -> Type{<:AbstractDevice} | Exception | Type{Nothing}
-```
-
 Similar to [`get_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.get_device) but returns the type of the device instead of the device itself. This value is often a compile time constant and is recommended to be used instead of [`get_device`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.get_device) where ever defining dispatches based on the device type.
 
 ::: tip Note
@@ -187,11 +137,6 @@ Trigger Packages must be loaded for this to return the correct device.
 
 source
 
-```julia
-loaded(x::AbstractDevice) -> Bool
-loaded(::Type{<:AbstractDevice}) -> Bool
-```
-
 Checks if the trigger package for the device is loaded. Trigger packages are as follows:
 
 * `CUDA.jl` and `cuDNN.jl` (or just `LuxCUDA.jl`) for NVIDIA CUDA Support.
@@ -206,20 +151,11 @@ Checks if the trigger package for the device is loaded. Trigger packages are as 
 
 source
 
-```julia
-functional(x::AbstractDevice) -> Bool
-functional(::Type{<:AbstractDevice}) -> Bool
-```
-
 Checks if the device is functional. This is used to determine if the device can be used for computation. Note that even if the backend is loaded (as checked via [`MLDataDevices.loaded`](/api/Accelerator_Support/MLDataDevices#MLDataDevices.loaded)), the device may not be functional.
 
 Note that while this function is not exported, it is considered part of the public API.
 
 source
-
-```julia
-isleaf(x) -> Bool
-```
 
 Returns `true` if `x` is a leaf node in the data structure.
 
@@ -232,10 +168,6 @@ If `MLDataDevices.isleaf(x::T)` is not defined, then it will fall back to `Funct
 source
 
 ## Multi-GPU Support {#Multi-GPU-Support}
-
-```julia
-set_device!(T::Type{<:AbstractDevice}, dev_or_id)
-```
 
 Set the device for the given type. This is a no-op for `CPUDevice`. For `CUDADevice` and `AMDGPUDevice`, it prints a warning if the corresponding trigger package is not loaded.
 
@@ -254,10 +186,6 @@ This specific function should be considered experimental at this point and is cu
 :::
 
 source
-
-```julia
-set_device!(T::Type{<:AbstractDevice}, ::Nothing, rank::Integer)
-```
 
 Set the device for the given type. This is a no-op for `CPUDevice`. For `CUDADevice` and `AMDGPUDevice`, it prints a warning if the corresponding trigger package is not loaded.
 
@@ -279,10 +207,6 @@ source
 
 ## Iteration {#Iteration}
 
-```julia
-DeviceIterator(dev::AbstractDevice, iterator)
-```
-
 Create a `DeviceIterator` that iterates through the provided `iterator` via `iterate`. Upon each iteration, the current batch is copied to the device `dev`, and the previous iteration is marked as freeable from GPU memory (via `unsafe_free!`) (no-op for a CPU device).
 
 The conversion follows the same semantics as `dev(<item from iterator>)`.
@@ -302,27 +226,5 @@ Calling `dev(::MLUtils.DataLoader)` will automatically convert the dataloader to
 **Examples**
 
 The following was run on a computer with an NVIDIA GPU.
-
-```julia
-julia> using MLDataDevices, MLUtils
-
-julia> X = rand(Float64, 3, 33);
-
-julia> dataloader = DataLoader(X; batchsize=13, shuffle=false);
-
-julia> for (i, x) in enumerate(dataloader)
-           @show i, summary(x)
-       end
-(i, summary(x)) = (1, "3×13 Matrix{Float64}")
-(i, summary(x)) = (2, "3×13 Matrix{Float64}")
-(i, summary(x)) = (3, "3×7 Matrix{Float64}")
-
-julia> for (i, x) in enumerate(CUDADevice()(dataloader))
-           @show i, summary(x)
-       end
-(i, summary(x)) = (1, "3×13 CuArray{Float32, 2, CUDA.DeviceMemory}")
-(i, summary(x)) = (2, "3×13 CuArray{Float32, 2, CUDA.DeviceMemory}")
-(i, summary(x)) = (3, "3×7 CuArray{Float32, 2, CUDA.DeviceMemory}")
-```
 
 source

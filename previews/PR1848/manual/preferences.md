@@ -8,17 +8,7 @@ url: /previews/PR1848/manual/preferences.md
 
 [PreferenceTools.jl](https://github.com/cjdoris/PreferenceTools.jl) provides an interactive way to set preferences. First run the following command:
 
-```julia
-using PreferenceTools
-```
-
 Then in the pkg mode (press `]` in the REPL), run the following command:
-
-```julia
-pkg> preference add Lux <preference-name>=<value>
-pkg> preference add LuxLib <preference-name>=<value>
-pkg> preference add LuxCore <preference-name>=<value>
-```
 
 :::
 
@@ -30,11 +20,11 @@ Lux.jl relies on several preferences to make decision on how to run your code. H
 
 ## Training with Reactant {#Training-with-Reactant}
 
-1. `precision_config` - Set this to `"auto"` to use select `HIGH` precision for CUDA and `DEFAULT` precision for other backends. The choice made here can change across versions of Lux.jl and is generally recommended for best performance. Alternatively, you can set this to `"default"` to use `DEFAULT` precision or `"high"` to use `HIGH` precision or `"highest"` to use `HIGHEST` precision.
+1. `precision_config` - Set this to `"auto"` to use select `HIGH` precision for [CUDA](https://cuda.juliagpu.org/stable/) and `DEFAULT` precision for other backends. The choice made here can change across versions of Lux.jl and is generally recommended for best performance. Alternatively, you can set this to `"default"` to use `DEFAULT` precision or `"high"` to use `HIGH` precision or `"highest"` to use `HIGHEST` precision.
 
 ## GPU-Aware MPI Support {#gpu-aware-mpi-preferences}
 
-If you are using a custom MPI build that supports CUDA or ROCM, you can use the following preferences with [Preferences.jl](https://github.com/JuliaPackaging/Preferences.jl):
+If you are using a custom [MPI](https://juliaparallel.org/MPI.jl/stable/) build that supports [CUDA](https://cuda.juliagpu.org/stable/) or ROCM, you can use the following preferences with [Preferences.jl](https://github.com/JuliaPackaging/Preferences.jl):
 
 1. `cuda_aware_mpi` - Set this to `true` if your MPI build is CUDA aware.
 
@@ -52,7 +42,7 @@ By default, both of these preferences are set to `false`.
 
 ## Dispatch Doctor {#dispatch-doctor-preference}
 
-1. `instability_check` - Preference controlling the dispatch doctor. See the documentation on [`Lux.set_dispatch_doctor_preferences!`](/api/Lux/utilities#Lux.set_dispatch_doctor_preferences!) for more details. The preferences need to be set for `LuxCore` and `LuxLib` packages. Both of them default to `disable`.
+1. `instability_check` - Preference controlling the [dispatch doctor](https://astroautomata.com/DispatchDoctor.jl/dev/). See the documentation on [`Lux.set_dispatch_doctor_preferences!`](/api/Lux/utilities#Lux.set_dispatch_doctor_preferences!) for more details. The preferences need to be set for `LuxCore` and `LuxLib` packages. Both of them default to `disable`.
    * Setting the `LuxCore` preference sets the check at the level of `LuxCore.apply`. This essentially activates the dispatch doctor for all Lux layers.
 
    * Setting the `LuxLib` preference sets the check at the level of functional layer of Lux, for example, [`fused_dense_bias_activation`](/api/NN_Primitives/LuxLib#LuxLib.API.fused_dense_bias_activation). These functions are supposed to be type stable for common input types and can be used to guarantee type stability.

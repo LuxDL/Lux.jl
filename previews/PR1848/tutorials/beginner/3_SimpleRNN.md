@@ -16,47 +16,9 @@ In this tutorial we will go over using a recurrent neural network to classify cl
 
 Note: If you wish to use `AutoZygote()` for automatic differentiation, add Zygote to your project dependencies and include `using Zygote`.
 
-```julia
-using ADTypes, Lux, JLD2, MLUtils, Optimisers, Printf, Reactant, Random
-```
-
 ## Dataset {#Dataset}
 
 We will use MLUtils to generate 500 (noisy) clockwise and 500 (noisy) anticlockwise spirals. Using this data we will create a `MLUtils.DataLoader`. Our dataloader will give us sequences of size 2 × seq_len × batch_size and we need to predict a binary value whether the sequence is clockwise or anticlockwise.
-
-```julia
-function create_dataset(; dataset_size=1000, sequence_length=50)
-    # Create the spirals
-    data = [MLUtils.Datasets.make_spiral(sequence_length) for _ in 1:dataset_size]
-    # Get the labels
-    labels = vcat(repeat([0.0f0], dataset_size ÷ 2), repeat([1.0f0], dataset_size ÷ 2))
-    clockwise_spirals = [
-        reshape(d[1][:, 1:sequence_length], :, sequence_length, 1) for
-        d in data[1:(dataset_size ÷ 2)]
-    ]
-    anticlockwise_spirals = [
-        reshape(d[1][:, (sequence_length + 1):end], :, sequence_length, 1) for
-        d in data[((dataset_size ÷ 2) + 1):end]
-    ]
-    x_data = Float32.(cat(clockwise_spirals..., anticlockwise_spirals...; dims=3))
-    return x_data, labels
-end
-
-function get_dataloaders(; dataset_size=1000, sequence_length=50)
-    x_data, labels = create_dataset(; dataset_size, sequence_length)
-    # Split the dataset
-    (x_train, y_train), (x_val, y_val) = splitobs((x_data, labels); at=0.8, shuffle=true)
-    # Create DataLoaders
-    return (
-        # Use DataLoader to automatically minibatch and shuffle the data
-        DataLoader(
-            collect.((x_train, y_train)); batchsize=128, shuffle=true, partial=false
-        ),
-        # Don't shuffle the validation data
-        DataLoader(collect.((x_val, y_val)); batchsize=128, shuffle=false, partial=false),
-    )
-end
-```
 
 ## Creating a Classifier {#Creating-a-Classifier}
 
@@ -66,265 +28,133 @@ We pass the field names `lstm_cell` and `classifier` to the type to ensure that 
 
 To understand more about container layers, please look at [Container Layer](/manual/interface#Container-Layer).
 
-```julia
-struct SpiralClassifier{L,C} <: AbstractLuxContainerLayer{(:lstm_cell, :classifier)}
-    lstm_cell::L
-    classifier::C
-end
-```
-
 We won't define the model from scratch but rather use the [`Lux.LSTMCell`](/api/Lux/layers#Lux.LSTMCell) and [`Lux.Dense`](/api/Lux/layers#Lux.Dense).
-
-```julia
-function SpiralClassifier(in_dims, hidden_dims, out_dims)
-    return SpiralClassifier(
-        LSTMCell(in_dims => hidden_dims), Dense(hidden_dims => out_dims, sigmoid)
-    )
-end
-```
 
 We can use default Lux blocks – `Recurrence(LSTMCell(in_dims => hidden_dims)` – instead of defining the following. But let's still do it for the sake of it.
 
 Now we need to define the behavior of the Classifier when it is invoked.
 
-```julia
-function (s::SpiralClassifier)(
-    x::AbstractArray{T,3}, ps::NamedTuple, st::NamedTuple
-) where {T}
-    # First we will have to run the sequence through the LSTM Cell
-    # The first call to LSTM Cell will create the initial hidden state
-    # See that the parameters and states are automatically populated into a field called
-    # `lstm_cell` We use `eachslice` to get the elements in the sequence without copying,
-    # and `Iterators.peel` to split out the first element for LSTM initialization.
-    x_init, x_rest = Iterators.peel(LuxOps.eachslice(x, Val(2)))
-    (y, carry), st_lstm = s.lstm_cell(x_init, ps.lstm_cell, st.lstm_cell)
-    # Now that we have the hidden state and memory in `carry` we will pass the input and
-    # `carry` jointly
-    for x in x_rest
-        (y, carry), st_lstm = s.lstm_cell((x, carry), ps.lstm_cell, st_lstm)
-    end
-    # After running through the sequence we will pass the output through the classifier
-    y, st_classifier = s.classifier(y, ps.classifier, st.classifier)
-    # Finally remember to create the updated state
-    st = merge(st, (classifier=st_classifier, lstm_cell=st_lstm))
-    return vec(y), st
-end
-```
-
 ## Using the `@compact` API {#Using-the-@compact-API}
 
 We can also define the model using the [`Lux.@compact`](/api/Lux/utilities#Lux.@compact) API, which is a more concise way of defining models. This macro automatically handles the boilerplate code for you and as such we recommend this way of defining custom layers
-
-```julia
-function SpiralClassifierCompact(in_dims, hidden_dims, out_dims)
-    return @compact(;
-        lstm_cell=LSTMCell(in_dims => hidden_dims),
-        classifier=Dense(hidden_dims => out_dims, sigmoid)
-    ) do x::AbstractArray{T,3} where {T}
-        x_init, x_rest = Iterators.peel(LuxOps.eachslice(x, Val(2)))
-        y, carry = lstm_cell(x_init)
-        for x in x_rest
-            y, carry = lstm_cell((x, carry))
-        end
-        @return vec(classifier(y))
-    end
-end
-```
 
 ## Defining Accuracy, Loss and Optimiser {#Defining-Accuracy,-Loss-and-Optimiser}
 
 Now let's define the binary cross-entropy loss. Typically it is recommended to use `logitbinarycrossentropy` since it is more numerically stable, but for the sake of simplicity we will use `binarycrossentropy`.
 
-```julia
-const lossfn = BinaryCrossEntropyLoss()
-
-function compute_loss(model, ps, st, (x, y))
-    ŷ, st_ = model(x, ps, st)
-    loss = lossfn(ŷ, y)
-    return loss, st_, (; y_pred=ŷ)
-end
-
-matches(y_pred, y_true) = sum((y_pred .> 0.5f0) .== y_true)
-accuracy(y_pred, y_true) = matches(y_pred, y_true) / length(y_pred)
-```
-
 ## Training the Model {#Training-the-Model}
-
-```julia
-function main(model_type)
-    dev = reactant_device()
-    cdev = cpu_device()
-
-    # Get the dataloaders
-    train_loader, val_loader = get_dataloaders() |> dev
-
-    # Create the model
-    model = model_type(2, 8, 1)
-    ps, st = Lux.setup(Random.default_rng(), model) |> dev
-
-    train_state = Training.TrainState(model, ps, st, Adam(0.01f0))
-    model_compiled = if dev isa ReactantDevice
-        @compile model(first(train_loader)[1], ps, Lux.testmode(st))
-    else
-        model
-    end
-    ad = dev isa ReactantDevice ? AutoReactant() : AutoZygote()
-
-    for epoch in 1:25
-        # Train the model
-        total_loss = 0.0f0
-        total_samples = 0
-        for (x, y) in train_loader
-            (_, loss, _, train_state) = Training.single_train_step!(
-                ad, lossfn, (x, y), train_state
-            )
-            total_loss += loss * length(y)
-            total_samples += length(y)
-        end
-        @printf("Epoch [%3d]: Loss %4.5f\n", epoch, total_loss / total_samples)
-
-        # Validate the model
-        total_acc = 0.0f0
-        total_loss = 0.0f0
-        total_samples = 0
-
-        st_ = Lux.testmode(train_state.states)
-        for (x, y) in val_loader
-            ŷ, st_ = model_compiled(x, train_state.parameters, st_)
-            ŷ, y = cdev(ŷ), cdev(y)
-            total_acc += accuracy(ŷ, y) * length(y)
-            total_loss += lossfn(ŷ, y) * length(y)
-            total_samples += length(y)
-        end
-
-        @printf(
-            "Validation:\tLoss %4.5f\tAccuracy %4.5f\n",
-            total_loss / total_samples,
-            total_acc / total_samples
-        )
-    end
-
-    return (train_state.parameters, train_state.states) |> cdev
-end
-
-ps_trained, st_trained = main(SpiralClassifier)
-```
 
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.72293
-Validation:	Loss 0.61568	Accuracy 1.00000
-Epoch [  2]: Loss 0.54816
-Validation:	Loss 0.47677	Accuracy 1.00000
-Epoch [  3]: Loss 0.42371
-Validation:	Loss 0.37262	Accuracy 1.00000
-Epoch [  4]: Loss 0.32701
-Validation:	Loss 0.28282	Accuracy 1.00000
-Epoch [  5]: Loss 0.24375
-Validation:	Loss 0.20409	Accuracy 1.00000
-Epoch [  6]: Loss 0.17425
-Validation:	Loss 0.14229	Accuracy 1.00000
-Epoch [  7]: Loss 0.12196
-Validation:	Loss 0.09875	Accuracy 1.00000
-Epoch [  8]: Loss 0.08558
-Validation:	Loss 0.07001	Accuracy 1.00000
-Epoch [  9]: Loss 0.06154
-Validation:	Loss 0.05158	Accuracy 1.00000
-Epoch [ 10]: Loss 0.04606
-Validation:	Loss 0.03978	Accuracy 1.00000
-Epoch [ 11]: Loss 0.03602
-Validation:	Loss 0.03195	Accuracy 1.00000
-Epoch [ 12]: Loss 0.02920
-Validation:	Loss 0.02650	Accuracy 1.00000
-Epoch [ 13]: Loss 0.02436
-Validation:	Loss 0.02255	Accuracy 1.00000
-Epoch [ 14]: Loss 0.02083
-Validation:	Loss 0.01958	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01817
-Validation:	Loss 0.01729	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01608
-Validation:	Loss 0.01544	Accuracy 1.00000
-Epoch [ 17]: Loss 0.01434
-Validation:	Loss 0.01391	Accuracy 1.00000
-Epoch [ 18]: Loss 0.01294
-Validation:	Loss 0.01263	Accuracy 1.00000
-Epoch [ 19]: Loss 0.01171
-Validation:	Loss 0.01156	Accuracy 1.00000
-Epoch [ 20]: Loss 0.01077
-Validation:	Loss 0.01066	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00996
-Validation:	Loss 0.00990	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00920
-Validation:	Loss 0.00924	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00864
-Validation:	Loss 0.00866	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00809
-Validation:	Loss 0.00814	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00763
-Validation:	Loss 0.00768	Accuracy 1.00000
+Epoch [  1]: Loss 0.62707
+Validation:	Loss 0.50341	Accuracy 1.00000
+Epoch [  2]: Loss 0.43743
+Validation:	Loss 0.36247	Accuracy 1.00000
+Epoch [  3]: Loss 0.31101
+Validation:	Loss 0.25320	Accuracy 1.00000
+Epoch [  4]: Loss 0.21069
+Validation:	Loss 0.16292	Accuracy 1.00000
+Epoch [  5]: Loss 0.13249
+Validation:	Loss 0.10071	Accuracy 1.00000
+Epoch [  6]: Loss 0.08251
+Validation:	Loss 0.06391	Accuracy 1.00000
+Epoch [  7]: Loss 0.05376
+Validation:	Loss 0.04282	Accuracy 1.00000
+Epoch [  8]: Loss 0.03722
+Validation:	Loss 0.03076	Accuracy 1.00000
+Epoch [  9]: Loss 0.02751
+Validation:	Loss 0.02355	Accuracy 1.00000
+Epoch [ 10]: Loss 0.02152
+Validation:	Loss 0.01893	Accuracy 1.00000
+Epoch [ 11]: Loss 0.01759
+Validation:	Loss 0.01578	Accuracy 1.00000
+Epoch [ 12]: Loss 0.01484
+Validation:	Loss 0.01352	Accuracy 1.00000
+Epoch [ 13]: Loss 0.01283
+Validation:	Loss 0.01182	Accuracy 1.00000
+Epoch [ 14]: Loss 0.01130
+Validation:	Loss 0.01051	Accuracy 1.00000
+Epoch [ 15]: Loss 0.01011
+Validation:	Loss 0.00946	Accuracy 1.00000
+Epoch [ 16]: Loss 0.00913
+Validation:	Loss 0.00859	Accuracy 1.00000
+Epoch [ 17]: Loss 0.00833
+Validation:	Loss 0.00786	Accuracy 1.00000
+Epoch [ 18]: Loss 0.00764
+Validation:	Loss 0.00723	Accuracy 1.00000
+Epoch [ 19]: Loss 0.00705
+Validation:	Loss 0.00669	Accuracy 1.00000
+Epoch [ 20]: Loss 0.00653
+Validation:	Loss 0.00622	Accuracy 1.00000
+Epoch [ 21]: Loss 0.00608
+Validation:	Loss 0.00580	Accuracy 1.00000
+Epoch [ 22]: Loss 0.00569
+Validation:	Loss 0.00543	Accuracy 1.00000
+Epoch [ 23]: Loss 0.00532
+Validation:	Loss 0.00510	Accuracy 1.00000
+Epoch [ 24]: Loss 0.00501
+Validation:	Loss 0.00480	Accuracy 1.00000
+Epoch [ 25]: Loss 0.00471
+Validation:	Loss 0.00452	Accuracy 1.00000
 
 ```
 
 We can also train the compact model with the exact same code!
 
-```julia
-ps_trained2, st_trained2 = main(SpiralClassifierCompact)
-```
-
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.61198
-Validation:	Loss 0.52985	Accuracy 1.00000
-Epoch [  2]: Loss 0.44860
-Validation:	Loss 0.37458	Accuracy 1.00000
-Epoch [  3]: Loss 0.31506
-Validation:	Loss 0.25352	Accuracy 1.00000
-Epoch [  4]: Loss 0.21468
-Validation:	Loss 0.17160	Accuracy 1.00000
-Epoch [  5]: Loss 0.14668
-Validation:	Loss 0.11743	Accuracy 1.00000
-Epoch [  6]: Loss 0.10115
-Validation:	Loss 0.08236	Accuracy 1.00000
-Epoch [  7]: Loss 0.07242
-Validation:	Loss 0.05990	Accuracy 1.00000
-Epoch [  8]: Loss 0.05336
-Validation:	Loss 0.04478	Accuracy 1.00000
-Epoch [  9]: Loss 0.04041
-Validation:	Loss 0.03452	Accuracy 1.00000
-Epoch [ 10]: Loss 0.03166
-Validation:	Loss 0.02756	Accuracy 1.00000
-Epoch [ 11]: Loss 0.02547
-Validation:	Loss 0.02246	Accuracy 1.00000
-Epoch [ 12]: Loss 0.02095
-Validation:	Loss 0.01864	Accuracy 1.00000
-Epoch [ 13]: Loss 0.01747
-Validation:	Loss 0.01566	Accuracy 1.00000
-Epoch [ 14]: Loss 0.01473
-Validation:	Loss 0.01330	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01259
-Validation:	Loss 0.01148	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01095
+Epoch [  1]: Loss 0.59511
+Validation:	Loss 0.46785	Accuracy 1.00000
+Epoch [  2]: Loss 0.41732
+Validation:	Loss 0.34381	Accuracy 1.00000
+Epoch [  3]: Loss 0.30430
+Validation:	Loss 0.26310	Accuracy 1.00000
+Epoch [  4]: Loss 0.23311
+Validation:	Loss 0.20590	Accuracy 1.00000
+Epoch [  5]: Loss 0.17950
+Validation:	Loss 0.15898	Accuracy 1.00000
+Epoch [  6]: Loss 0.13829
+Validation:	Loss 0.12064	Accuracy 1.00000
+Epoch [  7]: Loss 0.10425
+Validation:	Loss 0.09064	Accuracy 1.00000
+Epoch [  8]: Loss 0.07862
+Validation:	Loss 0.06791	Accuracy 1.00000
+Epoch [  9]: Loss 0.05913
+Validation:	Loss 0.05203	Accuracy 1.00000
+Epoch [ 10]: Loss 0.04582
+Validation:	Loss 0.04131	Accuracy 1.00000
+Epoch [ 11]: Loss 0.03681
+Validation:	Loss 0.03400	Accuracy 1.00000
+Epoch [ 12]: Loss 0.03066
+Validation:	Loss 0.02882	Accuracy 1.00000
+Epoch [ 13]: Loss 0.02615
+Validation:	Loss 0.02499	Accuracy 1.00000
+Epoch [ 14]: Loss 0.02285
+Validation:	Loss 0.02203	Accuracy 1.00000
+Epoch [ 15]: Loss 0.02021
+Validation:	Loss 0.01967	Accuracy 1.00000
+Epoch [ 16]: Loss 0.01806
+Validation:	Loss 0.01772	Accuracy 1.00000
+Epoch [ 17]: Loss 0.01634
+Validation:	Loss 0.01608	Accuracy 1.00000
+Epoch [ 18]: Loss 0.01483
+Validation:	Loss 0.01469	Accuracy 1.00000
+Epoch [ 19]: Loss 0.01360
+Validation:	Loss 0.01350	Accuracy 1.00000
+Epoch [ 20]: Loss 0.01256
+Validation:	Loss 0.01247	Accuracy 1.00000
+Epoch [ 21]: Loss 0.01161
+Validation:	Loss 0.01157	Accuracy 1.00000
+Epoch [ 22]: Loss 0.01081
+Validation:	Loss 0.01078	Accuracy 1.00000
+Epoch [ 23]: Loss 0.01006
 Validation:	Loss 0.01007	Accuracy 1.00000
-Epoch [ 17]: Loss 0.00967
-Validation:	Loss 0.00899	Accuracy 1.00000
-Epoch [ 18]: Loss 0.00868
-Validation:	Loss 0.00812	Accuracy 1.00000
-Epoch [ 19]: Loss 0.00787
-Validation:	Loss 0.00741	Accuracy 1.00000
-Epoch [ 20]: Loss 0.00721
-Validation:	Loss 0.00682	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00666
-Validation:	Loss 0.00631	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00618
-Validation:	Loss 0.00587	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00576
-Validation:	Loss 0.00549	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00539
-Validation:	Loss 0.00515	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00507
-Validation:	Loss 0.00484	Accuracy 1.00000
+Epoch [ 24]: Loss 0.00946
+Validation:	Loss 0.00945	Accuracy 1.00000
+Epoch [ 25]: Loss 0.00887
+Validation:	Loss 0.00889	Accuracy 1.00000
 
 ```
 
@@ -332,15 +162,7 @@ Validation:	Loss 0.00484	Accuracy 1.00000
 
 We can save the model using JLD2 (and any other serialization library of your choice) Note that we transfer the model to CPU before saving. Additionally, we recommend that you don't save the model struct and only save the parameters and states.
 
-```julia
-@save "trained_model.jld2" ps_trained st_trained
-```
-
 Let's try loading the model
-
-```julia
-@load "trained_model.jld2" ps_trained st_trained
-```
 
 ```
 2-element Vector{Symbol}:
@@ -350,24 +172,6 @@ Let's try loading the model
 
 ## Appendix {#Appendix}
 
-```julia
-using InteractiveUtils
-InteractiveUtils.versioninfo()
-
-if @isdefined(MLDataDevices)
-    if @isdefined(CUDA) && MLDataDevices.functional(CUDADevice)
-        println()
-        CUDA.versioninfo()
-    end
-
-    if @isdefined(AMDGPU) && MLDataDevices.functional(AMDGPUDevice)
-        println()
-        AMDGPU.versioninfo()
-    end
-end
-
-```
-
 ```
 Julia Version 1.13.4
 Commit c1ac32ab733 (2026-11-13 17:30 UTC)
@@ -375,9 +179,9 @@ Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × Intel(R) Xeon(R) 6975P-C
+  CPU: 4 × AMD EPYC 9V74 80-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:

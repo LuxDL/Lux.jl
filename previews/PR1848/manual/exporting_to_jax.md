@@ -6,57 +6,21 @@ url: /previews/PR1848/manual/exporting_to_jax.md
 
 In this manual, we will go over how to export Lux models to StableHLO and use [EnzymeJAX](https://github.com/EnzymeAD/Enzyme-JAX) to run integrate Lux models with JAX. We assume that users are familiar with [Reactant compilation of Lux models](/manual/compiling_lux_models#reactant-compilation).
 
-```julia
-using Lux, Reactant, Random, NPZ
-
-const dev = reactant_device()
-```
-
 ```ansi
 (::ReactantDevice{Missing, Missing, Missing, Missing, Union{}}) (generic function with 1 method)
 ```
 
-We simply define a Lux model and generate the stablehlo code using `Reactant.@code_hlo`.
-
-```julia
-model = Chain(
-    Conv((5, 5), 1 => 6, relu),
-    MaxPool((2, 2)),
-    Conv((5, 5), 6 => 16, relu),
-    MaxPool((2, 2)),
-    FlattenLayer(3),
-    Chain(
-        Dense(256 => 128, relu),
-        Dense(128 => 84, relu),
-        Dense(84 => 10)
-    )
-)
-ps, st = Lux.setup(Random.default_rng(), model) |> dev
-```
+We simply define a Lux model and generate the stablehlo code using [`Reactant.@code_hlo`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.Compiler.%40code_hlo).
 
 Generate an example input.
 
-```julia
-x = randn(Random.default_rng(), Float32, 28, 28, 1, 4) |> dev
-```
-
-Now instead of compiling the model, we will use the `Reactant.Serialization.export_to_enzymejax` function to export the model.
-
-```julia
-python_file_path = Reactant.Serialization.export_to_enzymejax(
-    model, x, ps, st; function_name="run_lux_model"
-)
-```
+Now instead of compiling the model, we will use the [`Reactant.Serialization.export_to_enzymejax`](https://enzymead.github.io/Reactant.jl/stable/api/serialization#Reactant.Serialization.EnzymeJAX.export_to_enzymejax) function to export the model.
 
 ```ansi
-"/tmp/jl_wZeAMR/run_lux_model.py"
+"/tmp/jl_DL4cqc/run_lux_model.py"
 ```
 
 This will generate a python file that can be used to run the model using EnzymeJAX.
-
-```julia
-println(read(open(python_file_path, "r"), String))
-```
 
 ```ansi
 """
