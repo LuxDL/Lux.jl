@@ -43,7 +43,7 @@ LuxTestUtils = {path = "../../LuxTestUtils"}
 MLDataDevices = {path = "../../MLDataDevices"}
 
 [compat]
-AppleAccelerate = "0.7"
+AppleAccelerate = "0.7, 0.8"
 Aqua = "0.8"
 BLISBLAS = "0.2"
 BenchmarkTools = "1.8"
