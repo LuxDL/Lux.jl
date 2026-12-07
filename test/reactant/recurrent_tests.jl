@@ -69,5 +69,19 @@ using LuxTestUtils: check_approx
                 end
             end
         end
+
+        @testset "RNG state preservation with random init_state" begin
+            @testset for cell in (RNNCell, LSTMCell, GRUCell)
+                model = Recurrence(cell(4 => 4; init_state=Lux.randn32))
+                ps, st = Lux.setup(rng, model)
+                ps_ra, st_ra = dev((ps, st))
+                x = randn(rng, Float32, 4, 6, 3)
+                x_ra = dev(x)
+
+                y1_ra, st1_ra = @jit model(x_ra, ps_ra, st_ra)
+                y2_ra, _ = @jit model(x_ra, ps_ra, st1_ra)
+                @test !(Array(y1_ra) ≈ Array(y2_ra))
+            end
+        end
     end
 end
