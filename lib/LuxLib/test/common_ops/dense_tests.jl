@@ -45,6 +45,8 @@ const ALL_TEST_CONFIGS = vcat(
         ((Float32, Float32), 32, 32, false, tanh),
         ((Float32, Float32), 4, 32, true, sigmoid_fast),
         ((Float32, Float32), 32, 4, false, identity),
+        ((Float32, Float32), 4, 4, true, anonact),
+        ((Float32, Float32), 4, 4, false, anonact),
     ],
     [
         ((Float64, Float64), 4, 4, true, identity),
