@@ -84,7 +84,10 @@ function LuxCore.initialstates(
 end
 
 function (f::FrozenLayer)(x, ps, st::NamedTuple)
-    y, stₙ = f.layer(x, Lux.Utils.merge(ps, st.frozen_params), st.states)
+    # With every parameter frozen (the default), pass the frozen parameters as they are: going
+    # through `merge` makes Zygote evaluate the (lazy) cotangents of the frozen weights.
+    ps_full = ps isa NamedTuple{()} ? st.frozen_params : Lux.Utils.merge(ps, st.frozen_params)
+    y, stₙ = f.layer(x, ps_full, st.states)
     return y, merge(st, (; states=stₙ))
 end
 
