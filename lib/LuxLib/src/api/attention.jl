@@ -37,8 +37,9 @@ attention weights.
   `is_causal` and `mask` cannot both be specified.
 - `bias=nothing`: Optional additive bias applied to attention logits before
   softmax.
-- `return_attention_weights::Bool=true`: Return attention weights alongside the output.
-  Set to `false` to return `(output, nothing)` and enable fused attention backends.
+- `return_attention_weights::Union{Bool,StaticBool,Val{true},Val{false}}=True()`:
+  Return attention weights alongside the output. Set to `false` (or `False()`) to
+  return `(output, nothing)` and enable fused attention backends.
 - `fdrop=identity`: Function applied to the attention probabilities (e.g.
   a dropout function). It is applied after softmax and after mask/bias are
   applied.
