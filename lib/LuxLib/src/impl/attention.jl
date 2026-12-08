@@ -9,7 +9,7 @@ function scaled_dot_product_attention(
     is_causal::Union{Bool,Nothing}=nothing,
     bias=nothing,
     fdrop::F=identity,
-    return_attention_weights::Bool=true,
+    return_attention_weights::Union{StaticBool,Bool,Val{true},Val{false}}=True(),
 ) where {TQ,TK,TV,F,N}
     @assert N ≥ 4 "N must be at least 4"
     @assert 1 ≤ head_dim ≤ 3 "head_dim must be between 1 and 3"
@@ -54,11 +54,22 @@ function scaled_dot_product_attention(
     end
     scale = scale === nothing ? nothing : inv(TQ(scale))
 
-    if return_attention_weights
-        return NNlib.scaled_dot_product_attention_with_weights(
-            q, k, v, bias; scale, mask, is_causal, fdrop
-        )
-    end
+    return _scaled_dot_product_attention(
+        q, k, v, bias, scale, mask, is_causal, fdrop, static(return_attention_weights)
+    )
+end
+
+function _scaled_dot_product_attention(
+    q, k, v, bias, scale, mask, is_causal, fdrop::F, ::True
+) where {F}
+    return NNlib.scaled_dot_product_attention_with_weights(
+        q, k, v, bias; scale, mask, is_causal, fdrop
+    )
+end
+
+function _scaled_dot_product_attention(
+    q, k, v, bias, scale, mask, is_causal, fdrop::F, ::False
+) where {F}
     output = NNlib.scaled_dot_product_attention(
         q, k, v, bias; scale, mask, is_causal, fdrop
     )
