@@ -134,6 +134,12 @@ const advanced = [
     src: "../qwen3-30a3.jpg",
     caption: "Text Generation with Qwen-3",
     desc: "Building a command-line text generation tool with Lux by loading pre-trained Qwen-3 models."
+  },
+  {
+    href: "advanced/5_CLIP",
+    src: "../lux-logo.svg",
+    caption: "Contrastive Language-Image Pre-Training (CLIP)",
+    desc: "Dual-tower vision-text CLIP model implemented in Lux and compiled with Reactant."
   }
 ];
 

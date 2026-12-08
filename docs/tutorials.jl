@@ -25,6 +25,7 @@ const ADVANCED_TUTORIALS = [
     ("DDIM",                    "CPU",  false),
     ("ImageNet",                "CPU",  false),
     ("Qwen3",                   "CPU",  false),
+    ("CLIP",                    "CPU",  false),
 ]
 #! format: on
 
