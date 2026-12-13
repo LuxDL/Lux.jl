@@ -60,6 +60,37 @@ include("../shared_testsetup.jl")
             @test α[:, :, 1, 1] ≈ triu(α[:, :, 1, 1])
         end
 
+        @testset "return_attention_weights=false" begin
+            mha_nw = MultiHeadAttention(dim; nheads, return_attention_weights=false)
+            ps_nw, st_nw = Lux.setup(rng, mha_nw) |> dev
+            (y_nw, α_nw), _ = mha_nw((q, k, v), ps_nw, st_nw)
+            @test α_nw === nothing
+            @test size(y_nw) == (dim, len, batch_size)
+        end
+
+        for raw in (false, true)
+            @testset "attention_dropout RNG (return_attention_weights=$raw)" begin
+                mha_d = MultiHeadAttention(
+                    8;
+                    nheads=2,
+                    attention_dropout_probability=0.2f0,
+                    return_attention_weights=raw,
+                )
+                ps_d, st_d = Lux.setup(rng, mha_d) |> dev
+                q_d = randn(rng, Float32, 8, 5, 2) |> aType
+                (y1, _), st_d1 = mha_d(q_d, ps_d, st_d)
+                (y2, _), st_d2 = mha_d(q_d, ps_d, st_d1)
+                @test st_d1.attention_dropout.rng != st_d.attention_dropout.rng
+                @test st_d2.attention_dropout.rng != st_d1.attention_dropout.rng
+                @test !(y1 ≈ y2)
+
+                st_d_test = Lux.testmode(st_d)
+                (yt1, _), st_d_test1 = mha_d(q_d, ps_d, st_d_test)
+                (yt2, _), _ = mha_d(q_d, ps_d, st_d_test1)
+                @test yt1 ≈ yt2
+            end
+        end
+
         @test_gradients(loss, mha, (q, k, v), ps, st; atol=1.0f-3, rtol=1.0f-3)
     end
 end
