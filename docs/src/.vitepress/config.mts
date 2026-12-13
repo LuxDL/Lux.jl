@@ -346,6 +346,10 @@ export default defineConfig({
                 text: "Text Generation with Qwen-3",
                 link: "/tutorials/advanced/4_Qwen3",
               },
+              {
+                text: "Contrastive Language-Image Pre-Training (CLIP)",
+                link: "/tutorials/advanced/5_CLIP",
+              },
             ],
           },
           {
