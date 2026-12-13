@@ -82,9 +82,10 @@ end
     @test LuxLib.internal_operation_mode(x) isa LuxLib.GenericBroadcastOp
 end
 
-function _allocated(f::F, args...) where {F}
+function _allocation_count(f::F, args...) where {F}
     f(args...)
-    return @allocated f(args...)
+    # Large arrays can have different allocator padding for the same dimensions.
+    return @allocations f(args...)
 end
 
 @testset "`LuxLib.Impl.matmul(add)` allocations" begin
@@ -92,12 +93,12 @@ end
         @testset "size $N" for N in (1, 4, 32, 256, 1024)
             x = rand(Float32, N, N)
 
-            @test _allocated(LuxLib.Impl.matmul, x, x) ≤ _allocated(*, x, x)
+            @test _allocation_count(LuxLib.Impl.matmul, x, x) ≤ _allocation_count(*, x, x)
 
             bias = rand(Float32, N)
 
-            @test _allocated(LuxLib.Impl.matmuladd, x, x, bias) ≤
-                _allocated(muladd, x, x, bias)
+            @test _allocation_count(LuxLib.Impl.matmuladd, x, x, bias) ≤
+                _allocation_count(muladd, x, x, bias)
         end
     end
 end

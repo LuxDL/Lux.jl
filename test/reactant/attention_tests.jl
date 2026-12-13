@@ -49,15 +49,15 @@ using LuxTestUtils: check_approx
         end
 
         @testset "return_attention_weights=false" begin
-            mha_nw = MultiHeadAttention(4 => 10 => 5; nheads=5, return_attention_weights=false)
-            ps_nw, st_nw = Lux.setup(rng, mha_nw)
-            ps_nw_ra, st_nw_ra = dev((ps_nw, st_nw))
+            mha_nw = MultiHeadAttention(
+                4 => 10 => 5; nheads=5, return_attention_weights=false
+            )
 
-            (y_nw_ra, α_nw_ra), _ = @jit mha_nw((q_ra, k_ra, v_ra), ps_nw_ra, st_nw_ra)
+            (y_nw_ra, α_nw_ra), _ = @jit mha_nw((q_ra, k_ra, v_ra), ps_ra, st_ra)
             @test α_nw_ra === nothing
             @test Array(y_nw_ra) ≈ Array(y_ra) atol = 1.0e-2 rtol = 1.0e-2
 
-            hlo = repr(@code_hlo optimize = false mha_nw((q_ra, k_ra, v_ra), ps_nw_ra, st_nw_ra))
+            hlo = repr(@code_hlo optimize = false mha_nw((q_ra, k_ra, v_ra), ps_ra, st_ra))
             @test occursin("enzymexla.ml.attention", hlo)
         end
 

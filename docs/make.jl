@@ -25,7 +25,11 @@ links = InterLinks(
     "MLUtils" => "https://juliaml.github.io/MLUtils.jl/stable/",
     "Functors" => "https://fluxml.ai/Functors.jl/stable/",
     "Reactant" => "https://enzymead.github.io/Reactant.jl/stable/",
-    "Enzyme" => "https://enzyme.mit.edu/julia/stable/",
+    "Enzyme" => (
+        "https://enzyme.mit.edu/julia/stable/",
+        "https://enzyme.mit.edu/julia/stable/objects.inv",
+        "https://enzymead.github.io/Enzyme.jl/stable/objects.inv",
+    ),
     "ForwardDiff" => "https://juliadiff.org/ForwardDiff.jl/stable/",
     "ChainRulesCore" => "https://juliadiff.org/ChainRulesCore.jl/stable/",
     "ADTypes" => "https://sciml.github.io/ADTypes.jl/stable/",

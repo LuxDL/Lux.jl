@@ -128,8 +128,7 @@ function Base.show(io::IO, ::MIME"text/plain", mha::MultiHeadAttention)
     !iszero(attention_dropout_probability) &&
         print(io, ", attention_dropout_probability=$(attention_dropout_probability)")
     mha.is_causal !== nothing && print(io, ", is_causal=$(mha.is_causal)")
-    mha.return_attention_weights isa False &&
-        print(io, ", return_attention_weights=false")
+    mha.return_attention_weights isa False && print(io, ", return_attention_weights=false")
     print(io, ")")
     return nothing
 end
