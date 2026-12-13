@@ -21,6 +21,7 @@ using Lux: get_time_dimension, time_dimension_size, init_recurrent_state
 using LuxCore: LuxCore, AbstractLuxLayer
 using LuxLib: LuxLib
 using MLDataDevices: MLDataDevices, ReactantDevice, get_device
+using NNlib: NNlib
 
 Lux.is_extension_loaded(::Val{:Reactant}) = true
 
@@ -71,5 +72,6 @@ include("layers.jl")
 include("tracing.jl")
 include("saved_model.jl")
 include("batched_jacobian.jl")
+include("quantization.jl")
 
 end
