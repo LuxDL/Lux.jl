@@ -3,6 +3,7 @@ module Experimental
 using ADTypes: ADTypes
 using Adapt: Adapt
 using ChainRulesCore: ChainRulesCore
+using EnzymeCore: EnzymeCore
 using SciMLPublic: @public
 using ConcreteStructs: @concrete
 using Functors: Functors, KeyPath, fmap_with_path, fmapstructure_with_path, functor
@@ -56,6 +57,10 @@ include("quantization.jl")
     dequantize_array,
     QuantizedDense,
     QuantizedConv,
-    quantize_model
+    quantize_model,
+    FakeQuantize,
+    QATLayer,
+    prepare_qat,
+    convert_from_qat
 
 end

@@ -801,3 +801,469 @@ function quantize_model(
         return layer, ps_, st_
     end
 end
+
+# ==============================================================================
+# Quantization-Aware Training (QAT)
+# ==============================================================================
+
+@inline function _extract_qp(quant_params)
+    if quant_params isa Tuple
+        return quant_params[1], quant_params[2]
+    end
+    return quant_params.scale, quant_params.zero_point
+end
+
+function _fake_quantize_apply(
+    x::AbstractArray,
+    quant_params,
+    cfg::QuantizationConfig,
+    ste::Bool,
+    axis::Optional{Int},
+)
+    T = eltype(x) <: AbstractFloat ? eltype(x) : Float32
+    xf = eltype(x) === T ? x : T.(x)
+    scale, zero_point = _extract_qp(quant_params)
+    qmin, qmax = _quant_range(cfg.bits, cfg.signed)
+
+    if cfg.granularity === :per_tensor
+        scale > 0 || throw(ArgumentError("quantization scale must be positive, got $(scale)"))
+        qmin_f = T((qmin - zero_point) * scale)
+        qmax_f = T((qmax - zero_point) * scale)
+        x_c = clamp.(xf, qmin_f, qmax_f)
+        if ste
+            delta = CRC.ignore_derivatives() do
+                qx = quantize_array(x_c, scale, zero_point, cfg)
+                return dequantize_array(qx, scale, zero_point, cfg; output_type=T) .- x_c
+            end
+            return x_c .+ EnzymeCore.ignore_derivatives.(delta)
+        end
+        qx = quantize_array(x_c, scale, zero_point, cfg)
+        return dequantize_array(qx, scale, zero_point, cfg; output_type=T)
+    elseif cfg.granularity === :per_axis
+        ax = something(axis, cfg.axis, 1)
+        1 <= ax <= ndims(xf) || throw(
+            ArgumentError(
+                "`axis` ($(ax)) must be in 1:$(ndims(xf)) for array of size $(size(xf))."
+            ),
+        )
+        len = size(xf, ax)
+        s_vec = scale isa Real ? fill(Float64(scale), len) : Float64.(scale)
+        zp_vec = zero_point isa Integer ? fill(Int64(zero_point), len) : Int64.(zero_point)
+        length(s_vec) == len || throw(
+            DimensionMismatch(
+                "Length of `scale` ($(length(s_vec))) must match size along axis $(ax) ($(len))."
+            ),
+        )
+        length(zp_vec) == len || throw(
+            DimensionMismatch(
+                "Length of `zero_point` ($(length(zp_vec))) must match size along axis $(ax) ($(len))."
+            ),
+        )
+        all(>(0), s_vec) || throw(ArgumentError("all quantization scales must be positive"))
+        bshape = ntuple(d -> d == ax ? len : 1, ndims(xf))
+        qmin_arr = reshape(T.((qmin .- zp_vec) .* s_vec), bshape)
+        qmax_arr = reshape(T.((qmax .- zp_vec) .* s_vec), bshape)
+        x_c = clamp.(xf, qmin_arr, qmax_arr)
+        if ste
+            delta = CRC.ignore_derivatives() do
+                qx = quantize_array(x_c, s_vec, zp_vec, cfg; axis=ax)
+                return dequantize_array(qx, s_vec, zp_vec, cfg; axis=ax, output_type=T) .-
+                       x_c
+            end
+            return x_c .+ EnzymeCore.ignore_derivatives.(delta)
+        end
+        qx = quantize_array(x_c, s_vec, zp_vec, cfg; axis=ax)
+        return dequantize_array(qx, s_vec, zp_vec, cfg; axis=ax, output_type=T)
+    else
+        ax = something(axis, cfg.axis, 1)
+        1 <= ax <= ndims(xf) || throw(
+            ArgumentError(
+                "`axis` ($(ax)) must be in 1:$(ndims(xf)) for array of size $(size(xf))."
+            ),
+        )
+        gs = cfg.group_size::Int
+        size(xf, ax) % gs == 0 || throw(
+            DimensionMismatch(
+                "Dimension $(ax) of size $(size(xf, ax)) must be divisible by `group_size=$(gs)`."
+            ),
+        )
+        n_groups = div(size(xf, ax), gs)
+        gshape = (size(xf)[1:(ax - 1)]..., gs, n_groups, size(xf)[(ax + 1):end]...)
+        sshape = (size(xf)[1:(ax - 1)]..., 1, n_groups, size(xf)[(ax + 1):end]...)
+        sg = reshape(T.(scale), sshape)
+        all(>(0), sg) || throw(ArgumentError("all quantization scales must be positive"))
+        if zero_point === nothing
+            qmin_g = T(qmin) .* sg
+            qmax_g = T(qmax) .* sg
+        else
+            zpg = reshape(T.(zero_point), sshape)
+            qmin_g = (T(qmin) .- zpg) .* sg
+            qmax_g = (T(qmax) .- zpg) .* sg
+        end
+        x_c = reshape(clamp.(reshape(xf, gshape), qmin_g, qmax_g), size(xf))
+        if ste
+            delta = CRC.ignore_derivatives() do
+                qx = quantize_array(x_c, scale, zero_point, cfg; axis=ax)
+                return dequantize_array(qx, scale, zero_point, cfg; axis=ax, output_type=T) .-
+                       x_c
+            end
+            return x_c .+ EnzymeCore.ignore_derivatives.(delta)
+        end
+        qx = quantize_array(x_c, scale, zero_point, cfg; axis=ax)
+        return dequantize_array(qx, scale, zero_point, cfg; axis=ax, output_type=T)
+    end
+end
+
+@doc doc"""
+    FakeQuantize(
+        config::QuantizationConfig=QuantizationConfig();
+        ste::Bool=true,
+        axis::Union{Nothing,Int}=config.axis,
+    )
+    FakeQuantize(x::AbstractArray; config=QuantizationConfig(), ste=true, axis=config.axis)
+
+Layer applying uniform fake quantization (quantize followed by dequantize) with an optional
+Clipped Straight-Through Estimator (`ste=true`) for Quantization-Aware Training (QAT).
+
+When constructed from an array `x`, returns `(layer, NamedTuple(), st)` with `st.quant_params`
+calibrated from `x`.
+"""
+struct FakeQuantize <: AbstractLuxLayer
+    config::QuantizationConfig
+    ste::Bool
+    axis::Optional{Int}
+end
+
+function FakeQuantize(
+    config::QuantizationConfig=QuantizationConfig();
+    ste::Bool=true,
+    axis::Optional{Int}=config.axis,
+)
+    return FakeQuantize(config, ste, axis)
+end
+
+function FakeQuantize(
+    x::AbstractArray;
+    config::QuantizationConfig=QuantizationConfig(),
+    ste::Bool=true,
+    axis::Optional{Int}=config.axis,
+)
+    fq = FakeQuantize(config, ste, axis)
+    ax = config.granularity === :per_tensor ? nothing : something(axis, config.axis, 1)
+    s, zp = compute_quant_params(Array(x), config; axis=ax)
+    qp = config.granularity === :groupwise ? (; scale=s, zero_point=zp) :
+        StaticQuantParams(s, zp)
+    return fq, NamedTuple(), (; quant_params=qp)
+end
+
+LuxCore.initialparameters(::AbstractRNG, ::FakeQuantize) = NamedTuple()
+
+function LuxCore.initialstates(
+    ::AbstractRNG, l::FakeQuantize; scale=nothing, zero_point=nothing
+)
+    if scale === nothing
+        return (; quant_params=StaticQuantParams(1.0, 0))
+    end
+    if l.config.granularity === :groupwise
+        storageT = _storage_eltype(l.config)
+        zp = zero_point === nothing ? zeros(storageT, size(scale)) : storageT.(zero_point)
+        return (; quant_params=(; scale=Float32.(scale), zero_point=zp))
+    end
+    zp = if zero_point === nothing
+        scale isa AbstractVector ? zeros(Int64, length(scale)) : Int64(0)
+    else
+        zero_point
+    end
+    return (; quant_params=StaticQuantParams(scale, zp))
+end
+
+@trace function (l::FakeQuantize)(x::AbstractArray, ps, st::NamedTuple)
+    ax = l.config.granularity === :per_tensor ? nothing : something(l.axis, l.config.axis, 1)
+    return _fake_quantize_apply(x, st.quant_params, l.config, l.ste, ax), st
+end
+
+function Base.show(io::IO, fq::FakeQuantize)
+    print(
+        io, "FakeQuantize(bits=$(fq.config.bits), granularity=$(repr(fq.config.granularity))"
+    )
+    fq.ste || print(io, ", ste=false")
+    fq.axis !== nothing && print(io, ", axis=$(fq.axis)")
+    return print(io, ")")
+end
+
+@inline function _qat_weight_axis(::Dense, cfg::QuantizationConfig, ::Int)
+    return cfg.granularity === :per_tensor ? nothing : _dense_weight_axis(cfg)
+end
+
+@inline function _qat_weight_axis(::Conv, cfg::QuantizationConfig, nd::Int)
+    return cfg.granularity === :per_tensor ? nothing : _conv_weight_axis(cfg, nd)
+end
+
+@inline function _qat_activation_axis(::Dense, cfg::QuantizationConfig, ::Int)
+    return cfg.granularity === :per_tensor ? nothing : something(cfg.axis, 1)
+end
+
+@inline function _qat_activation_axis(::Conv, cfg::QuantizationConfig, nd::Int)
+    return cfg.granularity === :per_tensor ? nothing : something(cfg.axis, nd - 1)
+end
+
+@inline _qat_act_axis_len(l::Dense) = Int(l.in_dims)
+@inline _qat_act_axis_len(l::Conv) = Int(l.in_chs)
+
+function _init_qat_weight_quant_params(
+    cfg::QuantizationConfig, dims::NTuple{N,Int}, ax::Optional{Int}
+) where {N}
+    if cfg.granularity === :per_tensor
+        return StaticQuantParams(1.0, Int64(0))
+    elseif cfg.granularity === :per_axis
+        len = dims[ax::Int]
+        return StaticQuantParams(ones(Float64, len), zeros(Int64, len))
+    else
+        ax_i = ax::Int
+        gs = cfg.group_size::Int
+        dims[ax_i] % gs == 0 || throw(
+            DimensionMismatch(
+                "Dimension $(ax_i) of size $(dims[ax_i]) must be divisible by `group_size=$(gs)`."
+            ),
+        )
+        n_groups = div(dims[ax_i], gs)
+        s_shape = (dims[1:(ax_i - 1)]..., n_groups, dims[(ax_i + 1):end]...)
+        storageT = _storage_eltype(cfg)
+        return (; scale=ones(Float32, s_shape), zero_point=zeros(storageT, s_shape))
+    end
+end
+
+function _init_qat_activation_quant_params(
+    ::Nothing, ::Int, activation_scale, activation_zero_point
+)
+    return nothing
+end
+
+function _init_qat_activation_quant_params(
+    act_cfg::QuantizationConfig, act_axis_len::Int, activation_scale, activation_zero_point
+)
+    if act_cfg.granularity === :groupwise
+        activation_scale === nothing && throw(
+            ArgumentError(
+                "Group-wise activation quantization requires explicit `activation_scale`."
+            ),
+        )
+        storageT = _storage_eltype(act_cfg)
+        act_zp = activation_zero_point === nothing ?
+            zeros(storageT, size(activation_scale)) : storageT.(activation_zero_point)
+        return (; scale=Float32.(activation_scale), zero_point=act_zp)
+    end
+    act_s = if activation_scale !== nothing
+        activation_scale
+    elseif act_cfg.granularity === :per_axis
+        ones(Float64, act_axis_len)
+    else
+        1.0
+    end
+    act_zp = if activation_zero_point !== nothing
+        activation_zero_point
+    elseif act_cfg.granularity === :per_axis
+        zeros(Int64, act_axis_len)
+    else
+        0
+    end
+    return StaticQuantParams(act_s, act_zp)
+end
+
+@doc doc"""
+    QATLayer(
+        layer::Union{Dense,Conv};
+        weight_config=QuantizationConfig(),
+        activation_config=nothing,
+        ste=true,
+    )
+    QATLayer(
+        layer::Union{Dense,Conv},
+        ps,
+        st;
+        weight_config=QuantizationConfig(),
+        activation_config=nothing,
+        activation_scale=nothing,
+        activation_zero_point=nothing,
+        ste=true,
+    )
+
+Quantization-Aware Training (QAT) wrapper around `Dense` or `Conv`.
+
+Keeps full-precision shadow parameters identical to `layer` so optimizers update weights
+directly while fake-quantizing `ps.weight` (and optionally input activations `x`) during the
+forward pass using Clipped Straight-Through Estimator (Clipped-STE) gradients.
+
+When constructed with `(layer, ps, st)`, calibrates initial `weight_quant_params` from
+`ps.weight` and returns `(qat_layer, ps, qat_st)`.
+"""
+struct QATLayer{L<:Union{Dense,Conv}} <: AbstractLuxLayer
+    layer::L
+    weight_config::QuantizationConfig
+    activation_config::Optional{QuantizationConfig}
+    ste::Bool
+end
+
+function QATLayer(
+    layer::Union{Dense,Conv};
+    weight_config::QuantizationConfig=QuantizationConfig(),
+    activation_config::Optional{QuantizationConfig}=nothing,
+    ste::Bool=true,
+)
+    return QATLayer{typeof(layer)}(layer, weight_config, activation_config, ste)
+end
+
+function QATLayer(
+    layer::Union{Dense,Conv},
+    ps,
+    st;
+    weight_config::QuantizationConfig=QuantizationConfig(),
+    activation_config::Optional{QuantizationConfig}=nothing,
+    activation_scale=nothing,
+    activation_zero_point=nothing,
+    ste::Bool=true,
+)
+    w_cpu = Array(ps.weight)
+    w_ax = _qat_weight_axis(layer, weight_config, ndims(w_cpu))
+    w_scale, w_zp = compute_quant_params(w_cpu, weight_config; axis=w_ax)
+    weight_quant_params = weight_config.granularity === :groupwise ?
+        (; scale=w_scale, zero_point=w_zp) : StaticQuantParams(w_scale, w_zp)
+    activation_quant_params = _init_qat_activation_quant_params(
+        activation_config,
+        _qat_act_axis_len(layer),
+        activation_scale,
+        activation_zero_point,
+    )
+    qat_layer = QATLayer{typeof(layer)}(layer, weight_config, activation_config, ste)
+    qat_st = (; layer=st, weight_quant_params, activation_quant_params)
+    return qat_layer, ps, qat_st
+end
+
+function LuxCore.initialparameters(rng::AbstractRNG, l::QATLayer)
+    return LuxCore.initialparameters(rng, l.layer)
+end
+
+function LuxCore.initialstates(rng::AbstractRNG, l::QATLayer)
+    w_dims = if l.layer isa Dense
+        (Int(l.layer.out_dims), Int(l.layer.in_dims))
+    else
+        (
+            l.layer.kernel_size...,
+            Int(l.layer.in_chs ÷ l.layer.groups),
+            Int(l.layer.out_chs),
+        )
+    end
+    w_ax = _qat_weight_axis(l.layer, l.weight_config, length(w_dims))
+    weight_quant_params = _init_qat_weight_quant_params(l.weight_config, w_dims, w_ax)
+    activation_quant_params = _init_qat_activation_quant_params(
+        l.activation_config, _qat_act_axis_len(l.layer), nothing, nothing
+    )
+    return (;
+        layer=LuxCore.initialstates(rng, l.layer),
+        weight_quant_params,
+        activation_quant_params,
+    )
+end
+
+LuxCore.parameterlength(l::QATLayer) = LuxCore.parameterlength(l.layer)
+
+function LuxCore.outputsize(l::QATLayer, x::AbstractArray, rng::AbstractRNG)
+    return LuxCore.outputsize(l.layer, x, rng)
+end
+
+function Base.show(io::IO, l::QATLayer)
+    print(io, "QATLayer(", l.layer)
+    print(io, ", wbits=$(l.weight_config.bits)")
+    l.activation_config !== nothing && print(io, ", abits=$(l.activation_config.bits)")
+    l.ste || print(io, ", ste=false")
+    return print(io, ")")
+end
+
+@trace function (l::QATLayer)(x::AbstractArray, ps, st::NamedTuple)
+    w_axis = _qat_weight_axis(l.layer, l.weight_config, ndims(ps.weight))
+    w_q = _fake_quantize_apply(
+        ps.weight, st.weight_quant_params, l.weight_config, l.ste, w_axis
+    )
+    x_in = if l.activation_config !== nothing
+        act_axis = _qat_activation_axis(l.layer, l.activation_config, ndims(x))
+        _fake_quantize_apply(
+            x, st.activation_quant_params, l.activation_config, l.ste, act_axis
+        )
+    else
+        x
+    end
+    y, st_layer = l.layer(x_in, Utils.merge(ps, (; weight=w_q)), st.layer)
+    return y, merge(st, (; layer=st_layer))
+end
+
+@doc doc"""
+    prepare_qat(
+        model,
+        ps,
+        st;
+        weight_config=QuantizationConfig(),
+        activation_config=nothing,
+        ste=true,
+        filter=(l, kp) -> l isa Union{Dense,Conv},
+    )
+
+Walk `model` with [`layer_map`](@ref) and wrap matching `Dense` and `Conv` layers in
+[`QATLayer`](@ref), returning `(qat_model, qat_ps, qat_st)`.
+"""
+function prepare_qat(
+    model::AbstractLuxLayer,
+    ps,
+    st::NamedTuple;
+    weight_config::QuantizationConfig=QuantizationConfig(),
+    activation_config::Optional{QuantizationConfig}=nothing,
+    ste::Bool=true,
+    filter::F=(l, kp) -> l isa Union{Dense,Conv},
+) where {F}
+    return layer_map(model, ps, st) do layer, ps_, st_, kp
+        filter(layer, kp) || return layer, ps_, st_
+        if layer isa Union{Dense,Conv}
+            return QATLayer(layer, ps_, st_; weight_config, activation_config, ste)
+        end
+        return layer, ps_, st_
+    end
+end
+
+@doc doc"""
+    convert_from_qat(model, ps, st)
+
+Walk `model` with [`layer_map`](@ref) and convert every [`QATLayer`](@ref) into a
+[`QuantizedDense`](@ref) or [`QuantizedConv`](@ref) by quantizing the trained full-precision
+weights with `l.weight_config` and transferring `activation_config` and
+`activation_quant_params`, returning `(qmodel, qps, qst)`.
+"""
+function convert_from_qat(model::AbstractLuxLayer, ps, st::NamedTuple)
+    return layer_map(model, ps, st) do layer, ps_, st_, kp
+        layer isa QATLayer || return layer, ps_, st_
+        act_s = st_.activation_quant_params === nothing ? nothing :
+            st_.activation_quant_params.scale
+        act_zp = st_.activation_quant_params === nothing ? nothing :
+            st_.activation_quant_params.zero_point
+        if layer.layer isa Dense
+            return QuantizedDense(
+                layer.layer,
+                ps_,
+                st_.layer;
+                weight_config=layer.weight_config,
+                activation_config=layer.activation_config,
+                activation_scale=act_s,
+                activation_zero_point=act_zp,
+            )
+        elseif layer.layer isa Conv
+            return QuantizedConv(
+                layer.layer,
+                ps_,
+                st_.layer;
+                weight_config=layer.weight_config,
+                activation_config=layer.activation_config,
+                activation_scale=act_s,
+                activation_zero_point=act_zp,
+            )
+        end
+        return layer, ps_, st_
+    end
+end

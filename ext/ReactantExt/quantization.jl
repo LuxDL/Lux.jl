@@ -326,3 +326,102 @@ function Lux.Experimental._quantized_conv_apply(
     σ = NNlib.fast_act(l.activation, x_in)
     return LuxLib.bias_activation(σ, y_conv, bias)
 end
+
+function Lux.Experimental._fake_quantize_apply(
+    x::AnyTracedRArray,
+    quant_params,
+    cfg::Lux.Experimental.QuantizationConfig,
+    ste::Bool,
+    axis::Union{Nothing,Int},
+)
+    x_mat = ReactantCore.materialize_traced_array(x)
+    T = Reactant.unwrapped_eltype(x_mat)
+    scale, zero_point = Lux.Experimental._extract_qp(quant_params)
+
+    if cfg.granularity === :groupwise
+        ax = something(axis, cfg.axis, 1)
+        gs = cfg.group_size::Int
+        x_shape = collect(Int, size(x_mat))
+        N = length(x_shape)
+        @assert 1 <= ax <= N "axis ($ax) must be in 1:$N"
+        @assert x_shape[ax] % gs == 0 "dimension $ax of size $(x_shape[ax]) must be divisible by group_size=$gs"
+        n_groups = div(x_shape[ax], gs)
+        grouped_shape = Int[
+            x_shape[1:(ax - 1)]..., gs, n_groups, x_shape[(ax + 1):end]...
+        ]
+        bcast_dims = Int[1:(ax - 1)..., (ax + 1):(N + 1)...]
+
+        s_traced = scale isa AnyTracedRArray ?
+            ReactantCore.materialize_traced_array(scale) :
+            Reactant.Ops.constant(T.(scale))
+        if Reactant.unwrapped_eltype(s_traced) !== T
+            s_traced = convert(TracedRArray{T,ndims(s_traced)}, s_traced)
+        end
+        s_b = Reactant.Ops.broadcast_in_dim(s_traced, bcast_dims, grouped_shape)
+
+        qmin_i, qmax_i = Lux.Experimental._quant_range(cfg.bits, cfg.signed)
+        qmin_fill = Reactant.Ops.fill(T(qmin_i), grouped_shape)
+        qmax_fill = Reactant.Ops.fill(T(qmax_i), grouped_shape)
+
+        zp_traced = if zero_point === nothing
+            nothing
+        else
+            zp_raw = zero_point isa AnyTracedRArray ?
+                ReactantCore.materialize_traced_array(zero_point) :
+                Reactant.Ops.constant(T.(zero_point))
+            Reactant.unwrapped_eltype(zp_raw) === T ? zp_raw :
+                convert(TracedRArray{T,ndims(zp_raw)}, zp_raw)
+        end
+
+        qmin_g, qmax_g = if zp_traced === nothing
+            (
+                Reactant.Ops.multiply(qmin_fill, s_b),
+                Reactant.Ops.multiply(qmax_fill, s_b),
+            )
+        else
+            zp_b = Reactant.Ops.broadcast_in_dim(zp_traced, bcast_dims, grouped_shape)
+            (
+                Reactant.Ops.multiply(Reactant.Ops.subtract(qmin_fill, zp_b), s_b),
+                Reactant.Ops.multiply(Reactant.Ops.subtract(qmax_fill, zp_b), s_b),
+            )
+        end
+
+        qmin_arr = Reactant.Ops.reshape(qmin_g, x_shape)
+        qmax_arr = Reactant.Ops.reshape(qmax_g, x_shape)
+        x_c = Reactant.Ops.clamp(qmin_arr, x_mat, qmax_arr)
+
+        q = Reactant.Ops.group_quantize(
+            x_c,
+            s_traced,
+            zp_traced;
+            axis=ax,
+            group_size=gs,
+            bits=cfg.bits,
+            signed=cfg.signed,
+        )
+        x_q = Reactant.Ops.group_dequantize(
+            q,
+            s_traced,
+            zp_traced;
+            axis=ax,
+            group_size=gs,
+            output_type=T,
+        )
+        if ste
+            delta = Reactant.Ops.subtract(x_q, x_c)
+            return Reactant.Ops.add(x_c, Reactant.Ops.ignore_derivatives(delta))
+        end
+        return x_q
+    end
+
+    ax = cfg.granularity === :per_tensor ? nothing : something(axis, cfg.axis, 1)
+    return Reactant.Ops.fake_quantize(
+        x_mat;
+        scale=scale,
+        zero_point=zero_point,
+        bits=cfg.bits,
+        signed=cfg.signed,
+        axis=ax,
+        ste=ste,
+    )
+end
