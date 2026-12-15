@@ -144,6 +144,17 @@ end
             @test KLDivergenceLoss()(ŷ, y) ≈ -1.7661057888493457
             @test KLDivergenceLoss()(y, y) ≈ 0
 
+            # Both terms of the divergence must use the same smoothed target.
+            labels = dev(Float32[1 0 0; 0 1 0])
+            smoothed = labels .* 0.7f0 .+ 0.1f0
+            kl = KLDivergenceLoss(; dims=2, label_smoothing=0.3f0, epsilon=0)
+            @test kl(smoothed, labels) ≈ 0 atol = 1.0f-6
+
+            probs = dev(Float32[0.5 0.2 0.3; 0.1 0.7 0.2])
+            @test kl(probs, labels) ≈ KLDivergenceLoss(; dims=2, epsilon=0)(probs, smoothed)
+            (d_labels,) = Zygote.gradient(t -> kl(probs, t), labels)
+            @test d_labels ≈ 0.7f0 .* (1 .+ log.(smoothed ./ probs)) ./ size(labels, 1)
+
             @jet KLDivergenceLoss()(ŷ, y)
 
             @test_gradients(
