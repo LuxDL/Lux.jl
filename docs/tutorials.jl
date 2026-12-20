@@ -69,12 +69,13 @@ const TUTORIALS_BUILDING = if BUILDKITE_PARALLEL_JOB_COUNT > 0
     splits = Vector{Vector{eltype(TUTORIALS_WITH_BACKEND)}}(
         undef, BUILDKITE_PARALLEL_JOB_COUNT
     )
-    for i in eachindex(TUTORIALS_WITH_BACKEND)
+    ordered_tutorials = sort(TUTORIALS_WITH_BACKEND; by=t -> !t[2][2][2], alg=MergeSort)
+    for i in eachindex(ordered_tutorials)
         idx = mod1(i, BUILDKITE_PARALLEL_JOB_COUNT)
         if !isassigned(splits, idx)
-            splits[idx] = Vector{eltype(TUTORIALS_WITH_BACKEND)}()
+            splits[idx] = Vector{eltype(ordered_tutorials)}()
         end
-        push!(splits[idx], TUTORIALS_WITH_BACKEND[i])
+        push!(splits[idx], ordered_tutorials[i])
     end
     (id > length(splits) || !isassigned(splits, id)) ? [] : splits[id]
 else
