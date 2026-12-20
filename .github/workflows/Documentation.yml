@@ -123,7 +123,7 @@ jobs:
           version: "1"
       - uses: julia-actions/cache@v3
         with:
-          cache-name: julia-cache;workflow=tutorial-cpu-${{ matrix.group }}-${{ github.event_name }}-${{ github.event.repository.default_branch }}-${{ github.sha }}
+          cache-name: julia-cache;workflow=tutorial-cpu-${{ matrix.group }}-${{ github.event.repository.default_branch }}
       - name: Run Tutorials
         run: julia --color=yes --project=docs --threads=auto docs/tutorials.jl
         env:
@@ -169,7 +169,7 @@ jobs:
           version: "1"
       - uses: julia-actions/cache@v3
         with:
-          cache-name: julia-cache;workflow=documentation-${{ github.event_name }}-${{ github.event.repository.default_branch }}-${{ github.sha }}
+          cache-name: julia-cache;workflow=documentation-${{ github.event.repository.default_branch }}
 
       # Download the artifacts from the tutorials
       - name: Download Tutorial Artifacts
