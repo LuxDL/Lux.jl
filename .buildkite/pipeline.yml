@@ -1,3 +1,7 @@
+# Pull requests from forks are built from a `ci/pr-<N>` branch once a maintainer has approved
+# their commit (see .github/workflows/BuildkiteRelay.yml); those builds count as pull
+# requests below.
+#
 # Use sparse checkout (which enables `--filter=blob:none` in buildkite-agent)
 # so upload/trigger steps avoid downloading the ~500 MB `gh-pages` branch blobs.
 checkout:
@@ -9,14 +13,14 @@ steps:
   - label: "Triggering Pipelines (Pull Request)"
     # Skip non-PR branch builds and PRs not targeting main (e.g. stacked PRs);
     # tests will run once the PR is retargeted to main (push a new commit / rebuild).
-    if: build.branch != "main" && build.tag == null && build.pull_request.id != null && build.pull_request.base_branch == "main"
+    if: build.branch != "main" && build.tag == null && (build.pull_request.id != null || build.branch =~ /^ci\/pr-/) && (build.pull_request.base_branch == "main" || build.branch =~ /^ci\/pr-/)
     command: ".buildkite/scripts/upload_pipelines.sh"
     agents:
       queue: "upload"
 
   - label: "Triggering Downstream Pipelines (Pull Request)"
     # Skip non-PR branch builds and PRs not targeting main (e.g. stacked PRs).
-    if: build.branch != "main" && build.tag == null && build.pull_request.id != null && build.pull_request.base_branch == "main" && build.pull_request.labels includes "run downstream test"
+    if: build.branch != "main" && build.tag == null && (build.pull_request.id != null || build.branch =~ /^ci\/pr-/) && (build.pull_request.base_branch == "main" || build.branch =~ /^ci\/pr-/) && build.pull_request.labels includes "run downstream test"
     command: ".buildkite/scripts/upload_pipelines.sh --downstream"
     agents:
       queue: "upload"
