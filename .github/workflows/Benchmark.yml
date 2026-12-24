@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.base_ref == github.event.repository.default_branch }}
     steps:
-      - uses: MilesCranmer/AirspeedVelocity.jl@f39cf180e62b34e52ed4d12ccf982d70b118a143 # action-v1
+      - uses: MilesCranmer/AirspeedVelocity.jl@29f5dd022c97b51358715c34516e13fff97d2c16 # action-v1
         with:
           julia-version: "1"
           job-summary: "false"
