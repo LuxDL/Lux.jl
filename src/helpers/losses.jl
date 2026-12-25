@@ -416,10 +416,14 @@ function CrossEntropyLoss(;
 end
 
 function unsafe_apply_loss(loss::CrossEntropyLoss, ŷ, y)
+    return first(cross_entropy_and_target(loss, ŷ, y))
+end
+
+function cross_entropy_and_target(loss::CrossEntropyLoss, ŷ, y)
     T = promote_type(eltype(ŷ), eltype(y))
     ϵ = LossFunctionImpl.get_ϵ(T, loss.epsilon)
     ỹ = LossFunctionImpl.label_smoothing(loss.label_smoothing, y, loss.dims, T)
-    return compute_cross_entropy(loss.logits, loss, ŷ, ỹ, ϵ)
+    return compute_cross_entropy(loss.logits, loss, ŷ, ỹ, ϵ), ỹ
 end
 
 function compute_cross_entropy(::Val{true}, loss, ŷ, ỹ, ϵ)
@@ -625,9 +629,9 @@ function KLDivergenceLoss(; dims=1, agg=mean, epsilon=nothing, label_smoothing=n
 end
 
 function unsafe_apply_loss(loss::KLDivergenceLoss, ŷ, y)
-    cross_entropy = unsafe_apply_loss(loss.celoss, ŷ, y)
+    cross_entropy, ỹ = cross_entropy_and_target(loss.celoss, ŷ, y)
     # Intentional broadcasting for Zygote type stability
-    entropy = loss.agg(sum(xlogx.(y); loss.dims))
+    entropy = loss.agg(sum(xlogx.(ỹ); loss.dims))
     return entropy + cross_entropy
 end
 
