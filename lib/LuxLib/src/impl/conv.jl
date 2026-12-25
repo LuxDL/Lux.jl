@@ -239,6 +239,7 @@ function CRC.rrule(
         old_threads = maybe_reduce_BLAS_threads(weight)
         Δ = NNlib.colmajor(recursive_unthunk(Δ))
         _, _, ∂y, ∂b = ∇bias_activation(Δ)
+        ∂y = recursive_unthunk(∂y)
         ∂w, ∂x, _ = ∇conv_bias(∂y, ∂b, weight, x, bias, cdims)
         reset_BLAS_threads(old_threads)
         return ∂∅, ∂∅, ∂∅, 𝒫w(∂w), 𝒫x(∂x), 𝒫b(∂b), ∂∅

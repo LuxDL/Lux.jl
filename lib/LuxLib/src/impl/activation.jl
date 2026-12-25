@@ -57,7 +57,7 @@ function CRC.rrule(
 
     res, ∇activation_from_ad = CRC.rrule_via_ad(cfg, activation, opmode, σ, x)
     ∇activation_fallback = @closure Δ -> begin
-        ∂x = CRC.@thunk ∇activation_from_ad(Δ)[4]
+        ∂x = CRC.@thunk recursive_unthunk(∇activation_from_ad(Δ)[4])
         return ∂∅, ∂∅, ∂∅, ∂∅, ∂x
     end
     return res, ∇activation_fallback
