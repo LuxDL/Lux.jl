@@ -153,6 +153,8 @@ end
             norm_x = x .* inv_rms
             norm_x_affine = norm_x .* ps.scale
             @test y ≈ norm_x_affine
+
+            @test_gradients(sumabs2first, l, x, ps, st; atol=1.0f-3, rtol=1.0f-3)
         end
 
         @testset "non-affine" begin
@@ -168,6 +170,8 @@ end
             inv_rms = inv.(sqrt.(mean(abs2, x; dims=1)))
             norm_x = x .* inv_rms
             @test y ≈ norm_x
+
+            @test_gradients(sumabs2first, l, x, ps, st; atol=1.0f-3, rtol=1.0f-3)
         end
 
         @testset "different normalized_shape" begin
@@ -185,6 +189,19 @@ end
             inv_rms = inv.(sqrt.(mean(abs2, x; dims=1:2)))
             norm_x = (x .* inv_rms) .* ps.scale
             @test y ≈ norm_x
+
+            @test_gradients(sumabs2first, l, x, ps, st; atol=1.0f-3, rtol=1.0f-3)
+        end
+
+        @testset "mixed precision" begin
+            # A Float32 scale with a Float16 input promotes, as before
+            l = RMSNorm((4,))
+            ps, st = dev(Lux.setup(rng, l))
+            x = aType(randn(rng, Float16, 4, 5))
+            y, st = l(x, ps, st)
+            @test eltype(y) == Float32
+            inv_rms = inv.(sqrt.(mean(abs2, x; dims=1)))
+            @test y ≈ (x .* inv_rms) .* ps.scale atol = 1.0f-2 rtol = 1.0f-2
         end
     end
 end
