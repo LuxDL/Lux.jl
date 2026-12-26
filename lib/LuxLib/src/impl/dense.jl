@@ -84,8 +84,8 @@ function CRC.rrule(
         y = fused_dense(opmode, act, weight, x, b)
         ∇fused_dense_no_intermediate = @closure Δ -> begin
             ∂y = ∇activation(recursive_unthunk(Δ), y, act, NotaNumber())
-            ∂w, ∂x, ∂b = ∇matmul_bias(∂y, weight, x, b)
-            return ∂∅, ∂∅, ∂∅, 𝒫weight(∂w), 𝒫x(∂x), 𝒫b(∂b)
+            ∂w, ∂x, ∂b = ∇matmul_bias_lazy(∂y, weight, x, b, 𝒫weight, 𝒫x, 𝒫b)
+            return ∂∅, ∂∅, ∂∅, ∂w, ∂x, ∂b
         end
         return y, ∇fused_dense_no_intermediate
     end
@@ -95,8 +95,8 @@ function CRC.rrule(
         z = activation(opmode, act, y)
         ∇fused_dense_cached = @closure Δ -> begin
             ∂y = ∇activation(recursive_unthunk(Δ), z, act, y)
-            ∂w, ∂x, ∂b = ∇matmul_bias(∂y, weight, x, b)
-            return ∂∅, ∂∅, ∂∅, 𝒫weight(∂w), 𝒫x(∂x), 𝒫b(∂b)
+            ∂w, ∂x, ∂b = ∇matmul_bias_lazy(∂y, weight, x, b, 𝒫weight, 𝒫x, 𝒫b)
+            return ∂∅, ∂∅, ∂∅, ∂w, ∂x, ∂b
         end
         return z, ∇fused_dense_cached
     end
@@ -106,8 +106,8 @@ function CRC.rrule(
     z, ∇bias_activation = CRC.rrule_via_ad(cfg, bias_activation, act, y, b)
     ∇fused_dense_fallback = @closure Δ -> begin
         _, _, ∂y, ∂b = ∇bias_activation(Δ)
-        ∂w, ∂x, _ = ∇matmul_bias(∂y, ∂b, weight, x, b)
-        return ∂∅, ∂∅, ∂∅, 𝒫weight(∂w), 𝒫x(∂x), 𝒫b(∂b)
+        ∂w, ∂x, _ = ∇matmul_bias_lazy(∂y, ∂b, weight, x, b, 𝒫weight, 𝒫x, 𝒫b)
+        return ∂∅, ∂∅, ∂∅, ∂w, ∂x, 𝒫b(∂b)
     end
     return z, ∇fused_dense_fallback
 end
@@ -126,8 +126,8 @@ function CRC.rrule(
 
     ∇fused_dense = @closure Δ -> begin
         ∂y = ∇activation(recursive_unthunk(Δ), z, NNlib.gelu, y)
-        ∂w, ∂x, ∂b = ∇matmul_bias(∂y, weight, x, b)
-        return ∂∅, ∂∅, ∂∅, 𝒫weight(∂w), 𝒫x(∂x), 𝒫b(∂b)
+        ∂w, ∂x, ∂b = ∇matmul_bias_lazy(∂y, weight, x, b, 𝒫weight, 𝒫x, 𝒫b)
+        return ∂∅, ∂∅, ∂∅, ∂w, ∂x, ∂b
     end
 
     return z, ∇fused_dense
@@ -287,5 +287,13 @@ end
 
 # COV_EXCL_STOP
 
-∇matmul_bias(∂y, weight, x, bias) = ∇matmul_bias(∂y, ∇bias_add(bias, ∂y), weight, x, bias)
-∇matmul_bias(∂y, ∂b, weight, x, _) = matmul(∂y, x'), matmul(weight', ∂y), ∂b
+# The weight and bias cotangents are thunks: when the weight isn't being differentiated
+# (e.g. a frozen layer whose parameters live in the state), the AD never asks for them and
+# the `∂y * xᵀ` product is skipped.
+function ∇matmul_bias_lazy(∂y, weight, x, bias, 𝒫weight, 𝒫x, 𝒫b)
+    ∂b = CRC.@thunk 𝒫b(∇bias_add(bias, ∂y))
+    return ∇matmul_bias_lazy(∂y, ∂b, weight, x, bias, 𝒫weight, 𝒫x, 𝒫b)
+end
+function ∇matmul_bias_lazy(∂y, ∂b, weight, x, _, 𝒫weight, 𝒫x, _)
+    return CRC.@thunk(𝒫weight(matmul(∂y, x'))), 𝒫x(matmul(weight', ∂y)), ∂b
+end
