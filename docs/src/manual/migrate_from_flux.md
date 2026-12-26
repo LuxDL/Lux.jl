@@ -36,7 +36,7 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
-See [Building a Flux model](@extref Flux Building-a-Flux-model) and
+See [Building a Flux model](@extref Flux 2.-Build-a-Model-to-Make-Predictions) and
 [Automatic Differentiation in Flux](@extref Flux Automatic-Differentiation-in-Flux) for
 details on the Flux side (including [`Zygote.gradient`](@extref)).
 
