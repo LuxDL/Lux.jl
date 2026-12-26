@@ -1,0 +1,31 @@
+[deps]
+ConcreteStructs = "2569d6c7-a4a2-43d3-a901-331e8e4be471"
+Enzyme = "7da242da-08ed-463a-9acd-ee780be4f1d9"
+ImageCore = "a09fc81d-aa75-5fe9-8630-4744c3626534"
+ImageIO = "82e4d734-157c-48bb-816b-45c225c6df19"
+ImageShow = "4e3cecfd-b093-5904-9786-8bbb286a6a31"
+Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
+MLDatasets = "eb30cadb-4394-5ae3-aed4-317e484a6458"
+MLUtils = "f1d291b0-491e-4a28-83b9-f70985020b54"
+Optimisers = "3bd65402-5787-11e9-1adc-39752487f4e2"
+Printf = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Reactant = "3c362404-f566-11ee-1572-e11a4b42c853"
+
+[sources]
+Lux = {path = "../.."}
+
+[compat]
+ConcreteStructs = "0.2"
+Enzyme = "0.13"
+ImageCore = "0.10"
+ImageIO = "0.6"
+ImageShow = "0.3"
+Lux = "1.31"
+MLDatasets = "0.7"
+MLUtils = "0.4"
+Optimisers = "0.4"
+Printf = "1.10"
+Random = "1.10"
+Reactant = "0.2.306"
+julia = "1.10"
