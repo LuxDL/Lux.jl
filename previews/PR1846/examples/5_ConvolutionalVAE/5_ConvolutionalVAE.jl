@@ -2,14 +2,11 @@ using Lux,
     Reactant,
     MLDatasets,
     Random,
-    Statistics,
     Enzyme,
     MLUtils,
-    DataAugmentation,
     ConcreteStructs,
-    OneHotArrays,
     ImageShow,
-    Images,
+    ImageCore,
     Printf,
     Optimisers
 
@@ -128,29 +125,20 @@ function decode(cvae::CVAE, z, ps, st)
 end
 nothing #hide
 
-@concrete struct TensorDataset
-    dataset
-    transform
-    total_samples::Int
-end
-
-Base.length(ds::TensorDataset) = ds.total_samples
-
-function Base.getindex(ds::TensorDataset, idxs::Union{Vector{<:Integer},AbstractRange})
-    img = Image.(eachslice(convert2image(ds.dataset, idxs); dims=3))
-    return stack(parent ∘ itemdata ∘ Base.Fix1(apply, ds.transform), img)
-end
-
 function loadmnist(batchsize, image_size::Dims{2})
-    # Load MNIST: Only 1500 for demonstration purposes on CI
+    # Load MNIST: Only 5000 for demonstration purposes on CI
+    @assert image_size[1] >= 28 && image_size[2] >= 28
     train_dataset = MNIST(; split=:train)
     N = parse(Bool, get(ENV, "CI", "false")) ? 5000 : length(train_dataset)
 
-    train_transform = ScaleKeepAspect(image_size) |> ImageToTensor()
-    trainset = TensorDataset(train_dataset, train_transform, N)
-    trainloader = DataLoader(trainset; batchsize, shuffle=true, partial=false)
+    images = zeros(Float32, image_size[1], image_size[2], 1, N)
+    pad_x = (image_size[1] - 28) ÷ 2
+    pad_y = (image_size[2] - 28) ÷ 2
+    images[(pad_x + 1):(pad_x + 28), (pad_y + 1):(pad_y + 28), 1, :] .= @view train_dataset.features[
+        :, :, 1:N
+    ]
 
-    return trainloader
+    return DataLoader(images; batchsize, shuffle=true, partial=false)
 end
 nothing #hide
 
@@ -223,7 +211,7 @@ end
 
 function main(;
     batchsize=128,
-    image_size=(64, 64),
+    image_size=(32, 32),
     num_latent_dims=8,
     max_num_filters=64,
     seed=0,

@@ -18,28 +18,6 @@ Consider [Neural ODEs](https://implicit-layers-tutorial.org/neural_odes/). In th
 
 ### Time-Dependent Chain Implementation {#Time-Dependent-Chain-Implementation}
 
-```julia
-using Lux, Random
-
-struct TDChain{L <: NamedTuple} <: Lux.AbstractLuxWrapperLayer{:layers}
-    layers::L
-end
-
-function (l::TDChain)((x, t)::Tuple, ps, st::NamedTuple)
-    # Concatenate along the 2nd last dimension
-    sz = ntuple(i -> i == ndims(x) - 1 ? 1 : size(x, i), ndims(x))
-    t_ = ones(eltype(x), sz) .* t  # Needs to be modified for GPU
-    for name in keys(l.layers)
-        x, st_ = Lux.apply(getfield(l.layers, name), cat(x, t_; dims=ndims(x) - 1),
-                           getfield(ps, name), getfield(st, name))
-        st = merge(st, NamedTuple{(name,)}((st_,)))
-    end
-    return x, st
-end
-
-model = Chain(Dense(3, 4), TDChain((; d1=Dense(5, 4), d2=Dense(5, 4))), Dense(4, 1))
-```
-
 ```ansi
 Chain(
     layer_1 = Dense(3 => 4),                      [90m# 16 parameters[39m
@@ -52,18 +30,6 @@ Chain(
 ```
 
 ### Running the TDChain {#Running-the-TDChain}
-
-```julia
-rng = MersenneTwister(0)
-ps, st = Lux.setup(rng, model)
-x = randn(rng, Float32, 3, 2)
-
-try
-    model(x, ps, st)
-catch e
-    Base.showerror(stdout, e)
-end
-```
 
 ```ansi
 MethodError: no method matching apply(::@NamedTuple{d1::Dense{typeof(identity), Int64, Int64, Nothing, Nothing, Static.True}, d2::Dense{typeof(identity), Int64, Int64, Nothing, Nothing, Static.True}}, ::Matrix{Float32}, ::@NamedTuple{d1::@NamedTuple{weight::Matrix{Float32}, bias::Vector{Float32}}, d2::@NamedTuple{weight::Matrix{Float32}, bias::Vector{Float32}}}, ::@NamedTuple{d1::@NamedTuple{}, d2::@NamedTuple{}})
@@ -82,34 +48,9 @@ The function `apply` exists, but no method is defined for this combination of ar
 
 * Create a Custom Layer storing the time.
 
-  ```julia
-  struct ArrayAndTime{A <: AbstractArray, T <: Real}
-      array::A
-      time::T
-  end
-  ```
-
 * Define the dispatch on `Lux.apply(::AbstractLuxLayer, x::ArrayAndTime, ps, st::NamedTuple)`.
 
-  ```julia
-  function Lux.apply(layer::Lux.AbstractLuxLayer, x::ArrayAndTime, ps, st::NamedTuple)
-      y, st = layer(x.array, ps, st)
-      return ArrayAndTime(y, x.time), st
-  end
-
-  function Lux.apply(layer::TDChain, x::ArrayAndTime, ps, st::NamedTuple)
-      y, st = layer((x.array, x.time), ps, st)
-      return ArrayAndTime(y, x.time), st
-  end
-  ```
-
 * Run the model.
-
-  ```julia
-  xt = ArrayAndTime(x, 10.0f0)
-
-  model(xt, ps, st)[1]
-  ```
 
   ```ansi
   Main.ArrayAndTime{Matrix{Float32}, Float32}(Float32[4.887438 5.5271416], 10.0f0)
@@ -118,14 +59,6 @@ The function `apply` exists, but no method is defined for this combination of ar
 ### Using the Same Input for Non-TD Models {#Using-the-Same-Input-for-Non-TD-Models}
 
 Writing proper dispatch means we can simply replace the `TDChain` with a `Chain` (of course with dimension corrections) and the pipeline still works.
-
-```julia
-model = Chain(Dense(3, 4), Chain((; d1=Dense(4, 4), d2=Dense(4, 4))), Dense(4, 1))
-
-ps, st = Lux.setup(rng, model)
-
-model(xt, ps, st)[1]
-```
 
 ```ansi
 Main.ArrayAndTime{Matrix{Float32}, Float32}(Float32[0.40721768 1.2363781], 10.0f0)

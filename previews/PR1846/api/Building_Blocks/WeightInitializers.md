@@ -8,29 +8,24 @@ This package is a light dependency providing common weight initialization scheme
 
 ## Supported RNG Types {#Supported-RNG-Types-WeightInit}
 
-|            **RNG Type / Package** | **Returned Array Type** |                                                                                                                                                                **Unsupported Functions** |
-| ---------------------------------:| -----------------------:| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-|                       `Random.jl` |                 `Array` |                                                                                                                                                                                          |
-|                   `StableRNGs.jl` |                 `Array` |                                                                                                                                                                                          |
-|       `CUDA.cuRAND.library_rng()` |               `CuArray` |                                                                                                                                                                                          |
-|              `CUDA.default_rng()` |               `CuArray` |                                                                                                                                                                                          |
-|  `GPUArrays.default_rng(CuArray)` |               `CuArray` |                                                                                                                                                                                          |
-|            `AMDGPU.rocrand_rng()` |              `ROCArray` |                                                                                                                                                                                          |
-|          `AMDGPU.gpuarrays_rng()` |              `ROCArray` |                                                                                                                                                                                          |
-| `GPUArrays.default_rng(ROCArray)` |              `ROCArray` |                                                                                                                                                                                          |
-|           `Metal.gpuarrays_rng()` |              `MtlArray` |                                                                                                    [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal) |
-| `GPUArrays.default_rng(MtlArray)` |              `MtlArray` |                                                                                                    [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal) |
-|          `oneAPI.gpuarrays_rng()` |              `oneArray` | [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal), [`truncated_normal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.truncated_normal) |
-| `GPUArrays.default_rng(oneArray)` |              `oneArray` | [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal), [`truncated_normal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.truncated_normal) |
+|                                                      **RNG Type / Package** | **Returned Array Type** |                                                                                                                                                                **Unsupported Functions** |
+| ---------------------------------------------------------------------------:| -----------------------:| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+|                                                                 `Random.jl` |                 `Array` |                                                                                                                                                                                          |
+|                                                             `StableRNGs.jl` |                 `Array` |                                                                                                                                                                                          |
+| [`CUDA.cuRAND.library_rng()`](https://cuda.juliagpu.org/stable/lib/curand/) |               `CuArray` |                                                                                                                                                                                          |
+|        [`CUDA.default_rng()`](https://cuda.juliagpu.org/stable/lib/curand/) |               `CuArray` |                                                                                                                                                                                          |
+|                                            `GPUArrays.default_rng(CuArray)` |               `CuArray` |                                                                                                                                                                                          |
+|                                                      `AMDGPU.rocrand_rng()` |              `ROCArray` |                                                                                                                                                                                          |
+|                                                    `AMDGPU.gpuarrays_rng()` |              `ROCArray` |                                                                                                                                                                                          |
+|                                           `GPUArrays.default_rng(ROCArray)` |              `ROCArray` |                                                                                                                                                                                          |
+|                                                     `Metal.gpuarrays_rng()` |              `MtlArray` |                                                                                                    [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal) |
+|                                           `GPUArrays.default_rng(MtlArray)` |              `MtlArray` |                                                                                                    [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal) |
+|                                                    `oneAPI.gpuarrays_rng()` |              `oneArray` | [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal), [`truncated_normal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.truncated_normal) |
+|                                           `GPUArrays.default_rng(oneArray)` |              `oneArray` | [`orthogonal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.orthogonal), [`truncated_normal`](/api/Building_Blocks/WeightInitializers#WeightInitializers.truncated_normal) |
 
 ## API Reference {#API-Reference}
 
 ### Main Functions {#Main-Functions}
-
-```julia
-glorot_normal([::AbstractRNG=Utils.default_rng()], [T=Float32], size...;
-    gain = 1) -> AbstractArray{T, length(size)}
-```
 
 Return an `AbstractArray{T}` of the given `size` containing random numbers drawn from a normal distribution with standard deviation `gain * sqrt(2 / (fan_in + fan_out))`. This method is described in \[1] and also known as Xavier initialization.
 
@@ -40,11 +35,6 @@ Return an `AbstractArray{T}` of the given `size` containing random numbers drawn
 
 source
 
-```julia
-glorot_uniform([::AbstractRNG=Utils.default_rng()], [T=Float32], size...;
-    gain = 1) -> AbstractArray{T, length(size)}
-```
-
 Return an `AbstractArray{T}` of the given `size` containing random numbers drawn from a uniform distribution on the interval $\[-x, x]$, where `x = gain * sqrt(6 / (fan_in + fan_out))`. This method is described in \[1] and also known as Xavier initialization.
 
 **References**
@@ -52,11 +42,6 @@ Return an `AbstractArray{T}` of the given `size` containing random numbers drawn
 \[1] Glorot, Xavier, and Yoshua Bengio. "Understanding the difficulty of training deep feedforward neural networks." *Proceedings of the thirteenth international conference on artificial intelligence and statistics*. 2010.
 
 source
-
-```julia
-identity_init([::AbstractRNG=Utils.default_rng()], [T=Float32], size...; gain::Number=1,
-    shift::Union{Integer, Tuple{Integer, Integer}}=0) -> AbstractArray{T}
-```
 
 Constructs an array that aims to provide an identity mapping when used as parameters in most layers of a neural network. The identity mapping is scaled by the `gain` parameter.
 
@@ -94,29 +79,7 @@ Constructs an array that aims to provide an identity mapping when used as parame
 
 **Examples**
 
-```julia
-julia> identity_init(Xoshiro(123), Float32, 5, 5)
-5×5 Matrix{Float32}:
- 1.0  0.0  0.0  0.0  0.0
- 0.0  1.0  0.0  0.0  0.0
- 0.0  0.0  1.0  0.0  0.0
- 0.0  0.0  0.0  1.0  0.0
- 0.0  0.0  0.0  0.0  1.0
-
-julia> identity_init(Xoshiro(123), Float32, 3, 3, 1, 1; gain=1.5)
-3×3×1×1 Array{Float32, 4}:
-[:, :, 1, 1] =
- 0.0  0.0  0.0
- 0.0  1.5  0.0
- 0.0  0.0  0.0
-```
-
 source
-
-```julia
-kaiming_normal([::AbstractRNG=Utils.default_rng()], [T=Float32], size...;
-    gain = √real(T)(2)) -> AbstractArray{T, length(size)}
-```
 
 Return an `AbstractArray{T}` of the given `size` containing random numbers taken from a normal distribution standard deviation `gain / sqrt(fan_in)`
 
@@ -126,11 +89,6 @@ Return an `AbstractArray{T}` of the given `size` containing random numbers taken
 
 source
 
-```julia
-kaiming_uniform([::AbstractRNG=Utils.default_rng()], [T=Float32], size...;
-    gain = √real(T)(2)) -> AbstractArray{T, length(size)}
-```
-
 Return an `AbstractArray{T}` of the given `size` containing random numbers drawn from a uniform distribution on the interval `[-x, x]`, where `x = gain * sqrt(3/fan_in)`.
 
 **References**
@@ -138,11 +96,6 @@ Return an `AbstractArray{T}` of the given `size` containing random numbers drawn
 \[1] He, Kaiming, et al. "Delving deep into rectifiers: Surpassing human-level performance on imagenet classification." *Proceedings of the IEEE international conference on computer vision*. 2015.
 
 source
-
-```julia
-sparse_init([::AbstractRNG=Utils.default_rng()], [T=Float32], dims::Integer...;
-    sparsity::Number, std::Number=0.01) -> AbstractArray{T}
-```
 
 Creates a sparsely initialized weight matrix with a specified proportion of zeroed elements, using random numbers drawn from a normal distribution for the non-zero elements. This method was introduced in \[1].
 
@@ -170,35 +123,15 @@ The sparsity parameter controls the proportion of the matrix that will be zeroed
 
 **Examples**
 
-```julia
-julia> y = sparse_init(Xoshiro(123), Float32, 5, 5; sparsity=0.3, std=0.01);
-
-julia> y isa Matrix{Float32}
-true
-
-julia> size(y) == (5, 5)
-true
-```
-
 **References**
 
 \[1] Martens, J, "Deep learning via Hessian-free optimization" Proceedings of the 27th International Conference on International Conference on Machine Learning. 2010.
 
 source
 
-```julia
-truncated_normal([::AbstractRNG=Utils.default_rng()], [T=Float32], size...; mean = 0,
-    std = 1, lo = -2, hi = 2) -> AbstractArray{T, length(size)}
-```
-
 Return an `AbstractArray{T}` of the given `size` where each element is drawn from a truncated normal distribution. The numbers are distributed like `filter(x -> lo ≤ x ≤ hi, mean .+ std .* randn(100))`.
 
 source
-
-```julia
-orthogonal([::AbstractRNG=Utils.default_rng()], [T=Float32], dims::Integer...;
-    gain = 1)  -> AbstractArray{T, length(dims)}
-```
 
 Return an `AbstractArray{T}` of the given dimensions (`dims`) which is a (semi) orthogonal matrix, as described in \[1].
 
@@ -230,217 +163,97 @@ Unlike the other functions these ones don't take a type argument.
 
 :::
 
-```julia
-zeros16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float16, length(size)}
-```
-
 Return an `AbstractArray{Float16}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-ones16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float16, length(size)}
-```
 
 Return an `AbstractArray{Float16}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-rand16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float16, length(size)}
-```
-
 Return an `AbstractArray{Float16}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randn16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float16, length(size)}
-```
 
 Return an `AbstractArray{Float16}` of the given `size` containing random numbers from a standard normal distribution.
 
 source
 
-```julia
-zeros32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float32, length(size)}
-```
-
 Return an `AbstractArray{Float32}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-ones32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float32, length(size)}
-```
 
 Return an `AbstractArray{Float32}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-rand32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float32, length(size)}
-```
-
 Return an `AbstractArray{Float32}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randn32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float32, length(size)}
-```
 
 Return an `AbstractArray{Float32}` of the given `size` containing random numbers from a standard normal distribution.
 
 source
 
-```julia
-zeros64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float64, length(size)}
-```
-
 Return an `AbstractArray{Float64}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-ones64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float64, length(size)}
-```
 
 Return an `AbstractArray{Float64}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-rand64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float64, length(size)}
-```
-
 Return an `AbstractArray{Float64}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randn64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{Float64, length(size)}
-```
 
 Return an `AbstractArray{Float64}` of the given `size` containing random numbers from a standard normal distribution.
 
 source
 
-```julia
-zerosC16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF16, length(size)}
-```
-
 Return an `AbstractArray{ComplexF16}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-onesC16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF16, length(size)}
-```
 
 Return an `AbstractArray{ComplexF16}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-randC16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF16, length(size)}
-```
-
 Return an `AbstractArray{ComplexF16}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randnC16([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF16, length(size)}
-```
 
 Return an `AbstractArray{ComplexF16}` of the given `size` containing random numbers from a standard normal distribution.
 
 source
 
-```julia
-zerosC32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF32, length(size)}
-```
-
 Return an `AbstractArray{ComplexF32}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-onesC32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF32, length(size)}
-```
 
 Return an `AbstractArray{ComplexF32}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-randC32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF32, length(size)}
-```
-
 Return an `AbstractArray{ComplexF32}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randnC32([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF32, length(size)}
-```
 
 Return an `AbstractArray{ComplexF32}` of the given `size` containing random numbers from a standard normal distribution.
 
 source
 
-```julia
-zerosC64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF64, length(size)}
-```
-
 Return an `AbstractArray{ComplexF64}` of the given `size` containing an AbstractArray of zeros.
 
 source
-
-```julia
-onesC64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF64, length(size)}
-```
 
 Return an `AbstractArray{ComplexF64}` of the given `size` containing an AbstractArray of ones.
 
 source
 
-```julia
-randC64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF64, length(size)}
-```
-
 Return an `AbstractArray{ComplexF64}` of the given `size` containing random numbers from a uniform distribution.
 
 source
-
-```julia
-randnC64([::AbstractRNG=Utils.default_rng()], size...;
-    kwargs...) -> AbstractArray{ComplexF64, length(size)}
-```
 
 Return an `AbstractArray{ComplexF64}` of the given `size` containing random numbers from a standard normal distribution.
 

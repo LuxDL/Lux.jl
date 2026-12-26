@@ -14,9 +14,7 @@ Implements utilities for testing **gradient correctness** and **dynamic dispatch
 
 ## Testing using JET.jl {#Testing-using-JET.jl}
 
-```julia
-@jet f(args...) call_broken=false opt_broken=false
-```
+Utilities for static analysis and dynamic dispatch testing with [`JET.jl`](https://aviatesk.github.io/JET.jl/stable/).
 
 Run JET tests on the function `f` with the arguments `args...`. If `JET.jl` fails to compile, then the macro will be a no-op.
 
@@ -32,40 +30,17 @@ All additional arguments will be forwarded to `JET.@test_call` and `JET.@test_op
 
 Instead of specifying `target_modules` with every call, you can set global target modules using [`jet_target_modules!`](/api/Testing_Functionality/LuxTestUtils#LuxTestUtils.jet_target_modules!).
 
-```julia
-using LuxTestUtils
-
-jet_target_modules!(["Lux", "LuxLib"]) # Expects Lux and LuxLib to be present in the module calling `@jet`
-```
-
 :::
 
 **Example**
 
-```julia
-julia> @jet sum([1, 2, 3]) target_modules=(Base, Core)
-Test Passed
-
-julia> @jet sum(1, 1) target_modules=(Base, Core) opt_broken=true call_broken=true
-Test Broken
-  Expression: #= REPL[21]:1 =# JET.@test_opt target_modules = (Base, Core) sum(1, 1)
-```
-
 source
-
-```julia
-jet_target_modules!(list::Vector{String}; force::Bool=false)
-```
 
 This sets `target_modules` for all JET tests when using [`@jet`](/api/Testing_Functionality/LuxTestUtils#LuxTestUtils.@jet).
 
 source
 
 ## Gradient Correctness {#Gradient-Correctness}
-
-```julia
-test_gradients(f, args...; skip_backends=[], broken_backends=[], kwargs...)
-```
 
 Test the gradients of `f` with respect to `args` using the specified backends. The ground truth gradients are computed using FiniteDiff.jl (unless specified otherwise) on CPU.
 
@@ -101,30 +76,13 @@ Test the gradients of `f` with respect to `args` using the specified backends. T
 
 **Example**
 
-```julia
-julia> f(x, y, z) = x .+ sum(abs2, y.t) + sum(y.x.z)
-
-julia> x = (; t=rand(10), x=(z=[2.0],))
-
-julia> test_gradients(f, 1.0, x, nothing)
-
-```
-
 source
-
-```julia
-@test_gradients(f, args...; kwargs...)
-```
 
 See the documentation of [`test_gradients`](/api/Testing_Functionality/LuxTestUtils#LuxTestUtils.test_gradients) for more details. This macro provides correct line information for the failing tests.
 
 source
 
 ## Extensions to `@test` {#Extensions-to-@test}
-
-```julia
-@test_softfail expr
-```
 
 Evaluate `expr` and record a test result. If `expr` throws an exception, the test result will be recorded as an error. If `expr` returns a value, and it is not a boolean, the test result will be recorded as an error.
 

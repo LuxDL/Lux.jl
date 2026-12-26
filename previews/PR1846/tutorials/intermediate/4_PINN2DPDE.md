@@ -10,22 +10,6 @@ This is a demonstration of Lux.jl. For serious use cases of PINNs, please refer 
 
 ## Package Imports {#Package-Imports}
 
-```julia
-using Lux,
-    Optimisers,
-    Random,
-    Printf,
-    Statistics,
-    MLUtils,
-    OnlineStats,
-    CairoMakie,
-    Reactant,
-    Enzyme
-
-const xdev = reactant_device(; force=true)
-const cdev = cpu_device()
-```
-
 ## Problem Definition {#Problem-Definition}
 
 Since Lux supports efficient nested AD upto 2nd order, we will rewrite the problem with first order derivatives, so that we can compute the gradients of the loss using 2nd order AD.
@@ -34,316 +18,88 @@ Since Lux supports efficient nested AD upto 2nd order, we will rewrite the probl
 
 All the networks take 3 input variables and output a scalar value. Here, we will define a wrapper over the 3 networks, so that we can train them using [`Training.TrainState`](/api/Lux/utilities#Lux.Training.TrainState).
 
-```julia
-struct PINN{M} <: AbstractLuxWrapperLayer{:model}
-    model::M
-end
-
-function PINN(; hidden_dims::Int=32)
-    return PINN(
-        Chain(
-            Dense(3 => hidden_dims, tanh),
-            Dense(hidden_dims => hidden_dims, tanh),
-            Dense(hidden_dims => hidden_dims, tanh),
-            Dense(hidden_dims => 1),
-        ),
-    )
-end
-```
-
 ## Define the Loss Functions {#Define-the-Loss-Functions}
 
 We will define a custom loss function to compute the loss using 2nd order AD. For that, first we'll need to define the derivatives of our model:
 
-```julia
-function ∂u_∂t(model::StatefulLuxLayer, xyt::AbstractArray)
-    return Enzyme.gradient(Enzyme.Reverse, sum ∘ model, xyt)[1][3, :]
-end
-
-function ∂u_∂x(model::StatefulLuxLayer, xyt::AbstractArray)
-    return Enzyme.gradient(Enzyme.Reverse, sum ∘ model, xyt)[1][1, :]
-end
-
-function ∂u_∂y(model::StatefulLuxLayer, xyt::AbstractArray)
-    return Enzyme.gradient(Enzyme.Reverse, sum ∘ model, xyt)[1][2, :]
-end
-
-function ∂²u_∂x²(model::StatefulLuxLayer, xyt::AbstractArray)
-    return Enzyme.gradient(Enzyme.Reverse, sum ∘ ∂u_∂x, Enzyme.Const(model), xyt)[2][1, :]
-end
-
-function ∂²u_∂y²(model::StatefulLuxLayer, xyt::AbstractArray)
-    return Enzyme.gradient(Enzyme.Reverse, sum ∘ ∂u_∂y, Enzyme.Const(model), xyt)[2][2, :]
-end
-```
-
 We will use the following loss function
 
-```julia
-function physics_informed_loss_function(model::StatefulLuxLayer, xyt::AbstractArray)
-    return mean(abs2, ∂u_∂t(model, xyt) .- ∂²u_∂x²(model, xyt) .- ∂²u_∂y²(model, xyt))
-end
-```
-
 Additionally, we need to compute the loss with respect to the boundary conditions.
-
-```julia
-function mse_loss_function(
-    model::StatefulLuxLayer, target::AbstractArray, xyt::AbstractArray
-)
-    return MSELoss()(model(xyt), target)
-end
-
-function loss_function(model, ps, st, (xyt, target_data, xyt_bc, target_bc))
-    smodel = StatefulLuxLayer(model, ps, st)
-    physics_loss = physics_informed_loss_function(smodel, xyt)
-    data_loss = mse_loss_function(smodel, target_data, xyt)
-    bc_loss = mse_loss_function(smodel, target_bc, xyt_bc)
-    loss = physics_loss + data_loss + bc_loss
-    return loss, smodel.st, (; physics_loss, data_loss, bc_loss)
-end
-```
 
 ## Generate the Data {#Generate-the-Data}
 
 We will generate some random data to train the model on. We will take data on a square spatial and temporal domain $x \in \[0, 2]$, $y \in \[0, 2]$, and $t \in \[0, 2]$. Typically, you want to be smarter about the sampling process, but for the sake of simplicity, we will skip that.
 
-```julia
-analytical_solution(x, y, t) = @. exp(x + y) * cos(x + y + 4t)
-analytical_solution(xyt) = analytical_solution(xyt[1, :], xyt[2, :], xyt[3, :])
-```
-
-```julia
-grid_len = 16
-
-grid = range(0.0f0, 2.0f0; length=grid_len)
-xyt = stack([[elem...] for elem in vec(collect(Iterators.product(grid, grid, grid)))])
-
-target_data = reshape(analytical_solution(xyt), 1, :)
-
-bc_len = 512
-
-x = collect(range(0.0f0, 2.0f0; length=bc_len))
-y = collect(range(0.0f0, 2.0f0; length=bc_len))
-t = collect(range(0.0f0, 2.0f0; length=bc_len))
-
-xyt_bc = hcat(
-    stack((x, y, zeros(Float32, bc_len)); dims=1),
-    stack((zeros(Float32, bc_len), y, t); dims=1),
-    stack((ones(Float32, bc_len) .* 2, y, t); dims=1),
-    stack((x, zeros(Float32, bc_len), t); dims=1),
-    stack((x, ones(Float32, bc_len) .* 2, t); dims=1),
-)
-target_bc = reshape(analytical_solution(xyt_bc), 1, :)
-
-min_target_bc, max_target_bc = extrema(target_bc)
-min_data, max_data = extrema(target_data)
-min_pde_val, max_pde_val = min(min_data, min_target_bc), max(max_data, max_target_bc)
-
-xyt = (xyt .- minimum(xyt)) ./ (maximum(xyt) .- minimum(xyt))
-xyt_bc = (xyt_bc .- minimum(xyt_bc)) ./ (maximum(xyt_bc) .- minimum(xyt_bc))
-target_bc = (target_bc .- min_pde_val) ./ (max_pde_val - min_pde_val)
-target_data = (target_data .- min_pde_val) ./ (max_pde_val - min_pde_val)
-```
-
 ## Training {#Training}
 
-```julia
-function train_model(
-    xyt,
-    target_data,
-    xyt_bc,
-    target_bc;
-    seed::Int=0,
-    maxiters::Int=50000,
-    hidden_dims::Int=128,
-)
-    rng = Random.default_rng()
-    Random.seed!(rng, seed)
-
-    pinn = PINN(; hidden_dims)
-    ps, st = Lux.setup(rng, pinn) |> xdev
-
-    bc_dataloader =
-        DataLoader((xyt_bc, target_bc); batchsize=128, shuffle=true, partial=false) |> xdev
-    pde_dataloader =
-        DataLoader((xyt, target_data); batchsize=128, shuffle=true, partial=false) |> xdev
-
-    train_state = Training.TrainState(pinn, ps, st, Adam(0.005f0))
-
-    lr = i -> i < 5000 ? 0.005f0 : (i < 10000 ? 0.0005f0 : 0.00005f0)
-
-    total_loss_tracker, physics_loss_tracker, data_loss_tracker, bc_loss_tracker = ntuple(
-        _ -> OnlineStats.CircBuff(Float32, 32; rev=true), 4
-    )
-
-    iter = 1
-    for ((xyt_batch, target_data_batch), (xyt_bc_batch, target_bc_batch)) in
-        zip(Iterators.cycle(pde_dataloader), Iterators.cycle(bc_dataloader))
-        Optimisers.adjust!(train_state, lr(iter))
-
-        _, loss, stats, train_state = Training.single_train_step!(
-            AutoEnzyme(),
-            loss_function,
-            (xyt_batch, target_data_batch, xyt_bc_batch, target_bc_batch),
-            train_state;
-            return_gradients=Val(false),
-        )
-
-        fit!(total_loss_tracker, Float32(loss))
-        fit!(physics_loss_tracker, Float32(stats.physics_loss))
-        fit!(data_loss_tracker, Float32(stats.data_loss))
-        fit!(bc_loss_tracker, Float32(stats.bc_loss))
-
-        mean_loss = mean(OnlineStats.value(total_loss_tracker))
-        mean_physics_loss = mean(OnlineStats.value(physics_loss_tracker))
-        mean_data_loss = mean(OnlineStats.value(data_loss_tracker))
-        mean_bc_loss = mean(OnlineStats.value(bc_loss_tracker))
-
-        isnan(loss) && throw(ArgumentError("NaN Loss Detected"))
-
-        if iter % 1000 == 1 || iter == maxiters
-            @printf(
-                "Iteration: [%6d/%6d] \t Loss: %.9f (%.9f) \t Physics Loss: %.9f \
-                 (%.9f) \t Data Loss: %.9f (%.9f) \t BC \
-                 Loss: %.9f (%.9f)\n",
-                iter,
-                maxiters,
-                loss,
-                mean_loss,
-                stats.physics_loss,
-                mean_physics_loss,
-                stats.data_loss,
-                mean_data_loss,
-                stats.bc_loss,
-                mean_bc_loss
-            )
-        end
-
-        iter += 1
-        iter ≥ maxiters && break
-    end
-
-    return StatefulLuxLayer(pinn, cdev(train_state.parameters), cdev(train_state.states))
-end
-
-trained_model = train_model(xyt, target_data, xyt_bc, target_bc)
 ```
-
-```
-Iteration: [     1/ 50000] 	 Loss: 20.523933411 (20.523933411) 	 Physics Loss: 16.931318283 (16.931318283) 	 Data Loss: 2.007483006 (2.007483006) 	 BC Loss: 1.585133195 (1.585133195)
-Iteration: [  1001/ 50000] 	 Loss: 0.017368630 (0.019241150) 	 Physics Loss: 0.000384361 (0.000523634) 	 Data Loss: 0.005318496 (0.007538575) 	 BC Loss: 0.011665773 (0.011178941)
-Iteration: [  2001/ 50000] 	 Loss: 0.015431651 (0.018665710) 	 Physics Loss: 0.001248566 (0.001662084) 	 Data Loss: 0.004322520 (0.006408240) 	 BC Loss: 0.009860564 (0.010595388)
-Iteration: [  3001/ 50000] 	 Loss: 0.015749747 (0.015216007) 	 Physics Loss: 0.000569922 (0.001279062) 	 Data Loss: 0.004014886 (0.004232429) 	 BC Loss: 0.011164939 (0.009704515)
-Iteration: [  4001/ 50000] 	 Loss: 0.009721044 (0.008719840) 	 Physics Loss: 0.002388357 (0.003385662) 	 Data Loss: 0.003175572 (0.002104991) 	 BC Loss: 0.004157114 (0.003229188)
-Iteration: [  5001/ 50000] 	 Loss: 0.006757717 (0.007407871) 	 Physics Loss: 0.002375914 (0.003384324) 	 Data Loss: 0.002151557 (0.001632576) 	 BC Loss: 0.002230246 (0.002390969)
-Iteration: [  6001/ 50000] 	 Loss: 0.001092593 (0.001356918) 	 Physics Loss: 0.000297981 (0.000328636) 	 Data Loss: 0.000584401 (0.000765949) 	 BC Loss: 0.000210212 (0.000262334)
-Iteration: [  7001/ 50000] 	 Loss: 0.001391995 (0.000973599) 	 Physics Loss: 0.000266460 (0.000310934) 	 Data Loss: 0.001007391 (0.000518549) 	 BC Loss: 0.000118144 (0.000144116)
-Iteration: [  8001/ 50000] 	 Loss: 0.000864801 (0.000893241) 	 Physics Loss: 0.000455246 (0.000375047) 	 Data Loss: 0.000318668 (0.000415710) 	 BC Loss: 0.000090887 (0.000102484)
-Iteration: [  9001/ 50000] 	 Loss: 0.002029578 (0.002988601) 	 Physics Loss: 0.001025635 (0.002112256) 	 Data Loss: 0.000749859 (0.000513153) 	 BC Loss: 0.000254083 (0.000363192)
-Iteration: [ 10001/ 50000] 	 Loss: 0.000606705 (0.000700462) 	 Physics Loss: 0.000213503 (0.000329162) 	 Data Loss: 0.000294203 (0.000307215) 	 BC Loss: 0.000098998 (0.000064085)
-Iteration: [ 11001/ 50000] 	 Loss: 0.000366659 (0.000378968) 	 Physics Loss: 0.000138599 (0.000067893) 	 Data Loss: 0.000184541 (0.000273617) 	 BC Loss: 0.000043518 (0.000037459)
-Iteration: [ 12001/ 50000] 	 Loss: 0.000263182 (0.000353990) 	 Physics Loss: 0.000048748 (0.000066280) 	 Data Loss: 0.000171280 (0.000250976) 	 BC Loss: 0.000043154 (0.000036734)
-Iteration: [ 13001/ 50000] 	 Loss: 0.000308139 (0.000327301) 	 Physics Loss: 0.000063397 (0.000066381) 	 Data Loss: 0.000208884 (0.000227942) 	 BC Loss: 0.000035859 (0.000032979)
-Iteration: [ 14001/ 50000] 	 Loss: 0.000383965 (0.000333207) 	 Physics Loss: 0.000068670 (0.000068110) 	 Data Loss: 0.000283375 (0.000236465) 	 BC Loss: 0.000031920 (0.000028633)
-Iteration: [ 15001/ 50000] 	 Loss: 0.000238627 (0.000289024) 	 Physics Loss: 0.000043933 (0.000057306) 	 Data Loss: 0.000162911 (0.000200758) 	 BC Loss: 0.000031783 (0.000030959)
-Iteration: [ 16001/ 50000] 	 Loss: 0.000220579 (0.000291252) 	 Physics Loss: 0.000047240 (0.000060969) 	 Data Loss: 0.000142773 (0.000201675) 	 BC Loss: 0.000030566 (0.000028608)
-Iteration: [ 17001/ 50000] 	 Loss: 0.000424045 (0.000299802) 	 Physics Loss: 0.000094147 (0.000068041) 	 Data Loss: 0.000306943 (0.000203182) 	 BC Loss: 0.000022955 (0.000028578)
-Iteration: [ 18001/ 50000] 	 Loss: 0.000213268 (0.000282862) 	 Physics Loss: 0.000041610 (0.000060157) 	 Data Loss: 0.000142541 (0.000195869) 	 BC Loss: 0.000029117 (0.000026836)
-Iteration: [ 19001/ 50000] 	 Loss: 0.000216196 (0.000271350) 	 Physics Loss: 0.000061876 (0.000049561) 	 Data Loss: 0.000134699 (0.000197611) 	 BC Loss: 0.000019621 (0.000024178)
-Iteration: [ 20001/ 50000] 	 Loss: 0.000293526 (0.000254105) 	 Physics Loss: 0.000038409 (0.000049744) 	 Data Loss: 0.000235016 (0.000181028) 	 BC Loss: 0.000020101 (0.000023333)
-Iteration: [ 21001/ 50000] 	 Loss: 0.000303403 (0.000240493) 	 Physics Loss: 0.000058332 (0.000047394) 	 Data Loss: 0.000224041 (0.000170352) 	 BC Loss: 0.000021029 (0.000022747)
-Iteration: [ 22001/ 50000] 	 Loss: 0.000167927 (0.000238713) 	 Physics Loss: 0.000032361 (0.000048484) 	 Data Loss: 0.000109742 (0.000167914) 	 BC Loss: 0.000025824 (0.000022316)
-Iteration: [ 23001/ 50000] 	 Loss: 0.000228312 (0.000254367) 	 Physics Loss: 0.000036888 (0.000055099) 	 Data Loss: 0.000168826 (0.000177017) 	 BC Loss: 0.000022598 (0.000022251)
-Iteration: [ 24001/ 50000] 	 Loss: 0.000297164 (0.000254442) 	 Physics Loss: 0.000058808 (0.000057595) 	 Data Loss: 0.000218741 (0.000171122) 	 BC Loss: 0.000019616 (0.000025725)
-Iteration: [ 25001/ 50000] 	 Loss: 0.000203542 (0.000227654) 	 Physics Loss: 0.000042980 (0.000038498) 	 Data Loss: 0.000141263 (0.000168537) 	 BC Loss: 0.000019298 (0.000020620)
-Iteration: [ 26001/ 50000] 	 Loss: 0.000221975 (0.000241762) 	 Physics Loss: 0.000047288 (0.000053857) 	 Data Loss: 0.000155904 (0.000164544) 	 BC Loss: 0.000018782 (0.000023362)
-Iteration: [ 27001/ 50000] 	 Loss: 0.000221044 (0.000227297) 	 Physics Loss: 0.000043223 (0.000041246) 	 Data Loss: 0.000153653 (0.000165061) 	 BC Loss: 0.000024168 (0.000020989)
-Iteration: [ 28001/ 50000] 	 Loss: 0.000206697 (0.000216978) 	 Physics Loss: 0.000036950 (0.000038347) 	 Data Loss: 0.000152914 (0.000158207) 	 BC Loss: 0.000016832 (0.000020425)
-Iteration: [ 29001/ 50000] 	 Loss: 0.000198937 (0.000227398) 	 Physics Loss: 0.000030450 (0.000048362) 	 Data Loss: 0.000139952 (0.000158875) 	 BC Loss: 0.000028535 (0.000020161)
-Iteration: [ 30001/ 50000] 	 Loss: 0.000196092 (0.000214346) 	 Physics Loss: 0.000021757 (0.000034069) 	 Data Loss: 0.000154593 (0.000160857) 	 BC Loss: 0.000019742 (0.000019420)
-Iteration: [ 31001/ 50000] 	 Loss: 0.000265356 (0.000219053) 	 Physics Loss: 0.000027731 (0.000040833) 	 Data Loss: 0.000217966 (0.000158773) 	 BC Loss: 0.000019659 (0.000019446)
-Iteration: [ 32001/ 50000] 	 Loss: 0.000204912 (0.000201352) 	 Physics Loss: 0.000035430 (0.000030013) 	 Data Loss: 0.000149537 (0.000152606) 	 BC Loss: 0.000019945 (0.000018734)
-Iteration: [ 33001/ 50000] 	 Loss: 0.000175845 (0.000196797) 	 Physics Loss: 0.000023642 (0.000029965) 	 Data Loss: 0.000132320 (0.000147994) 	 BC Loss: 0.000019883 (0.000018839)
-Iteration: [ 34001/ 50000] 	 Loss: 0.000193787 (0.000198346) 	 Physics Loss: 0.000030744 (0.000033351) 	 Data Loss: 0.000142107 (0.000145769) 	 BC Loss: 0.000020936 (0.000019226)
-Iteration: [ 35001/ 50000] 	 Loss: 0.000128827 (0.000203731) 	 Physics Loss: 0.000014563 (0.000038067) 	 Data Loss: 0.000094805 (0.000147789) 	 BC Loss: 0.000019459 (0.000017875)
-Iteration: [ 36001/ 50000] 	 Loss: 0.000172073 (0.000200649) 	 Physics Loss: 0.000033216 (0.000035199) 	 Data Loss: 0.000119202 (0.000147519) 	 BC Loss: 0.000019655 (0.000017931)
-Iteration: [ 37001/ 50000] 	 Loss: 0.000292938 (0.000190241) 	 Physics Loss: 0.000059189 (0.000026024) 	 Data Loss: 0.000216438 (0.000145679) 	 BC Loss: 0.000017311 (0.000018539)
-Iteration: [ 38001/ 50000] 	 Loss: 0.000240104 (0.000195396) 	 Physics Loss: 0.000023660 (0.000027009) 	 Data Loss: 0.000193874 (0.000152148) 	 BC Loss: 0.000022570 (0.000016239)
-Iteration: [ 39001/ 50000] 	 Loss: 0.000168815 (0.000193866) 	 Physics Loss: 0.000031025 (0.000029484) 	 Data Loss: 0.000122587 (0.000146424) 	 BC Loss: 0.000015203 (0.000017958)
-Iteration: [ 40001/ 50000] 	 Loss: 0.000169602 (0.000191625) 	 Physics Loss: 0.000022515 (0.000028350) 	 Data Loss: 0.000127267 (0.000145208) 	 BC Loss: 0.000019820 (0.000018067)
-Iteration: [ 41001/ 50000] 	 Loss: 0.000152231 (0.000187496) 	 Physics Loss: 0.000015423 (0.000023362) 	 Data Loss: 0.000120504 (0.000147267) 	 BC Loss: 0.000016305 (0.000016868)
-Iteration: [ 42001/ 50000] 	 Loss: 0.000184242 (0.000191716) 	 Physics Loss: 0.000033204 (0.000027409) 	 Data Loss: 0.000136543 (0.000146515) 	 BC Loss: 0.000014495 (0.000017792)
-Iteration: [ 43001/ 50000] 	 Loss: 0.000193355 (0.000195349) 	 Physics Loss: 0.000028922 (0.000028754) 	 Data Loss: 0.000151893 (0.000146339) 	 BC Loss: 0.000012539 (0.000020256)
-Iteration: [ 44001/ 50000] 	 Loss: 0.000173565 (0.000190991) 	 Physics Loss: 0.000015205 (0.000026691) 	 Data Loss: 0.000143164 (0.000143627) 	 BC Loss: 0.000015196 (0.000020673)
-Iteration: [ 45001/ 50000] 	 Loss: 0.000271715 (0.000211902) 	 Physics Loss: 0.000040143 (0.000037920) 	 Data Loss: 0.000205714 (0.000152970) 	 BC Loss: 0.000025858 (0.000021011)
-Iteration: [ 46001/ 50000] 	 Loss: 0.000203876 (0.000183473) 	 Physics Loss: 0.000029680 (0.000027353) 	 Data Loss: 0.000156417 (0.000139164) 	 BC Loss: 0.000017779 (0.000016956)
-Iteration: [ 47001/ 50000] 	 Loss: 0.000167380 (0.000183199) 	 Physics Loss: 0.000013768 (0.000026078) 	 Data Loss: 0.000137723 (0.000139940) 	 BC Loss: 0.000015889 (0.000017181)
-Iteration: [ 48001/ 50000] 	 Loss: 0.000187514 (0.000180317) 	 Physics Loss: 0.000027903 (0.000024574) 	 Data Loss: 0.000142597 (0.000138718) 	 BC Loss: 0.000017015 (0.000017025)
-Iteration: [ 49001/ 50000] 	 Loss: 0.000164184 (0.000193265) 	 Physics Loss: 0.000018983 (0.000033103) 	 Data Loss: 0.000124857 (0.000143166) 	 BC Loss: 0.000020345 (0.000016995)
+Iteration: [     1/ 50000] 	 Loss: 19.575366974 (19.575366974) 	 Physics Loss: 15.844472885 (15.844472885) 	 Data Loss: 2.297609568 (2.297609568) 	 BC Loss: 1.433284163 (1.433284163)
+Iteration: [  1001/ 50000] 	 Loss: 0.025148276 (0.019106077) 	 Physics Loss: 0.003428092 (0.000862863) 	 Data Loss: 0.009048490 (0.007053738) 	 BC Loss: 0.012671693 (0.011189474)
+Iteration: [  2001/ 50000] 	 Loss: 0.021117318 (0.017542740) 	 Physics Loss: 0.000905018 (0.001242500) 	 Data Loss: 0.008763543 (0.005630508) 	 BC Loss: 0.011448757 (0.010669732)
+Iteration: [  3001/ 50000] 	 Loss: 0.008555483 (0.010197170) 	 Physics Loss: 0.001972696 (0.001689511) 	 Data Loss: 0.002368481 (0.002719692) 	 BC Loss: 0.004214307 (0.005787966)
+Iteration: [  4001/ 50000] 	 Loss: 0.006072182 (0.005380661) 	 Physics Loss: 0.003486669 (0.002218245) 	 Data Loss: 0.000967413 (0.001407740) 	 BC Loss: 0.001618100 (0.001754677)
+Iteration: [  5001/ 50000] 	 Loss: 0.008616874 (0.007206521) 	 Physics Loss: 0.003514723 (0.002858887) 	 Data Loss: 0.002132422 (0.001567828) 	 BC Loss: 0.002969729 (0.002779806)
+Iteration: [  6001/ 50000] 	 Loss: 0.000957837 (0.001163225) 	 Physics Loss: 0.000243303 (0.000295285) 	 Data Loss: 0.000533937 (0.000659711) 	 BC Loss: 0.000180597 (0.000208230)
+Iteration: [  7001/ 50000] 	 Loss: 0.000703386 (0.000939127) 	 Physics Loss: 0.000262342 (0.000367633) 	 Data Loss: 0.000289743 (0.000464106) 	 BC Loss: 0.000151302 (0.000107388)
+Iteration: [  8001/ 50000] 	 Loss: 0.000405607 (0.000732700) 	 Physics Loss: 0.000133809 (0.000293588) 	 Data Loss: 0.000203801 (0.000351066) 	 BC Loss: 0.000067997 (0.000088047)
+Iteration: [  9001/ 50000] 	 Loss: 0.000474520 (0.000634458) 	 Physics Loss: 0.000249289 (0.000250849) 	 Data Loss: 0.000166131 (0.000314989) 	 BC Loss: 0.000059100 (0.000068619)
+Iteration: [ 10001/ 50000] 	 Loss: 0.000661251 (0.000737905) 	 Physics Loss: 0.000351033 (0.000383716) 	 Data Loss: 0.000236849 (0.000283683) 	 BC Loss: 0.000073369 (0.000070506)
+Iteration: [ 11001/ 50000] 	 Loss: 0.000390803 (0.000328851) 	 Physics Loss: 0.000055386 (0.000055381) 	 Data Loss: 0.000307521 (0.000240085) 	 BC Loss: 0.000027895 (0.000033384)
+Iteration: [ 12001/ 50000] 	 Loss: 0.000261743 (0.000334979) 	 Physics Loss: 0.000054526 (0.000060114) 	 Data Loss: 0.000167240 (0.000241700) 	 BC Loss: 0.000039977 (0.000033165)
+Iteration: [ 13001/ 50000] 	 Loss: 0.000237221 (0.000313533) 	 Physics Loss: 0.000039461 (0.000052515) 	 Data Loss: 0.000170957 (0.000228960) 	 BC Loss: 0.000026803 (0.000032058)
+Iteration: [ 14001/ 50000] 	 Loss: 0.000263457 (0.000322707) 	 Physics Loss: 0.000053779 (0.000057258) 	 Data Loss: 0.000179363 (0.000235663) 	 BC Loss: 0.000030315 (0.000029786)
+Iteration: [ 15001/ 50000] 	 Loss: 0.000227889 (0.000308592) 	 Physics Loss: 0.000043714 (0.000053417) 	 Data Loss: 0.000153047 (0.000226801) 	 BC Loss: 0.000031128 (0.000028373)
+Iteration: [ 16001/ 50000] 	 Loss: 0.000303633 (0.000283470) 	 Physics Loss: 0.000050324 (0.000049497) 	 Data Loss: 0.000225925 (0.000206323) 	 BC Loss: 0.000027384 (0.000027650)
+Iteration: [ 17001/ 50000] 	 Loss: 0.000362009 (0.000276655) 	 Physics Loss: 0.000059492 (0.000046903) 	 Data Loss: 0.000265454 (0.000203490) 	 BC Loss: 0.000037063 (0.000026261)
+Iteration: [ 18001/ 50000] 	 Loss: 0.000292608 (0.000278691) 	 Physics Loss: 0.000058429 (0.000055513) 	 Data Loss: 0.000214893 (0.000196133) 	 BC Loss: 0.000019286 (0.000027045)
+Iteration: [ 19001/ 50000] 	 Loss: 0.000293470 (0.000267471) 	 Physics Loss: 0.000053855 (0.000052934) 	 Data Loss: 0.000211188 (0.000187889) 	 BC Loss: 0.000028427 (0.000026648)
+Iteration: [ 20001/ 50000] 	 Loss: 0.000256466 (0.000260736) 	 Physics Loss: 0.000043838 (0.000048229) 	 Data Loss: 0.000192189 (0.000186312) 	 BC Loss: 0.000020439 (0.000026195)
+Iteration: [ 21001/ 50000] 	 Loss: 0.000338583 (0.000262330) 	 Physics Loss: 0.000067300 (0.000053255) 	 Data Loss: 0.000249706 (0.000184416) 	 BC Loss: 0.000021577 (0.000024659)
+Iteration: [ 22001/ 50000] 	 Loss: 0.000339037 (0.000269896) 	 Physics Loss: 0.000093070 (0.000061721) 	 Data Loss: 0.000220507 (0.000183919) 	 BC Loss: 0.000025460 (0.000024257)
+Iteration: [ 23001/ 50000] 	 Loss: 0.000232653 (0.000232917) 	 Physics Loss: 0.000024789 (0.000036530) 	 Data Loss: 0.000186917 (0.000172909) 	 BC Loss: 0.000020948 (0.000023479)
+Iteration: [ 24001/ 50000] 	 Loss: 0.000267876 (0.000229546) 	 Physics Loss: 0.000035674 (0.000035564) 	 Data Loss: 0.000206042 (0.000170932) 	 BC Loss: 0.000026160 (0.000023050)
+Iteration: [ 25001/ 50000] 	 Loss: 0.000280650 (0.000225378) 	 Physics Loss: 0.000050443 (0.000042577) 	 Data Loss: 0.000202174 (0.000160666) 	 BC Loss: 0.000028033 (0.000022135)
+Iteration: [ 26001/ 50000] 	 Loss: 0.000184614 (0.000233662) 	 Physics Loss: 0.000024796 (0.000039680) 	 Data Loss: 0.000140018 (0.000171871) 	 BC Loss: 0.000019800 (0.000022111)
+Iteration: [ 27001/ 50000] 	 Loss: 0.000205192 (0.000218997) 	 Physics Loss: 0.000037766 (0.000038122) 	 Data Loss: 0.000150366 (0.000159801) 	 BC Loss: 0.000017060 (0.000021074)
+Iteration: [ 28001/ 50000] 	 Loss: 0.000203026 (0.000218104) 	 Physics Loss: 0.000030134 (0.000034461) 	 Data Loss: 0.000156082 (0.000161949) 	 BC Loss: 0.000016810 (0.000021694)
+Iteration: [ 29001/ 50000] 	 Loss: 0.000243192 (0.000217361) 	 Physics Loss: 0.000039499 (0.000034379) 	 Data Loss: 0.000187389 (0.000162229) 	 BC Loss: 0.000016304 (0.000020752)
+Iteration: [ 30001/ 50000] 	 Loss: 0.000197665 (0.000199120) 	 Physics Loss: 0.000034120 (0.000027537) 	 Data Loss: 0.000148257 (0.000150468) 	 BC Loss: 0.000015288 (0.000021115)
+Iteration: [ 31001/ 50000] 	 Loss: 0.000176578 (0.000206602) 	 Physics Loss: 0.000030755 (0.000027054) 	 Data Loss: 0.000128774 (0.000159860) 	 BC Loss: 0.000017049 (0.000019688)
+Iteration: [ 32001/ 50000] 	 Loss: 0.000197445 (0.000210871) 	 Physics Loss: 0.000022141 (0.000032034) 	 Data Loss: 0.000155139 (0.000155882) 	 BC Loss: 0.000020166 (0.000022956)
+Iteration: [ 33001/ 50000] 	 Loss: 0.000238902 (0.000201804) 	 Physics Loss: 0.000035837 (0.000028541) 	 Data Loss: 0.000185083 (0.000153600) 	 BC Loss: 0.000017982 (0.000019664)
+Iteration: [ 34001/ 50000] 	 Loss: 0.000173185 (0.000209561) 	 Physics Loss: 0.000027357 (0.000034773) 	 Data Loss: 0.000131095 (0.000154581) 	 BC Loss: 0.000014732 (0.000020208)
+Iteration: [ 35001/ 50000] 	 Loss: 0.000186365 (0.000195387) 	 Physics Loss: 0.000022253 (0.000027022) 	 Data Loss: 0.000141791 (0.000145653) 	 BC Loss: 0.000022321 (0.000022713)
+Iteration: [ 36001/ 50000] 	 Loss: 0.000176144 (0.000215074) 	 Physics Loss: 0.000030963 (0.000043881) 	 Data Loss: 0.000127314 (0.000150593) 	 BC Loss: 0.000017866 (0.000020601)
+Iteration: [ 37001/ 50000] 	 Loss: 0.000199643 (0.000201535) 	 Physics Loss: 0.000026501 (0.000024166) 	 Data Loss: 0.000156282 (0.000156585) 	 BC Loss: 0.000016860 (0.000020784)
+Iteration: [ 38001/ 50000] 	 Loss: 0.000166938 (0.000201251) 	 Physics Loss: 0.000016581 (0.000029231) 	 Data Loss: 0.000134128 (0.000152279) 	 BC Loss: 0.000016228 (0.000019741)
+Iteration: [ 39001/ 50000] 	 Loss: 0.000201972 (0.000193635) 	 Physics Loss: 0.000033071 (0.000024761) 	 Data Loss: 0.000147885 (0.000149238) 	 BC Loss: 0.000021017 (0.000019635)
+Iteration: [ 40001/ 50000] 	 Loss: 0.000239721 (0.000207564) 	 Physics Loss: 0.000025076 (0.000039455) 	 Data Loss: 0.000197438 (0.000147420) 	 BC Loss: 0.000017207 (0.000020690)
+Iteration: [ 41001/ 50000] 	 Loss: 0.000234169 (0.000187532) 	 Physics Loss: 0.000039560 (0.000025350) 	 Data Loss: 0.000174748 (0.000143188) 	 BC Loss: 0.000019861 (0.000018995)
+Iteration: [ 42001/ 50000] 	 Loss: 0.000227852 (0.000198565) 	 Physics Loss: 0.000025449 (0.000033556) 	 Data Loss: 0.000182612 (0.000145292) 	 BC Loss: 0.000019791 (0.000019717)
+Iteration: [ 43001/ 50000] 	 Loss: 0.000194963 (0.000195270) 	 Physics Loss: 0.000021753 (0.000023661) 	 Data Loss: 0.000149994 (0.000151097) 	 BC Loss: 0.000023216 (0.000020512)
+Iteration: [ 44001/ 50000] 	 Loss: 0.000172744 (0.000185057) 	 Physics Loss: 0.000017986 (0.000025047) 	 Data Loss: 0.000136608 (0.000141385) 	 BC Loss: 0.000018149 (0.000018625)
+Iteration: [ 45001/ 50000] 	 Loss: 0.000159184 (0.000188592) 	 Physics Loss: 0.000041909 (0.000029548) 	 Data Loss: 0.000096519 (0.000139073) 	 BC Loss: 0.000020756 (0.000019971)
+Iteration: [ 46001/ 50000] 	 Loss: 0.000207590 (0.000212624) 	 Physics Loss: 0.000051468 (0.000044277) 	 Data Loss: 0.000137611 (0.000146817) 	 BC Loss: 0.000018511 (0.000021530)
+Iteration: [ 47001/ 50000] 	 Loss: 0.000175594 (0.000189197) 	 Physics Loss: 0.000038043 (0.000028039) 	 Data Loss: 0.000112131 (0.000141358) 	 BC Loss: 0.000025421 (0.000019800)
+Iteration: [ 48001/ 50000] 	 Loss: 0.000164427 (0.000198987) 	 Physics Loss: 0.000029136 (0.000036008) 	 Data Loss: 0.000117387 (0.000142856) 	 BC Loss: 0.000017904 (0.000020123)
+Iteration: [ 49001/ 50000] 	 Loss: 0.000178164 (0.000183742) 	 Physics Loss: 0.000014406 (0.000023895) 	 Data Loss: 0.000144714 (0.000140328) 	 BC Loss: 0.000019044 (0.000019518)
 
 ```
 
 ## Visualizing the Results {#Visualizing-the-Results}
 
-```julia
-ts, xs, ys = 0.0f0:0.05f0:2.0f0, 0.0f0:0.02f0:2.0f0, 0.0f0:0.02f0:2.0f0
-grid = stack([[elem...] for elem in vec(collect(Iterators.product(xs, ys, ts)))])
-
-u_real = reshape(analytical_solution(grid), length(xs), length(ys), length(ts))
-
-grid_normalized = (grid .- minimum(grid)) ./ (maximum(grid) .- minimum(grid))
-u_pred = reshape(trained_model(grid_normalized), length(xs), length(ys), length(ts))
-u_pred = u_pred .* (max_pde_val - min_pde_val) .+ min_pde_val
-
-begin
-    fig = Figure()
-    ax = CairoMakie.Axis(fig[1, 1]; xlabel="x", ylabel="y")
-    errs = [abs.(u_pred[:, :, i] .- u_real[:, :, i]) for i in 1:length(ts)]
-    Colorbar(fig[1, 2]; limits=extrema(stack(errs)))
-
-    CairoMakie.record(fig, "pinn_nested_ad.gif", 1:length(ts); framerate=10) do i
-        ax.title = "Abs. Predictor Error | Time: $(ts[i])"
-        err = errs[i]
-        contour!(ax, xs, ys, err; levels=10, linewidth=2)
-        heatmap!(ax, xs, ys, err)
-        return fig
-    end
-
-    fig
-end
-```
-
 ## Appendix {#Appendix}
 
-```julia
-using InteractiveUtils
-InteractiveUtils.versioninfo()
-
-if @isdefined(MLDataDevices)
-    if @isdefined(CUDA) && MLDataDevices.functional(CUDADevice)
-        println()
-        CUDA.versioninfo()
-    end
-
-    if @isdefined(AMDGPU) && MLDataDevices.functional(AMDGPUDevice)
-        println()
-        AMDGPU.versioninfo()
-    end
-end
-
 ```
-
-```
-Julia Version 1.12.7
-Commit 6d172b025e4 (2026-08-15 08:05 UTC)
+Julia Version 1.13.5
+Commit f7631d18750 (2026-12-10 07:42 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 7763 64-Core Processor
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-18.1.7 (ORCJIT, znver3)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:

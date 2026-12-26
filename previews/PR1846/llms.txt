@@ -101,8 +101,6 @@ Model with the elegance of Julia, and the performance of XLA.
 #### NN Primitives
 
 - [LuxLib {#LuxLib-API}](/api/NN_Primitives/LuxLib.md)
-- [NNlib {#NNlib-API}](/api/NN_Primitives/NNlib.md)
-- [Activation Functions {#NNlib-ActivationFunctions-API}](/api/NN_Primitives/ActivationFunctions.md)
 
 #### Building Blocks
 
