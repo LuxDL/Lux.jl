@@ -88,7 +88,6 @@ else
         "Project.toml" \
         ".buildkite/testing.yml" \
         "lib/LuxTestUtils/src/" \
-        "lib/LuxTestUtils/ext/" \
         "lib/LuxCore/src/" \
         "lib/LuxCore/ext/" \
         "lib/MLDataDevices/src/" \
@@ -114,7 +113,6 @@ else
         "lib/LuxLib/" \
         ".buildkite/testing_luxlib.yml" \
         "lib/LuxTestUtils/src/" \
-        "lib/LuxTestUtils/ext/" \
         "lib/LuxCore/src/" \
         "lib/LuxCore/ext/" \
         "lib/MLDataDevices/src/" \
