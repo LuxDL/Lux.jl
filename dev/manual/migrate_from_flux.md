@@ -38,7 +38,7 @@ gradient(model -> sum(model(x)), model)
 
 :::
 
-See [Building a Flux model](https://fluxml.ai/Flux.jl/stable/tutorials/linear_regression/#Building-a-Flux-model) and [Automatic Differentiation in Flux](https://fluxml.ai/Flux.jl/stable/reference/training/gradients/#Automatic-Differentiation-in-Flux) for details on the Flux side (including [`Zygote.gradient`](https://fluxml.ai/Zygote.jl/stable/#Zygote.gradient-Tuple%7BAny%2C%20Vararg%7BAny%7D%7D)).
+See [Building a Flux model](https://fluxml.ai/Flux.jl/stable/guide/models/overview/#2.-Build-a-Model-to-Make-Predictions) and [Automatic Differentiation in Flux](https://fluxml.ai/Flux.jl/stable/reference/training/gradients/#Automatic-Differentiation-in-Flux) for details on the Flux side (including [`Zygote.gradient`](https://fluxml.ai/Zygote.jl/stable/#Zygote.gradient-Tuple%7BAny%2C%20Vararg%7BAny%7D%7D)).
 
 ## Implementing Custom Layers {#Implementing-Custom-Layers}
 
