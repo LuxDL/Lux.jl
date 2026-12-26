@@ -21,6 +21,7 @@ using MLDataDevices:
     CPUDevice,
     AMDGPUDevice,
     CUDADevice,
+    MetalDevice,
     ReactantDevice,
     AbstractGPUDevice,
     AbstractDevice
