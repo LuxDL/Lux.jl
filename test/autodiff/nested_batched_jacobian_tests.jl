@@ -114,3 +114,42 @@ end
         @test ∂x2_rdiff ≈ ∂x_gt atol = 1.0e-3 rtol = 1.0e-3
     end
 end
+
+@testset "Nested AD: Batched Jacobian Divergence vs JVP (#1917)" begin
+    rng = StableRNG(12345)
+
+    @testset "$mode" for (mode, aType, dev, ongpu) in MODES
+        model = Chain(Dense(2 => 8, tanh), Dense(8 => 8, tanh), Dense(8 => 2))
+        ps, st = dev(Lux.setup(rng, model))
+        ps = dev(ComponentArray(cpu_device()(ps)))
+
+        for B in (1, 16)
+            x = aType(randn(rng, Float32, 2, B))
+            e₁ = aType(repeat(Float32[1, 0], 1, B))
+            e₂ = aType(repeat(Float32[0, 1], 1, B))
+
+            function loss_bjac(p, x_)
+                smodel = StatefulLuxLayer(model, p, st)
+                J = batched_jacobian(smodel, AutoForwardDiff(), x_)
+                return sum(J[1, 1, :] .+ J[2, 2, :])
+            end
+
+            function loss_jvp(p, x_)
+                smodel = StatefulLuxLayer(model, p, st)
+                ∂₁ = jacobian_vector_product(smodel, AutoForwardDiff(), x_, e₁)
+                ∂₂ = jacobian_vector_product(smodel, AutoForwardDiff(), x_, e₂)
+                return sum(∂₁[1, :] .+ ∂₂[2, :])
+            end
+
+            g_p_bjac, g_x_bjac = allow_unstable() do
+                Zygote.gradient(loss_bjac, ps, x)
+            end
+            g_p_jvp, g_x_jvp = allow_unstable() do
+                Zygote.gradient(loss_jvp, ps, x)
+            end
+
+            @test g_p_bjac ≈ g_p_jvp atol = 1.0e-3 rtol = 1.0e-3
+            @test g_x_bjac ≈ g_x_jvp atol = 1.0e-3 rtol = 1.0e-3
+        end
+    end
+end

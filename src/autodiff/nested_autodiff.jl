@@ -128,22 +128,56 @@ function CRC.rrule(
             Δ = Utils.recursive_unthunk(Δ)
             Δ = compactify_if_structured_matrix(res isa Tuple ? only(res) : res, Δ)
 
-            inner_grad_fn = @closure(i -> sum ∘ Base.Fix2(getindex, i:i) ∘ vec ∘ f)
-            map_fn = @closure i -> begin
-                Δᵢ = batched_row(Δ, i)
-                __f = let fn = inner_grad_fn(i)
-                    (x, y) -> grad_fn(fn, x, y)
-                end
-                return forwarddiff_jvp(__f, x, Δᵢ, y)
-            end
-
             # FIXME: threading on CUDA cause unexpected errors on the first run to CUDNN
             #        when doing a algorithm lookup
-            ∂x, ∂y = if get_device_type(x) <: CPUDevice
-                tasks = map(i -> Threads.@spawn(map_fn(i)), 1:numrows(Δ))
-                mapreduce(fetch, Lux.recursive_add!!, tasks)
+            ∂x, ∂y = if Δ isa AbstractArray{<:Any,3}
+                # For a 3D batched Jacobian of shape (M, N, B), samples along the batch
+                # dimension B are independent, so contracting all B samples together per
+                # output component m reduces the number of forward-over-reverse sweeps
+                # from M * B to M.
+                M, _, B = size(Δ)
+                batched_map_fn = let f = f,
+                    grad_fn = grad_fn,
+                    x = x,
+                    y = y,
+                    Δ = Δ,
+                    M = M,
+                    B = B
+
+                    m -> begin
+                        Δₘ = Δ[m, :, :]
+                        fn = let f = f, M = M, B = B, m = m
+                            (x′, y′) -> sum(reshape(f(x′, y′), M, B)[m:m, :])
+                        end
+                        __f = let grad_fn = grad_fn, fn = fn
+                            (x′, y′) -> grad_fn(fn, x′, y′)
+                        end
+                        return forwarddiff_jvp(__f, x, Δₘ, y)
+                    end
+                end
+
+                if get_device_type(x) <: CPUDevice
+                    tasks = map(m -> Threads.@spawn(batched_map_fn(m)), 1:M)
+                    mapreduce(fetch, Lux.recursive_add!!, tasks)
+                else
+                    mapreduce(batched_map_fn, Lux.recursive_add!!, 1:M)
+                end
             else
-                mapreduce(map_fn, Lux.recursive_add!!, 1:numrows(Δ))
+                inner_grad_fn = @closure(i -> sum ∘ Base.Fix2(getindex, i:i) ∘ vec ∘ f)
+                map_fn = @closure i -> begin
+                    Δᵢ = batched_row(Δ, i)
+                    __f = let fn = inner_grad_fn(i)
+                        (x, y) -> grad_fn(fn, x, y)
+                    end
+                    return forwarddiff_jvp(__f, x, Δᵢ, y)
+                end
+
+                if get_device_type(x) <: CPUDevice
+                    tasks = map(i -> Threads.@spawn(map_fn(i)), 1:numrows(Δ))
+                    mapreduce(fetch, Lux.recursive_add!!, tasks)
+                else
+                    mapreduce(map_fn, Lux.recursive_add!!, 1:numrows(Δ))
+                end
             end
 
             return NoTangent(), NoTangent(), NoTangent(), NoTangent(), ∂x, ∂y
