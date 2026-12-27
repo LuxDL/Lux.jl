@@ -120,8 +120,9 @@ the following properties for `y = f(x)`:
 !!! danger
 
     `f(x)` must not be inter-mixing the batch dimensions, else the result will be incorrect.
-    For example, if `f` contains operations like batch normalization, then the result will
-    be incorrect.
+    For example, if `f` contains operations like [`BatchNorm`](@ref), or
+    [`LayerNorm`](@ref) with its default `dims=Colon()` (pass explicit non-batch `dims`
+    such as `dims=1` instead), then the result will be incorrect.
 """
 function batched_jacobian end
 

@@ -528,12 +528,31 @@ where ``\gamma`` & ``\beta`` are trainable parameters if `affine=true`.
 ## Keyword Arguments
 
   - `epsilon`: a value added to the denominator for numerical stability.
-  - `dims`: Dimensions to normalize the array over.
-  - If `affine=true`, it also applies  a shift and a rescale to the input through to
+  - `dims`: Dimensions to normalize the array over. Defaults to `Colon()`, which normalizes
+    over the entire input array including the batch dimension. To normalize each sample
+    independently (preserving batch independence), pass the non-batch dimensions explicitly,
+    for example `dims=1` for 2D `(features, batch)` inputs or
+    `dims=Tuple(1:length(shape))` for `(shape..., batch)` inputs.
+  - If `affine=true`, it also applies a shift and a rescale to the input through
     learnable per-element bias and scale parameters.
 
       + `init_bias`: Controls how the `bias` is initialized
       + `init_scale`: Controls how the `scale` is initialized
+
+!!! warning "Batch Independence with Default `dims=Colon()`"
+
+    By default, `dims=Colon()` computes a single mean and standard deviation across all
+    elements of `x`, including the batch dimension. This mixes statistics across samples in
+    a batch and breaks batch independence required by APIs such as
+    [`batched_jacobian`](@ref) and batched directional JVPs.
+
+    For per-sample layer normalization (independent across the batch dimension), specify
+    `dims` explicitly over the non-batch dimensions—for example,
+    `LayerNorm((C,); dims=1)` for `(C, B)` inputs or
+    `LayerNorm((H, W, C); dims=(1, 2, 3))` for `(H, W, C, B)` inputs.
+
+See also [`BatchNorm`](@ref), [`GroupNorm`](@ref), [`InstanceNorm`](@ref),
+[`WeightNorm`](@ref)
 
 # Extended Help
 
