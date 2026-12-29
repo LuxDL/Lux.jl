@@ -148,7 +148,7 @@ end
                 Zygote.gradient(loss_jvp, ps, x)
             end
 
-            @test g_p_bjac ≈ g_p_jvp atol = 1.0e-3 rtol = 1.0e-3
+            @test check_approx(g_p_bjac, g_p_jvp; atol=1.0e-3, rtol=1.0e-3)
             @test g_x_bjac ≈ g_x_jvp atol = 1.0e-3 rtol = 1.0e-3
         end
     end

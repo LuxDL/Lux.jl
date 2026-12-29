@@ -136,25 +136,19 @@ function CRC.rrule(
                 # output component m reduces the number of forward-over-reverse sweeps
                 # from M * B to M.
                 M, _, B = size(Δ)
-                batched_map_fn = let f = f,
-                    grad_fn = grad_fn,
-                    x = x,
-                    y = y,
-                    Δ = Δ,
-                    M = M,
-                    B = B
-
-                    m -> begin
-                        Δₘ = Δ[m, :, :]
-                        fn = let f = f, M = M, B = B, m = m
-                            (x′, y′) -> sum(reshape(f(x′, y′), M, B)[m:m, :])
+                batched_map_fn =
+                    let f = f, grad_fn = grad_fn, x = x, y = y, Δ = Δ, M = M, B = B
+                        m -> begin
+                            Δₘ = Δ[m, :, :]
+                            fn = let f = f, M = M, B = B, m = m
+                                (x′, y′) -> sum(reshape(f(x′, y′), M, B)[m:m, :])
+                            end
+                            __f = let grad_fn = grad_fn, fn = fn
+                                (x′, y′) -> grad_fn(fn, x′, y′)
+                            end
+                            return forwarddiff_jvp(__f, x, Δₘ, y)
                         end
-                        __f = let grad_fn = grad_fn, fn = fn
-                            (x′, y′) -> grad_fn(fn, x′, y′)
-                        end
-                        return forwarddiff_jvp(__f, x, Δₘ, y)
                     end
-                end
 
                 if get_device_type(x) <: CPUDevice
                     tasks = map(m -> Threads.@spawn(batched_map_fn(m)), 1:M)
