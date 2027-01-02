@@ -23,21 +23,21 @@ Install [`Optimisers.jl`](https://fluxml.ai/Optimisers.jl/stable/), [`Enzyme.jl`
 :::
 
 ```ansi
-[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mPersistent compilation cache enabled. Using base directory: /home/runner/.julia/scratchspaces/3c362404-f566-11ee-1572-e11a4b42c853/xla_persistent_cache_0_0_463
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/0qWaO/src/PersistentCompileCache.jl:28[39m
+[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mPersistent compilation cache enabled. Using base directory: /home/runner/.julia/scratchspaces/3c362404-f566-11ee-1572-e11a4b42c853/xla_persistent_cache_0_0_475
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:28[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mKernel cache enabled: false
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/0qWaO/src/PersistentCompileCache.jl:33[39m
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:33[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mAutotune cache enabled: true
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/0qWaO/src/PersistentCompileCache.jl:38[39m
-[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mUsing libReactantExtra from /home/runner/.julia/artifacts/f8eef38dcc009328c4653eca59ab25e9015442da/lib/libReactantExtra.so
-[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/0qWaO/src/xla/XLA.jl:302[39m
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:38[39m
+[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mUsing libReactantExtra from /home/runner/.julia/artifacts/c6aef49fa2528afc773b61d8f0c6cc68b2a378c9/lib/libReactantExtra.so
+[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/YgZNp/src/xla/XLA.jl:302[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mREACTANT_XLA_RUNTIME:
 [34m[1m│ [22m[39m  REACTANT_XLA_RUNTIME = "PJRT"
-[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/0qWaO/src/xla/XLA.jl:341[39m
+[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/YgZNp/src/xla/XLA.jl:341[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mRegistering Backend cpu with Priority 100.
-[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/0qWaO/src/accelerators/Registration.jl:39[39m
+[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/YgZNp/src/accelerators/Registration.jl:39[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mRegistering Backend julia-cpu with Priority 50.
-[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/0qWaO/src/accelerators/Registration.jl:39[39m
+[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/YgZNp/src/accelerators/Registration.jl:39[39m
 ```
 
 We take randomness very seriously

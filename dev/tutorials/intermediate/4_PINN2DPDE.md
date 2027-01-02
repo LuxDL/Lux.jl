@@ -91,8 +91,8 @@ Iteration: [ 49001/ 50000] 	 Loss: 0.000182654 (0.000184530) 	 Physics Loss: 0.0
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
