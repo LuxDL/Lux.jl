@@ -44,7 +44,7 @@ function CRC.rrule(
     end
 
     res, ∇autodiff_jacobian = CRC.rrule_via_ad(
-        cfg, autodiff_jacobian, jac_fn, grad_fn, f, x, y
+        cfg, autodiff_batched_jacobian, jac_fn, grad_fn, f, x, y
     )
     ∇batched_jacobian = let ∇autodiff_jacobian = ∇autodiff_jacobian
         Δ -> begin

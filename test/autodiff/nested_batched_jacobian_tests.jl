@@ -151,5 +151,39 @@ end
             @test check_approx(g_p_bjac, g_p_jvp; atol=1.0e-3, rtol=1.0e-3)
             @test g_x_bjac ≈ g_x_jvp atol = 1.0e-3 rtol = 1.0e-3
         end
+
+        @testset "4D Conv input" begin
+            conv_model = Chain(
+                Conv((3, 3), 2 => 3, tanh; pad=SamePad()), FlattenLayer(), Dense(27 => 2)
+            )
+            ps_c, st_c = dev(Lux.setup(rng, conv_model))
+            ps_c = dev(ComponentArray(cpu_device()(ps_c)))
+
+            x_c = aType(randn(rng, Float32, 3, 3, 2, 4))
+            u_c = aType(randn(rng, Float32, 3, 3, 2, 4))
+            u_flat = reshape(u_c, :, 4)
+
+            function loss_conv_bjac(p, x_)
+                smodel = StatefulLuxLayer(conv_model, p, st_c)
+                J = batched_jacobian(smodel, AutoForwardDiff(), x_)
+                return sum(J[1, :, :] .* u_flat)
+            end
+
+            function loss_conv_jvp(p, x_)
+                smodel = StatefulLuxLayer(conv_model, p, st_c)
+                ∂ = jacobian_vector_product(smodel, AutoForwardDiff(), x_, u_c)
+                return sum(∂[1, :])
+            end
+
+            gp_b, gx_b = allow_unstable() do
+                Zygote.gradient(loss_conv_bjac, ps_c, x_c)
+            end
+            gp_j, gx_j = allow_unstable() do
+                Zygote.gradient(loss_conv_jvp, ps_c, x_c)
+            end
+
+            @test check_approx(gp_b, gp_j; atol=1.0e-3, rtol=1.0e-3)
+            @test gx_b ≈ gx_j atol = 1.0e-3 rtol = 1.0e-3
+        end
     end
 end
