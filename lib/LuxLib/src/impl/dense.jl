@@ -106,6 +106,7 @@ function CRC.rrule(
     z, ∇bias_activation = CRC.rrule_via_ad(cfg, bias_activation, act, y, b)
     ∇fused_dense_fallback = @closure Δ -> begin
         _, _, ∂y, ∂b = ∇bias_activation(Δ)
+        ∂y = recursive_unthunk(∂y)
         ∂w, ∂x, _ = ∇matmul_bias(∂y, ∂b, weight, x, b)
         return ∂∅, ∂∅, ∂∅, 𝒫weight(∂w), 𝒫x(∂x), 𝒫b(∂b)
     end
