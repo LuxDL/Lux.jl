@@ -17,7 +17,7 @@ Generate an example input.
 Now instead of compiling the model, we will use the [`Reactant.Serialization.export_to_enzymejax`](https://enzymead.github.io/Reactant.jl/stable/api/serialization#Reactant.Serialization.EnzymeJAX.export_to_enzymejax) function to export the model.
 
 ```ansi
-"/tmp/jl_Fuyv1T/run_lux_model.py"
+"/tmp/jl_zwm4D3/run_lux_model.py"
 ```
 
 This will generate a python file that can be used to run the model using EnzymeJAX.
