@@ -97,7 +97,12 @@ function CRC.rrule(
 end
 
 # jacobian(...) inside an AD call
-for fname in (:autodiff_jacobian, :autodiff_jacobian_no_custom_rrule)
+for fname in (
+    :autodiff_jacobian,
+    :autodiff_jacobian_no_custom_rrule,
+    :autodiff_batched_jacobian,
+    :autodiff_batched_jacobian_no_custom_rrule,
+)
     @eval function $fname(jac_fn::J, grad_fn::G, f::F, x::AbstractArray, y) where {J,G,F}
         return jac_fn(Base.Fix2(f, y), x)
     end
@@ -151,6 +156,66 @@ function CRC.rrule(
     end
 
     return res, ∇autodiff_jacobian
+end
+
+function CRC.rrule(
+    cfg::RuleConfig{>:HasReverseMode},
+    ::typeof(autodiff_batched_jacobian),
+    jac_fn::J,
+    grad_fn::G,
+    f::F,
+    x::AbstractArray,
+    y,
+) where {J,G,F}
+    @static if !AUTOMATIC_NESTED_AD_SWITCHING
+        return CRC.rrule_via_ad(
+            cfg, autodiff_batched_jacobian_no_custom_rrule, jac_fn, grad_fn, f, x, y
+        )
+    end
+
+    res = autodiff_batched_jacobian(jac_fn, grad_fn, f, x, y)
+    ∇autodiff_batched_jacobian = let res = res, grad_fn = grad_fn, f = f, x = x, y = y
+        Δ -> begin
+            (Δ isa NoTangent || Δ isa ZeroTangent) && return ntuple(Returns(NoTangent()), 6)
+
+            # For Zygote and such which return a tuple
+            (res isa Tuple || Δ isa Tuple) && (Δ = only(Δ))
+            Δ = Utils.recursive_unthunk(Δ)
+            Δ = compactify_if_structured_matrix(res isa Tuple ? only(res) : res, Δ)
+
+            # For a 3D batched Jacobian of shape (M, N, B), samples along the batch
+            # dimension B are independent, so contracting all B samples together per
+            # output component m reduces the number of forward-over-reverse sweeps
+            # from M * B to M.
+            M, _, B = size(Δ)
+            batched_map_fn =
+                let f = f, grad_fn = grad_fn, x = x, y = y, Δ = Δ, M = M, B = B
+                    m -> begin
+                        Δₘ = reshape(view(Δ, m, :, :), size(x))
+                        fn = let f = f, M = M, B = B, m = m
+                            (x′, y′) -> sum(view(reshape(f(x′, y′), M, B), m:m, :))
+                        end
+                        __f = let grad_fn = grad_fn, fn = fn
+                            (x′, y′) -> grad_fn(fn, x′, y′)
+                        end
+                        return forwarddiff_jvp(__f, x, Δₘ, y)
+                    end
+                end
+
+            # FIXME: threading on CUDA cause unexpected errors on the first run to CUDNN
+            #        when doing a algorithm lookup
+            ∂x, ∂y = if get_device_type(x) <: CPUDevice
+                tasks = map(m -> Threads.@spawn(batched_map_fn(m)), 1:M)
+                mapreduce(fetch, Lux.recursive_add!!, tasks)
+            else
+                mapreduce(batched_map_fn, Lux.recursive_add!!, 1:M)
+            end
+
+            return NoTangent(), NoTangent(), NoTangent(), NoTangent(), ∂x, ∂y
+        end
+    end
+
+    return res, ∇autodiff_batched_jacobian
 end
 
 function forwarddiff_gradient end
