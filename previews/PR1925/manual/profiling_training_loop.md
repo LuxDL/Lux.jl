@@ -15,7 +15,7 @@ To profile the training loop, wrap the training loop with [`Reactant.with_profil
 A simple example is shown below:
 
 ```ansi
-E1228 03:59:49.090157    8688 profiler_controller.cc:86] UNIMPLEMENTED: `collect_data` is not implemented by this profiler
+E0102 13:40:40.917335    8191 profiler_controller.cc:86] UNIMPLEMENTED: `collect_data` is not implemented by this profiler
 === Source Location Trace: ===
 external/xla/xla/backends/profiler/plugin/plugin_tracer.cc:98
 ```
