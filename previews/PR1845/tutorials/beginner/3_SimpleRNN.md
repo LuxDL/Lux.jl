@@ -47,56 +47,56 @@ Now let's define the binary cross-entropy loss. Typically it is recommended to u
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.54519
-Validation:	Loss 0.43433	Accuracy 1.00000
-Epoch [  2]: Loss 0.37399
-Validation:	Loss 0.29880	Accuracy 1.00000
-Epoch [  3]: Loss 0.25555
-Validation:	Loss 0.20338	Accuracy 1.00000
-Epoch [  4]: Loss 0.17477
-Validation:	Loss 0.13898	Accuracy 1.00000
-Epoch [  5]: Loss 0.11932
-Validation:	Loss 0.09524	Accuracy 1.00000
-Epoch [  6]: Loss 0.08223
-Validation:	Loss 0.06605	Accuracy 1.00000
-Epoch [  7]: Loss 0.05751
-Validation:	Loss 0.04696	Accuracy 1.00000
-Epoch [  8]: Loss 0.04143
-Validation:	Loss 0.03466	Accuracy 1.00000
-Epoch [  9]: Loss 0.03108
-Validation:	Loss 0.02671	Accuracy 1.00000
-Epoch [ 10]: Loss 0.02443
-Validation:	Loss 0.02144	Accuracy 1.00000
-Epoch [ 11]: Loss 0.01984
-Validation:	Loss 0.01790	Accuracy 1.00000
-Epoch [ 12]: Loss 0.01683
-Validation:	Loss 0.01545	Accuracy 1.00000
-Epoch [ 13]: Loss 0.01466
-Validation:	Loss 0.01366	Accuracy 1.00000
-Epoch [ 14]: Loss 0.01306
-Validation:	Loss 0.01228	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01183
-Validation:	Loss 0.01118	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01078
-Validation:	Loss 0.01027	Accuracy 1.00000
-Epoch [ 17]: Loss 0.00996
-Validation:	Loss 0.00950	Accuracy 1.00000
-Epoch [ 18]: Loss 0.00919
-Validation:	Loss 0.00884	Accuracy 1.00000
-Epoch [ 19]: Loss 0.00858
-Validation:	Loss 0.00826	Accuracy 1.00000
-Epoch [ 20]: Loss 0.00805
-Validation:	Loss 0.00775	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00758
-Validation:	Loss 0.00730	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00709
-Validation:	Loss 0.00688	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00676
-Validation:	Loss 0.00651	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00637
-Validation:	Loss 0.00618	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00602
-Validation:	Loss 0.00587	Accuracy 1.00000
+Epoch [  1]: Loss 0.69917
+Validation:	Loss 0.61909	Accuracy 0.46875
+Epoch [  2]: Loss 0.55204
+Validation:	Loss 0.49369	Accuracy 1.00000
+Epoch [  3]: Loss 0.43757
+Validation:	Loss 0.39296	Accuracy 1.00000
+Epoch [  4]: Loss 0.35059
+Validation:	Loss 0.31907	Accuracy 1.00000
+Epoch [  5]: Loss 0.28803
+Validation:	Loss 0.26227	Accuracy 1.00000
+Epoch [  6]: Loss 0.23329
+Validation:	Loss 0.20748	Accuracy 1.00000
+Epoch [  7]: Loss 0.17903
+Validation:	Loss 0.14655	Accuracy 1.00000
+Epoch [  8]: Loss 0.12038
+Validation:	Loss 0.08983	Accuracy 1.00000
+Epoch [  9]: Loss 0.07873
+Validation:	Loss 0.06316	Accuracy 1.00000
+Epoch [ 10]: Loss 0.05834
+Validation:	Loss 0.04895	Accuracy 1.00000
+Epoch [ 11]: Loss 0.04684
+Validation:	Loss 0.04010	Accuracy 1.00000
+Epoch [ 12]: Loss 0.03893
+Validation:	Loss 0.03389	Accuracy 1.00000
+Epoch [ 13]: Loss 0.03306
+Validation:	Loss 0.02933	Accuracy 1.00000
+Epoch [ 14]: Loss 0.02906
+Validation:	Loss 0.02588	Accuracy 1.00000
+Epoch [ 15]: Loss 0.02584
+Validation:	Loss 0.02317	Accuracy 1.00000
+Epoch [ 16]: Loss 0.02320
+Validation:	Loss 0.02097	Accuracy 1.00000
+Epoch [ 17]: Loss 0.02111
+Validation:	Loss 0.01915	Accuracy 1.00000
+Epoch [ 18]: Loss 0.01929
+Validation:	Loss 0.01761	Accuracy 1.00000
+Epoch [ 19]: Loss 0.01787
+Validation:	Loss 0.01629	Accuracy 1.00000
+Epoch [ 20]: Loss 0.01655
+Validation:	Loss 0.01514	Accuracy 1.00000
+Epoch [ 21]: Loss 0.01541
+Validation:	Loss 0.01413	Accuracy 1.00000
+Epoch [ 22]: Loss 0.01442
+Validation:	Loss 0.01322	Accuracy 1.00000
+Epoch [ 23]: Loss 0.01357
+Validation:	Loss 0.01242	Accuracy 1.00000
+Epoch [ 24]: Loss 0.01261
+Validation:	Loss 0.01169	Accuracy 1.00000
+Epoch [ 25]: Loss 0.01187
+Validation:	Loss 0.01104	Accuracy 1.00000
 
 ```
 
@@ -105,56 +105,56 @@ We can also train the compact model with the exact same code!
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.69050
-Validation:	Loss 0.60082	Accuracy 0.46875
-Epoch [  2]: Loss 0.53671
-Validation:	Loss 0.47042	Accuracy 1.00000
-Epoch [  3]: Loss 0.41948
-Validation:	Loss 0.36481	Accuracy 1.00000
-Epoch [  4]: Loss 0.32157
-Validation:	Loss 0.27527	Accuracy 1.00000
-Epoch [  5]: Loss 0.23878
-Validation:	Loss 0.19828	Accuracy 1.00000
-Epoch [  6]: Loss 0.16925
-Validation:	Loss 0.13752	Accuracy 1.00000
-Epoch [  7]: Loss 0.11734
-Validation:	Loss 0.09582	Accuracy 1.00000
-Epoch [  8]: Loss 0.08248
-Validation:	Loss 0.06777	Accuracy 1.00000
-Epoch [  9]: Loss 0.05914
-Validation:	Loss 0.04943	Accuracy 1.00000
-Epoch [ 10]: Loss 0.04382
-Validation:	Loss 0.03748	Accuracy 1.00000
-Epoch [ 11]: Loss 0.03374
-Validation:	Loss 0.02955	Accuracy 1.00000
-Epoch [ 12]: Loss 0.02701
-Validation:	Loss 0.02415	Accuracy 1.00000
-Epoch [ 13]: Loss 0.02232
-Validation:	Loss 0.02038	Accuracy 1.00000
-Epoch [ 14]: Loss 0.01904
-Validation:	Loss 0.01766	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01665
-Validation:	Loss 0.01561	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01481
-Validation:	Loss 0.01402	Accuracy 1.00000
-Epoch [ 17]: Loss 0.01339
-Validation:	Loss 0.01274	Accuracy 1.00000
-Epoch [ 18]: Loss 0.01221
-Validation:	Loss 0.01167	Accuracy 1.00000
-Epoch [ 19]: Loss 0.01122
-Validation:	Loss 0.01078	Accuracy 1.00000
-Epoch [ 20]: Loss 0.01038
-Validation:	Loss 0.01001	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00967
-Validation:	Loss 0.00934	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00904
-Validation:	Loss 0.00875	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00847
-Validation:	Loss 0.00823	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00798
-Validation:	Loss 0.00776	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00752
-Validation:	Loss 0.00733	Accuracy 1.00000
+Epoch [  1]: Loss 0.53752
+Validation:	Loss 0.45295	Accuracy 1.00000
+Epoch [  2]: Loss 0.40845
+Validation:	Loss 0.34292	Accuracy 1.00000
+Epoch [  3]: Loss 0.30276
+Validation:	Loss 0.25443	Accuracy 1.00000
+Epoch [  4]: Loss 0.21893
+Validation:	Loss 0.18491	Accuracy 1.00000
+Epoch [  5]: Loss 0.15555
+Validation:	Loss 0.13246	Accuracy 1.00000
+Epoch [  6]: Loss 0.10920
+Validation:	Loss 0.09241	Accuracy 1.00000
+Epoch [  7]: Loss 0.07581
+Validation:	Loss 0.06353	Accuracy 1.00000
+Epoch [  8]: Loss 0.05417
+Validation:	Loss 0.04602	Accuracy 1.00000
+Epoch [  9]: Loss 0.04061
+Validation:	Loss 0.03545	Accuracy 1.00000
+Epoch [ 10]: Loss 0.03200
+Validation:	Loss 0.02848	Accuracy 1.00000
+Epoch [ 11]: Loss 0.02604
+Validation:	Loss 0.02361	Accuracy 1.00000
+Epoch [ 12]: Loss 0.02170
+Validation:	Loss 0.02004	Accuracy 1.00000
+Epoch [ 13]: Loss 0.01849
+Validation:	Loss 0.01738	Accuracy 1.00000
+Epoch [ 14]: Loss 0.01606
+Validation:	Loss 0.01535	Accuracy 1.00000
+Epoch [ 15]: Loss 0.01424
+Validation:	Loss 0.01377	Accuracy 1.00000
+Epoch [ 16]: Loss 0.01279
+Validation:	Loss 0.01248	Accuracy 1.00000
+Epoch [ 17]: Loss 0.01161
+Validation:	Loss 0.01141	Accuracy 1.00000
+Epoch [ 18]: Loss 0.01064
+Validation:	Loss 0.01049	Accuracy 1.00000
+Epoch [ 19]: Loss 0.00979
+Validation:	Loss 0.00971	Accuracy 1.00000
+Epoch [ 20]: Loss 0.00910
+Validation:	Loss 0.00902	Accuracy 1.00000
+Epoch [ 21]: Loss 0.00847
+Validation:	Loss 0.00841	Accuracy 1.00000
+Epoch [ 22]: Loss 0.00791
+Validation:	Loss 0.00788	Accuracy 1.00000
+Epoch [ 23]: Loss 0.00741
+Validation:	Loss 0.00740	Accuracy 1.00000
+Epoch [ 24]: Loss 0.00696
+Validation:	Loss 0.00697	Accuracy 1.00000
+Epoch [ 25]: Loss 0.00658
+Validation:	Loss 0.00658	Accuracy 1.00000
 
 ```
 
@@ -173,8 +173,8 @@ Let's try loading the model
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
