@@ -89,6 +89,8 @@ const ALL_TEST_CONFIGS = vcat(
         ((Float32, Float32), true, identity, SECONDARY_GEOMETRIES[1]),
         ((Float32, Float32), false, sigmoid, SECONDARY_GEOMETRIES[2]),
         ((Float32, Float32), true, gelu, SECONDARY_GEOMETRIES[3]),
+        ((Float32, Float32), true, anonact, PRIMARY_GEOMETRY),
+        ((Float32, Float32), false, anonact, PRIMARY_GEOMETRY),
     ],
     [
         ((Float64, Float64), true, identity, SECONDARY_GEOMETRIES[1]),
