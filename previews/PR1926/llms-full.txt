@@ -636,15 +636,15 @@ Loss Value after training: 0.00010546902
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 9V74 80-Core Processor
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -757,15 +757,15 @@ Let's plot the results
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × Intel(R) Xeon(R) 6975P-C
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -832,56 +832,56 @@ Now let's define the binary cross-entropy loss. Typically it is recommended to u
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.61289
-Validation:	Loss 0.47920	Accuracy 1.00000
-Epoch [  2]: Loss 0.40587
-Validation:	Loss 0.32927	Accuracy 1.00000
-Epoch [  3]: Loss 0.27783
-Validation:	Loss 0.22379	Accuracy 1.00000
-Epoch [  4]: Loss 0.19044
-Validation:	Loss 0.15569	Accuracy 1.00000
-Epoch [  5]: Loss 0.13456
-Validation:	Loss 0.10978	Accuracy 1.00000
-Epoch [  6]: Loss 0.09568
-Validation:	Loss 0.07711	Accuracy 1.00000
-Epoch [  7]: Loss 0.06807
-Validation:	Loss 0.05496	Accuracy 1.00000
-Epoch [  8]: Loss 0.04973
-Validation:	Loss 0.04000	Accuracy 1.00000
-Epoch [  9]: Loss 0.03686
-Validation:	Loss 0.02997	Accuracy 1.00000
-Epoch [ 10]: Loss 0.02830
-Validation:	Loss 0.02361	Accuracy 1.00000
-Epoch [ 11]: Loss 0.02280
-Validation:	Loss 0.01933	Accuracy 1.00000
-Epoch [ 12]: Loss 0.01891
-Validation:	Loss 0.01628	Accuracy 1.00000
-Epoch [ 13]: Loss 0.01609
-Validation:	Loss 0.01399	Accuracy 1.00000
-Epoch [ 14]: Loss 0.01389
-Validation:	Loss 0.01222	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01228
-Validation:	Loss 0.01081	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01083
-Validation:	Loss 0.00968	Accuracy 1.00000
-Epoch [ 17]: Loss 0.00974
-Validation:	Loss 0.00874	Accuracy 1.00000
-Epoch [ 18]: Loss 0.00880
-Validation:	Loss 0.00795	Accuracy 1.00000
-Epoch [ 19]: Loss 0.00798
-Validation:	Loss 0.00729	Accuracy 1.00000
-Epoch [ 20]: Loss 0.00734
-Validation:	Loss 0.00673	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00676
-Validation:	Loss 0.00625	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00629
-Validation:	Loss 0.00583	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00586
-Validation:	Loss 0.00546	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00549
-Validation:	Loss 0.00513	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00517
-Validation:	Loss 0.00484	Accuracy 1.00000
+Epoch [  1]: Loss 0.46414
+Validation:	Loss 0.34367	Accuracy 1.00000
+Epoch [  2]: Loss 0.28330
+Validation:	Loss 0.21337	Accuracy 1.00000
+Epoch [  3]: Loss 0.18063
+Validation:	Loss 0.13977	Accuracy 1.00000
+Epoch [  4]: Loss 0.11892
+Validation:	Loss 0.09117	Accuracy 1.00000
+Epoch [  5]: Loss 0.07699
+Validation:	Loss 0.05891	Accuracy 1.00000
+Epoch [  6]: Loss 0.05018
+Validation:	Loss 0.03989	Accuracy 1.00000
+Epoch [  7]: Loss 0.03486
+Validation:	Loss 0.02898	Accuracy 1.00000
+Epoch [  8]: Loss 0.02595
+Validation:	Loss 0.02235	Accuracy 1.00000
+Epoch [  9]: Loss 0.02042
+Validation:	Loss 0.01807	Accuracy 1.00000
+Epoch [ 10]: Loss 0.01677
+Validation:	Loss 0.01514	Accuracy 1.00000
+Epoch [ 11]: Loss 0.01421
+Validation:	Loss 0.01299	Accuracy 1.00000
+Epoch [ 12]: Loss 0.01228
+Validation:	Loss 0.01133	Accuracy 1.00000
+Epoch [ 13]: Loss 0.01083
+Validation:	Loss 0.01013	Accuracy 1.00000
+Epoch [ 14]: Loss 0.00974
+Validation:	Loss 0.00915	Accuracy 1.00000
+Epoch [ 15]: Loss 0.00882
+Validation:	Loss 0.00830	Accuracy 1.00000
+Epoch [ 16]: Loss 0.00801
+Validation:	Loss 0.00760	Accuracy 1.00000
+Epoch [ 17]: Loss 0.00735
+Validation:	Loss 0.00699	Accuracy 1.00000
+Epoch [ 18]: Loss 0.00677
+Validation:	Loss 0.00645	Accuracy 1.00000
+Epoch [ 19]: Loss 0.00626
+Validation:	Loss 0.00598	Accuracy 1.00000
+Epoch [ 20]: Loss 0.00581
+Validation:	Loss 0.00556	Accuracy 1.00000
+Epoch [ 21]: Loss 0.00541
+Validation:	Loss 0.00519	Accuracy 1.00000
+Epoch [ 22]: Loss 0.00505
+Validation:	Loss 0.00485	Accuracy 1.00000
+Epoch [ 23]: Loss 0.00473
+Validation:	Loss 0.00455	Accuracy 1.00000
+Epoch [ 24]: Loss 0.00444
+Validation:	Loss 0.00428	Accuracy 1.00000
+Epoch [ 25]: Loss 0.00418
+Validation:	Loss 0.00403	Accuracy 1.00000
 
 ```
 
@@ -890,56 +890,56 @@ We can also train the compact model with the exact same code!
 ```
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
-Epoch [  1]: Loss 0.57107
-Validation:	Loss 0.48152	Accuracy 1.00000
-Epoch [  2]: Loss 0.42325
-Validation:	Loss 0.35673	Accuracy 1.00000
-Epoch [  3]: Loss 0.31166
-Validation:	Loss 0.25916	Accuracy 1.00000
-Epoch [  4]: Loss 0.22430
-Validation:	Loss 0.18407	Accuracy 1.00000
-Epoch [  5]: Loss 0.15814
-Validation:	Loss 0.12787	Accuracy 1.00000
-Epoch [  6]: Loss 0.10910
-Validation:	Loss 0.08778	Accuracy 1.00000
-Epoch [  7]: Loss 0.07525
-Validation:	Loss 0.06178	Accuracy 1.00000
-Epoch [  8]: Loss 0.05380
-Validation:	Loss 0.04547	Accuracy 1.00000
-Epoch [  9]: Loss 0.04023
-Validation:	Loss 0.03511	Accuracy 1.00000
-Epoch [ 10]: Loss 0.03150
-Validation:	Loss 0.02824	Accuracy 1.00000
-Epoch [ 11]: Loss 0.02569
-Validation:	Loss 0.02338	Accuracy 1.00000
-Epoch [ 12]: Loss 0.02143
-Validation:	Loss 0.01981	Accuracy 1.00000
-Epoch [ 13]: Loss 0.01830
-Validation:	Loss 0.01711	Accuracy 1.00000
-Epoch [ 14]: Loss 0.01595
-Validation:	Loss 0.01502	Accuracy 1.00000
-Epoch [ 15]: Loss 0.01411
-Validation:	Loss 0.01338	Accuracy 1.00000
-Epoch [ 16]: Loss 0.01264
-Validation:	Loss 0.01206	Accuracy 1.00000
-Epoch [ 17]: Loss 0.01141
-Validation:	Loss 0.01097	Accuracy 1.00000
-Epoch [ 18]: Loss 0.01039
-Validation:	Loss 0.01001	Accuracy 1.00000
-Epoch [ 19]: Loss 0.00944
-Validation:	Loss 0.00907	Accuracy 1.00000
-Epoch [ 20]: Loss 0.00867
-Validation:	Loss 0.00838	Accuracy 1.00000
-Epoch [ 21]: Loss 0.00800
-Validation:	Loss 0.00781	Accuracy 1.00000
-Epoch [ 22]: Loss 0.00745
-Validation:	Loss 0.00728	Accuracy 1.00000
-Epoch [ 23]: Loss 0.00695
-Validation:	Loss 0.00680	Accuracy 1.00000
-Epoch [ 24]: Loss 0.00652
-Validation:	Loss 0.00638	Accuracy 1.00000
-Epoch [ 25]: Loss 0.00613
-Validation:	Loss 0.00601	Accuracy 1.00000
+Epoch [  1]: Loss 0.60581
+Validation:	Loss 0.50796	Accuracy 1.00000
+Epoch [  2]: Loss 0.44429
+Validation:	Loss 0.38705	Accuracy 1.00000
+Epoch [  3]: Loss 0.33250
+Validation:	Loss 0.29144	Accuracy 1.00000
+Epoch [  4]: Loss 0.24840
+Validation:	Loss 0.21342	Accuracy 1.00000
+Epoch [  5]: Loss 0.18126
+Validation:	Loss 0.15052	Accuracy 1.00000
+Epoch [  6]: Loss 0.12910
+Validation:	Loss 0.10649	Accuracy 1.00000
+Epoch [  7]: Loss 0.09377
+Validation:	Loss 0.07743	Accuracy 1.00000
+Epoch [  8]: Loss 0.07017
+Validation:	Loss 0.05842	Accuracy 1.00000
+Epoch [  9]: Loss 0.05431
+Validation:	Loss 0.04557	Accuracy 1.00000
+Epoch [ 10]: Loss 0.04334
+Validation:	Loss 0.03661	Accuracy 1.00000
+Epoch [ 11]: Loss 0.03533
+Validation:	Loss 0.03015	Accuracy 1.00000
+Epoch [ 12]: Loss 0.02944
+Validation:	Loss 0.02532	Accuracy 1.00000
+Epoch [ 13]: Loss 0.02500
+Validation:	Loss 0.02163	Accuracy 1.00000
+Epoch [ 14]: Loss 0.02151
+Validation:	Loss 0.01877	Accuracy 1.00000
+Epoch [ 15]: Loss 0.01881
+Validation:	Loss 0.01653	Accuracy 1.00000
+Epoch [ 16]: Loss 0.01660
+Validation:	Loss 0.01473	Accuracy 1.00000
+Epoch [ 17]: Loss 0.01480
+Validation:	Loss 0.01326	Accuracy 1.00000
+Epoch [ 18]: Loss 0.01343
+Validation:	Loss 0.01205	Accuracy 1.00000
+Epoch [ 19]: Loss 0.01225
+Validation:	Loss 0.01103	Accuracy 1.00000
+Epoch [ 20]: Loss 0.01123
+Validation:	Loss 0.01016	Accuracy 1.00000
+Epoch [ 21]: Loss 0.01037
+Validation:	Loss 0.00940	Accuracy 1.00000
+Epoch [ 22]: Loss 0.00962
+Validation:	Loss 0.00875	Accuracy 1.00000
+Epoch [ 23]: Loss 0.00898
+Validation:	Loss 0.00817	Accuracy 1.00000
+Epoch [ 24]: Loss 0.00836
+Validation:	Loss 0.00765	Accuracy 1.00000
+Epoch [ 25]: Loss 0.00786
+Validation:	Loss 0.00719	Accuracy 1.00000
 
 ```
 
@@ -958,15 +958,15 @@ Let's try loading the model
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 9V74 80-Core Processor
+  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
+  LLVM: libLLVM-20.1.8 (ORCJIT, emeraldrapids)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1077,36 +1077,36 @@ Optimization.jl performs state estimation, which effectively means for a functio
 :::
 
 ```
-Iteration:     1, Loss: 9.457467e-02
-Iteration:    25, Loss: 1.113917e-01
-Iteration:    50, Loss: 2.380751e-02
-Iteration:    75, Loss: 6.055857e-02
-Iteration:   100, Loss: 2.248628e-01
-Iteration:   100, Loss: 2.130741e-03
-Iteration:     1, Loss: 4.965548e-01
-Iteration:    25, Loss: 4.852588e-02
-Iteration:     1, Loss: 4.713550e-02
-Iteration:    25, Loss: 4.965589e-02
-Iteration:    50, Loss: 4.047675e-02
-Iteration:    75, Loss: 3.579860e-02
-Iteration:   100, Loss: 3.353988e-02
-Iteration:   125, Loss: 3.185426e-02
-Iteration:   150, Loss: 3.043993e-02
-Iteration:   175, Loss: 2.920784e-02
-Iteration:   200, Loss: 2.813140e-02
-Iteration:   225, Loss: 2.717190e-02
-Iteration:   250, Loss: 2.628336e-02
-Iteration:   275, Loss: 2.541495e-02
-Iteration:   300, Loss: 2.452034e-02
-Iteration:   325, Loss: 2.355109e-02
-Iteration:   350, Loss: 2.248763e-02
-Iteration:   375, Loss: 2.140045e-02
-Iteration:   400, Loss: 2.022991e-02
-Iteration:   425, Loss: 1.893213e-02
-Iteration:   450, Loss: 1.748906e-02
-Iteration:   475, Loss: 1.579871e-02
-Iteration:   500, Loss: 1.482228e-02
-Iteration:   500, Loss: 1.325205e-02
+Iteration:     1, Loss: 7.630176e-02
+Iteration:    25, Loss: 8.139049e-02
+Iteration:    50, Loss: 1.903400e-02
+Iteration:    75, Loss: 7.516760e-02
+Iteration:   100, Loss: 1.989045e-01
+Iteration:   100, Loss: 1.207909e-02
+Iteration:     1, Loss: 7.212075e-01
+Iteration:    25, Loss: 3.594839e-02
+Iteration:     1, Loss: 3.537400e-02
+Iteration:    25, Loss: 4.366263e-02
+Iteration:    50, Loss: 3.485705e-02
+Iteration:    75, Loss: 3.109372e-02
+Iteration:   100, Loss: 2.963334e-02
+Iteration:   125, Loss: 2.824143e-02
+Iteration:   150, Loss: 2.680678e-02
+Iteration:   175, Loss: 2.532577e-02
+Iteration:   200, Loss: 2.395196e-02
+Iteration:   225, Loss: 2.275074e-02
+Iteration:   250, Loss: 2.163952e-02
+Iteration:   275, Loss: 2.052352e-02
+Iteration:   300, Loss: 1.932458e-02
+Iteration:   325, Loss: 1.800564e-02
+Iteration:   350, Loss: 3.146018e-02
+Iteration:   375, Loss: 1.707917e-02
+Iteration:   400, Loss: 1.548075e-02
+Iteration:   425, Loss: 1.421102e-02
+Iteration:   450, Loss: 3.556323e-02
+Iteration:   475, Loss: 1.508828e-02
+Iteration:   500, Loss: 1.324354e-02
+Iteration:   500, Loss: 1.324354e-02
 
 ```
 
@@ -1115,15 +1115,15 @@ Iteration:   500, Loss: 1.325205e-02
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, emeraldrapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1228,106 +1228,106 @@ Defining functions on the CompactLuxLayer requires some understanding of how the
 ```
 ┌ Warning: Reactant unsafe_free! is not defined for OneHotArrays.OneHotMatrix{UInt32, Reactant.ConcretePJRTArray{UInt32, 1, 1}}.
 └ @ ReactantExt ~/work/Lux.jl/Lux.jl/lib/MLDataDevices/ext/ReactantExt.jl:106
-[  1/ 50]	       MNIST	Time 31.22320s	Training Accuracy: 35.35%	Test Accuracy: 37.50%
-[  1/ 50]	FashionMNIST	Time 0.02089s	Training Accuracy: 32.81%	Test Accuracy: 43.75%
-[  2/ 50]	       MNIST	Time 0.21889s	Training Accuracy: 41.70%	Test Accuracy: 40.62%
-[  2/ 50]	FashionMNIST	Time 0.01494s	Training Accuracy: 58.20%	Test Accuracy: 65.62%
-[  3/ 50]	       MNIST	Time 0.01686s	Training Accuracy: 56.05%	Test Accuracy: 43.75%
-[  3/ 50]	FashionMNIST	Time 0.01704s	Training Accuracy: 68.36%	Test Accuracy: 68.75%
-[  4/ 50]	       MNIST	Time 0.01822s	Training Accuracy: 66.70%	Test Accuracy: 56.25%
-[  4/ 50]	FashionMNIST	Time 0.01709s	Training Accuracy: 74.22%	Test Accuracy: 65.62%
-[  5/ 50]	       MNIST	Time 0.01753s	Training Accuracy: 75.78%	Test Accuracy: 56.25%
-[  5/ 50]	FashionMNIST	Time 0.01313s	Training Accuracy: 78.32%	Test Accuracy: 65.62%
-[  6/ 50]	       MNIST	Time 0.01150s	Training Accuracy: 80.18%	Test Accuracy: 56.25%
-[  6/ 50]	FashionMNIST	Time 0.01201s	Training Accuracy: 82.71%	Test Accuracy: 68.75%
-[  7/ 50]	       MNIST	Time 0.00996s	Training Accuracy: 84.96%	Test Accuracy: 56.25%
-[  7/ 50]	FashionMNIST	Time 0.02214s	Training Accuracy: 84.47%	Test Accuracy: 68.75%
-[  8/ 50]	       MNIST	Time 0.01208s	Training Accuracy: 89.55%	Test Accuracy: 59.38%
-[  8/ 50]	FashionMNIST	Time 0.01488s	Training Accuracy: 87.21%	Test Accuracy: 75.00%
-[  9/ 50]	       MNIST	Time 0.02650s	Training Accuracy: 92.29%	Test Accuracy: 71.88%
-[  9/ 50]	FashionMNIST	Time 0.01723s	Training Accuracy: 91.60%	Test Accuracy: 68.75%
-[ 10/ 50]	       MNIST	Time 0.01224s	Training Accuracy: 95.70%	Test Accuracy: 71.88%
-[ 10/ 50]	FashionMNIST	Time 0.01505s	Training Accuracy: 92.29%	Test Accuracy: 68.75%
-[ 11/ 50]	       MNIST	Time 0.01510s	Training Accuracy: 96.78%	Test Accuracy: 75.00%
-[ 11/ 50]	FashionMNIST	Time 0.01373s	Training Accuracy: 92.87%	Test Accuracy: 75.00%
-[ 12/ 50]	       MNIST	Time 0.01415s	Training Accuracy: 98.73%	Test Accuracy: 71.88%
-[ 12/ 50]	FashionMNIST	Time 0.01394s	Training Accuracy: 95.61%	Test Accuracy: 71.88%
-[ 13/ 50]	       MNIST	Time 0.02808s	Training Accuracy: 99.80%	Test Accuracy: 75.00%
-[ 13/ 50]	FashionMNIST	Time 0.01189s	Training Accuracy: 95.80%	Test Accuracy: 78.12%
-[ 14/ 50]	       MNIST	Time 0.01294s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 14/ 50]	FashionMNIST	Time 0.01277s	Training Accuracy: 98.73%	Test Accuracy: 78.12%
-[ 15/ 50]	       MNIST	Time 0.01238s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 15/ 50]	FashionMNIST	Time 0.02063s	Training Accuracy: 99.12%	Test Accuracy: 75.00%
-[ 16/ 50]	       MNIST	Time 0.01643s	Training Accuracy: 100.00%	Test Accuracy: 71.88%
-[ 16/ 50]	FashionMNIST	Time 0.01274s	Training Accuracy: 99.80%	Test Accuracy: 78.12%
-[ 17/ 50]	       MNIST	Time 0.02219s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 17/ 50]	FashionMNIST	Time 0.01307s	Training Accuracy: 97.36%	Test Accuracy: 75.00%
-[ 18/ 50]	       MNIST	Time 0.01503s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 18/ 50]	FashionMNIST	Time 0.01717s	Training Accuracy: 99.61%	Test Accuracy: 78.12%
-[ 19/ 50]	       MNIST	Time 0.01335s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 19/ 50]	FashionMNIST	Time 0.01947s	Training Accuracy: 99.71%	Test Accuracy: 78.12%
-[ 20/ 50]	       MNIST	Time 0.01441s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 20/ 50]	FashionMNIST	Time 0.01221s	Training Accuracy: 99.71%	Test Accuracy: 75.00%
-[ 21/ 50]	       MNIST	Time 0.02533s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 21/ 50]	FashionMNIST	Time 0.01269s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 22/ 50]	       MNIST	Time 0.01119s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 22/ 50]	FashionMNIST	Time 0.01384s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 23/ 50]	       MNIST	Time 0.01281s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 23/ 50]	FashionMNIST	Time 0.01900s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 24/ 50]	       MNIST	Time 0.01290s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 24/ 50]	FashionMNIST	Time 0.01259s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 25/ 50]	       MNIST	Time 0.01165s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 25/ 50]	FashionMNIST	Time 0.01390s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 26/ 50]	       MNIST	Time 0.01635s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 26/ 50]	FashionMNIST	Time 0.01691s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 27/ 50]	       MNIST	Time 0.01180s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 27/ 50]	FashionMNIST	Time 0.02363s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 28/ 50]	       MNIST	Time 0.01809s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 28/ 50]	FashionMNIST	Time 0.01130s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 29/ 50]	       MNIST	Time 0.01200s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 29/ 50]	FashionMNIST	Time 0.01289s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 30/ 50]	       MNIST	Time 0.01310s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 30/ 50]	FashionMNIST	Time 0.01271s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 31/ 50]	       MNIST	Time 0.01285s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 31/ 50]	FashionMNIST	Time 0.02388s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 32/ 50]	       MNIST	Time 0.01428s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 32/ 50]	FashionMNIST	Time 0.01175s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 33/ 50]	       MNIST	Time 0.01072s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 33/ 50]	FashionMNIST	Time 0.01399s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 34/ 50]	       MNIST	Time 0.01259s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 34/ 50]	FashionMNIST	Time 0.01596s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 35/ 50]	       MNIST	Time 0.01414s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 35/ 50]	FashionMNIST	Time 0.02114s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 36/ 50]	       MNIST	Time 0.01276s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 36/ 50]	FashionMNIST	Time 0.01295s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 37/ 50]	       MNIST	Time 0.01116s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 37/ 50]	FashionMNIST	Time 0.01556s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 38/ 50]	       MNIST	Time 0.02496s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 38/ 50]	FashionMNIST	Time 0.01773s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 39/ 50]	       MNIST	Time 0.01485s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 39/ 50]	FashionMNIST	Time 0.02290s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 40/ 50]	       MNIST	Time 0.01191s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 40/ 50]	FashionMNIST	Time 0.01341s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 41/ 50]	       MNIST	Time 0.01633s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 41/ 50]	FashionMNIST	Time 0.01312s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 42/ 50]	       MNIST	Time 0.03989s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 42/ 50]	FashionMNIST	Time 0.01383s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 43/ 50]	       MNIST	Time 0.01338s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 43/ 50]	FashionMNIST	Time 0.02734s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 44/ 50]	       MNIST	Time 0.01438s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 44/ 50]	FashionMNIST	Time 0.01144s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 45/ 50]	       MNIST	Time 0.01622s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 45/ 50]	FashionMNIST	Time 0.01388s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 46/ 50]	       MNIST	Time 0.02226s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 46/ 50]	FashionMNIST	Time 0.01329s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 47/ 50]	       MNIST	Time 0.01270s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 47/ 50]	FashionMNIST	Time 0.01766s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 48/ 50]	       MNIST	Time 0.01208s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 48/ 50]	FashionMNIST	Time 0.01451s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
-[ 49/ 50]	       MNIST	Time 0.01366s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 49/ 50]	FashionMNIST	Time 0.01285s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
-[ 50/ 50]	       MNIST	Time 0.01969s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
-[ 50/ 50]	FashionMNIST	Time 0.01227s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[  1/ 50]	       MNIST	Time 24.51192s	Training Accuracy: 35.35%	Test Accuracy: 37.50%
+[  1/ 50]	FashionMNIST	Time 0.00926s	Training Accuracy: 32.81%	Test Accuracy: 43.75%
+[  2/ 50]	       MNIST	Time 0.01190s	Training Accuracy: 41.70%	Test Accuracy: 40.62%
+[  2/ 50]	FashionMNIST	Time 0.00897s	Training Accuracy: 58.20%	Test Accuracy: 65.62%
+[  3/ 50]	       MNIST	Time 0.00998s	Training Accuracy: 56.05%	Test Accuracy: 43.75%
+[  3/ 50]	FashionMNIST	Time 0.01040s	Training Accuracy: 68.36%	Test Accuracy: 68.75%
+[  4/ 50]	       MNIST	Time 0.01722s	Training Accuracy: 66.70%	Test Accuracy: 56.25%
+[  4/ 50]	FashionMNIST	Time 0.00882s	Training Accuracy: 74.22%	Test Accuracy: 65.62%
+[  5/ 50]	       MNIST	Time 0.00835s	Training Accuracy: 75.78%	Test Accuracy: 56.25%
+[  5/ 50]	FashionMNIST	Time 0.01079s	Training Accuracy: 78.32%	Test Accuracy: 65.62%
+[  6/ 50]	       MNIST	Time 0.00862s	Training Accuracy: 80.08%	Test Accuracy: 56.25%
+[  6/ 50]	FashionMNIST	Time 0.01674s	Training Accuracy: 82.91%	Test Accuracy: 68.75%
+[  7/ 50]	       MNIST	Time 0.00807s	Training Accuracy: 85.25%	Test Accuracy: 56.25%
+[  7/ 50]	FashionMNIST	Time 0.00862s	Training Accuracy: 84.38%	Test Accuracy: 68.75%
+[  8/ 50]	       MNIST	Time 0.00777s	Training Accuracy: 88.87%	Test Accuracy: 59.38%
+[  8/ 50]	FashionMNIST	Time 0.00767s	Training Accuracy: 87.40%	Test Accuracy: 68.75%
+[  9/ 50]	       MNIST	Time 0.04330s	Training Accuracy: 91.80%	Test Accuracy: 71.88%
+[  9/ 50]	FashionMNIST	Time 0.00823s	Training Accuracy: 90.62%	Test Accuracy: 68.75%
+[ 10/ 50]	       MNIST	Time 0.01016s	Training Accuracy: 95.41%	Test Accuracy: 71.88%
+[ 10/ 50]	FashionMNIST	Time 0.00744s	Training Accuracy: 92.68%	Test Accuracy: 71.88%
+[ 11/ 50]	       MNIST	Time 0.00913s	Training Accuracy: 97.27%	Test Accuracy: 71.88%
+[ 11/ 50]	FashionMNIST	Time 0.01693s	Training Accuracy: 93.46%	Test Accuracy: 75.00%
+[ 12/ 50]	       MNIST	Time 0.00875s	Training Accuracy: 98.24%	Test Accuracy: 75.00%
+[ 12/ 50]	FashionMNIST	Time 0.00856s	Training Accuracy: 94.92%	Test Accuracy: 71.88%
+[ 13/ 50]	       MNIST	Time 0.00929s	Training Accuracy: 99.71%	Test Accuracy: 75.00%
+[ 13/ 50]	FashionMNIST	Time 0.00800s	Training Accuracy: 95.41%	Test Accuracy: 71.88%
+[ 14/ 50]	       MNIST	Time 0.02085s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
+[ 14/ 50]	FashionMNIST	Time 0.00984s	Training Accuracy: 97.85%	Test Accuracy: 71.88%
+[ 15/ 50]	       MNIST	Time 0.00850s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
+[ 15/ 50]	FashionMNIST	Time 0.00803s	Training Accuracy: 98.83%	Test Accuracy: 75.00%
+[ 16/ 50]	       MNIST	Time 0.00868s	Training Accuracy: 100.00%	Test Accuracy: 71.88%
+[ 16/ 50]	FashionMNIST	Time 0.01822s	Training Accuracy: 99.32%	Test Accuracy: 78.12%
+[ 17/ 50]	       MNIST	Time 0.00924s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 17/ 50]	FashionMNIST	Time 0.00954s	Training Accuracy: 97.17%	Test Accuracy: 75.00%
+[ 18/ 50]	       MNIST	Time 0.01336s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 18/ 50]	FashionMNIST	Time 0.00856s	Training Accuracy: 99.32%	Test Accuracy: 75.00%
+[ 19/ 50]	       MNIST	Time 0.00859s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
+[ 19/ 50]	FashionMNIST	Time 0.00786s	Training Accuracy: 99.51%	Test Accuracy: 75.00%
+[ 20/ 50]	       MNIST	Time 0.00832s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
+[ 20/ 50]	FashionMNIST	Time 0.01669s	Training Accuracy: 99.80%	Test Accuracy: 75.00%
+[ 21/ 50]	       MNIST	Time 0.00834s	Training Accuracy: 100.00%	Test Accuracy: 75.00%
+[ 21/ 50]	FashionMNIST	Time 0.00774s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 22/ 50]	       MNIST	Time 0.00833s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 22/ 50]	FashionMNIST	Time 0.01021s	Training Accuracy: 99.80%	Test Accuracy: 81.25%
+[ 23/ 50]	       MNIST	Time 0.01663s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 23/ 50]	FashionMNIST	Time 0.00811s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 24/ 50]	       MNIST	Time 0.00834s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 24/ 50]	FashionMNIST	Time 0.00893s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 25/ 50]	       MNIST	Time 0.00901s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 25/ 50]	FashionMNIST	Time 0.01595s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 26/ 50]	       MNIST	Time 0.00879s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 26/ 50]	FashionMNIST	Time 0.00811s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 27/ 50]	       MNIST	Time 0.00999s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 27/ 50]	FashionMNIST	Time 0.00888s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 28/ 50]	       MNIST	Time 0.01645s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 28/ 50]	FashionMNIST	Time 0.00884s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 29/ 50]	       MNIST	Time 0.00923s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 29/ 50]	FashionMNIST	Time 0.00809s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 30/ 50]	       MNIST	Time 0.00730s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 30/ 50]	FashionMNIST	Time 0.01819s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 31/ 50]	       MNIST	Time 0.00848s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 31/ 50]	FashionMNIST	Time 0.00837s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 32/ 50]	       MNIST	Time 0.01086s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 32/ 50]	FashionMNIST	Time 0.01002s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 33/ 50]	       MNIST	Time 0.01921s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 33/ 50]	FashionMNIST	Time 0.01348s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 34/ 50]	       MNIST	Time 0.00846s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 34/ 50]	FashionMNIST	Time 0.00791s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 35/ 50]	       MNIST	Time 0.00828s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 35/ 50]	FashionMNIST	Time 0.01765s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 36/ 50]	       MNIST	Time 0.00876s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 36/ 50]	FashionMNIST	Time 0.00860s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 37/ 50]	       MNIST	Time 0.00896s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 37/ 50]	FashionMNIST	Time 0.00918s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 38/ 50]	       MNIST	Time 0.01668s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 38/ 50]	FashionMNIST	Time 0.00726s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 39/ 50]	       MNIST	Time 0.00839s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 39/ 50]	FashionMNIST	Time 0.00986s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 40/ 50]	       MNIST	Time 0.00840s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 40/ 50]	FashionMNIST	Time 0.01957s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 41/ 50]	       MNIST	Time 0.00984s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 41/ 50]	FashionMNIST	Time 0.00832s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 42/ 50]	       MNIST	Time 0.00876s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 42/ 50]	FashionMNIST	Time 0.01049s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 43/ 50]	       MNIST	Time 0.00837s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 43/ 50]	FashionMNIST	Time 0.00919s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 44/ 50]	       MNIST	Time 0.00906s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 44/ 50]	FashionMNIST	Time 0.01477s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 45/ 50]	       MNIST	Time 0.00871s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 45/ 50]	FashionMNIST	Time 0.00891s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 46/ 50]	       MNIST	Time 0.00872s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 46/ 50]	FashionMNIST	Time 0.00884s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 47/ 50]	       MNIST	Time 0.01684s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 47/ 50]	FashionMNIST	Time 0.00869s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 48/ 50]	       MNIST	Time 0.00852s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 48/ 50]	FashionMNIST	Time 0.00736s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 49/ 50]	       MNIST	Time 0.00978s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 49/ 50]	FashionMNIST	Time 0.01518s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
+[ 50/ 50]	       MNIST	Time 0.00850s	Training Accuracy: 100.00%	Test Accuracy: 81.25%
+[ 50/ 50]	FashionMNIST	Time 0.00906s	Training Accuracy: 100.00%	Test Accuracy: 78.12%
 
 [FINAL]	       MNIST	Training Accuracy: 100.00%	Test Accuracy: 81.25%
 [FINAL]	FashionMNIST	Training Accuracy: 100.00%	Test Accuracy: 78.12%
@@ -1337,15 +1337,15 @@ Defining functions on the CompactLuxLayer requires some understanding of how the
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × Intel(R) Xeon(R) 6975P-C
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1398,56 +1398,56 @@ We will generate some random data to train the model on. We will take data on a 
 ## Training {#Training}
 
 ```
-Iteration: [     1/ 50000] 	 Loss: 19.575366974 (19.575366974) 	 Physics Loss: 15.844472885 (15.844472885) 	 Data Loss: 2.297609568 (2.297609568) 	 BC Loss: 1.433284163 (1.433284163)
-Iteration: [  1001/ 50000] 	 Loss: 0.025148276 (0.019106077) 	 Physics Loss: 0.003428092 (0.000862863) 	 Data Loss: 0.009048490 (0.007053738) 	 BC Loss: 0.012671693 (0.011189474)
-Iteration: [  2001/ 50000] 	 Loss: 0.021117318 (0.017542740) 	 Physics Loss: 0.000905018 (0.001242500) 	 Data Loss: 0.008763543 (0.005630508) 	 BC Loss: 0.011448757 (0.010669732)
-Iteration: [  3001/ 50000] 	 Loss: 0.008555483 (0.010197170) 	 Physics Loss: 0.001972696 (0.001689511) 	 Data Loss: 0.002368481 (0.002719692) 	 BC Loss: 0.004214307 (0.005787966)
-Iteration: [  4001/ 50000] 	 Loss: 0.006072182 (0.005380661) 	 Physics Loss: 0.003486669 (0.002218245) 	 Data Loss: 0.000967413 (0.001407740) 	 BC Loss: 0.001618100 (0.001754677)
-Iteration: [  5001/ 50000] 	 Loss: 0.008616874 (0.007206521) 	 Physics Loss: 0.003514723 (0.002858887) 	 Data Loss: 0.002132422 (0.001567828) 	 BC Loss: 0.002969729 (0.002779806)
-Iteration: [  6001/ 50000] 	 Loss: 0.000957837 (0.001163225) 	 Physics Loss: 0.000243303 (0.000295285) 	 Data Loss: 0.000533937 (0.000659711) 	 BC Loss: 0.000180597 (0.000208230)
-Iteration: [  7001/ 50000] 	 Loss: 0.000703386 (0.000939127) 	 Physics Loss: 0.000262342 (0.000367633) 	 Data Loss: 0.000289743 (0.000464106) 	 BC Loss: 0.000151302 (0.000107388)
-Iteration: [  8001/ 50000] 	 Loss: 0.000405607 (0.000732700) 	 Physics Loss: 0.000133809 (0.000293588) 	 Data Loss: 0.000203801 (0.000351066) 	 BC Loss: 0.000067997 (0.000088047)
-Iteration: [  9001/ 50000] 	 Loss: 0.000474520 (0.000634458) 	 Physics Loss: 0.000249289 (0.000250849) 	 Data Loss: 0.000166131 (0.000314989) 	 BC Loss: 0.000059100 (0.000068619)
-Iteration: [ 10001/ 50000] 	 Loss: 0.000661251 (0.000737905) 	 Physics Loss: 0.000351033 (0.000383716) 	 Data Loss: 0.000236849 (0.000283683) 	 BC Loss: 0.000073369 (0.000070506)
-Iteration: [ 11001/ 50000] 	 Loss: 0.000390803 (0.000328851) 	 Physics Loss: 0.000055386 (0.000055381) 	 Data Loss: 0.000307521 (0.000240085) 	 BC Loss: 0.000027895 (0.000033384)
-Iteration: [ 12001/ 50000] 	 Loss: 0.000261743 (0.000334979) 	 Physics Loss: 0.000054526 (0.000060114) 	 Data Loss: 0.000167240 (0.000241700) 	 BC Loss: 0.000039977 (0.000033165)
-Iteration: [ 13001/ 50000] 	 Loss: 0.000237221 (0.000313533) 	 Physics Loss: 0.000039461 (0.000052515) 	 Data Loss: 0.000170957 (0.000228960) 	 BC Loss: 0.000026803 (0.000032058)
-Iteration: [ 14001/ 50000] 	 Loss: 0.000263457 (0.000322707) 	 Physics Loss: 0.000053779 (0.000057258) 	 Data Loss: 0.000179363 (0.000235663) 	 BC Loss: 0.000030315 (0.000029786)
-Iteration: [ 15001/ 50000] 	 Loss: 0.000227889 (0.000308592) 	 Physics Loss: 0.000043714 (0.000053417) 	 Data Loss: 0.000153047 (0.000226801) 	 BC Loss: 0.000031128 (0.000028373)
-Iteration: [ 16001/ 50000] 	 Loss: 0.000303633 (0.000283470) 	 Physics Loss: 0.000050324 (0.000049497) 	 Data Loss: 0.000225925 (0.000206323) 	 BC Loss: 0.000027384 (0.000027650)
-Iteration: [ 17001/ 50000] 	 Loss: 0.000362009 (0.000276655) 	 Physics Loss: 0.000059492 (0.000046903) 	 Data Loss: 0.000265454 (0.000203490) 	 BC Loss: 0.000037063 (0.000026261)
-Iteration: [ 18001/ 50000] 	 Loss: 0.000292608 (0.000278691) 	 Physics Loss: 0.000058429 (0.000055513) 	 Data Loss: 0.000214893 (0.000196133) 	 BC Loss: 0.000019286 (0.000027045)
-Iteration: [ 19001/ 50000] 	 Loss: 0.000293470 (0.000267471) 	 Physics Loss: 0.000053855 (0.000052934) 	 Data Loss: 0.000211188 (0.000187889) 	 BC Loss: 0.000028427 (0.000026648)
-Iteration: [ 20001/ 50000] 	 Loss: 0.000256466 (0.000260736) 	 Physics Loss: 0.000043838 (0.000048229) 	 Data Loss: 0.000192189 (0.000186312) 	 BC Loss: 0.000020439 (0.000026195)
-Iteration: [ 21001/ 50000] 	 Loss: 0.000338583 (0.000262330) 	 Physics Loss: 0.000067300 (0.000053255) 	 Data Loss: 0.000249706 (0.000184416) 	 BC Loss: 0.000021577 (0.000024659)
-Iteration: [ 22001/ 50000] 	 Loss: 0.000339037 (0.000269896) 	 Physics Loss: 0.000093070 (0.000061721) 	 Data Loss: 0.000220507 (0.000183919) 	 BC Loss: 0.000025460 (0.000024257)
-Iteration: [ 23001/ 50000] 	 Loss: 0.000232653 (0.000232917) 	 Physics Loss: 0.000024789 (0.000036530) 	 Data Loss: 0.000186917 (0.000172909) 	 BC Loss: 0.000020948 (0.000023479)
-Iteration: [ 24001/ 50000] 	 Loss: 0.000267876 (0.000229546) 	 Physics Loss: 0.000035674 (0.000035564) 	 Data Loss: 0.000206042 (0.000170932) 	 BC Loss: 0.000026160 (0.000023050)
-Iteration: [ 25001/ 50000] 	 Loss: 0.000280650 (0.000225378) 	 Physics Loss: 0.000050443 (0.000042577) 	 Data Loss: 0.000202174 (0.000160666) 	 BC Loss: 0.000028033 (0.000022135)
-Iteration: [ 26001/ 50000] 	 Loss: 0.000184614 (0.000233662) 	 Physics Loss: 0.000024796 (0.000039680) 	 Data Loss: 0.000140018 (0.000171871) 	 BC Loss: 0.000019800 (0.000022111)
-Iteration: [ 27001/ 50000] 	 Loss: 0.000205192 (0.000218997) 	 Physics Loss: 0.000037766 (0.000038122) 	 Data Loss: 0.000150366 (0.000159801) 	 BC Loss: 0.000017060 (0.000021074)
-Iteration: [ 28001/ 50000] 	 Loss: 0.000203026 (0.000218104) 	 Physics Loss: 0.000030134 (0.000034461) 	 Data Loss: 0.000156082 (0.000161949) 	 BC Loss: 0.000016810 (0.000021694)
-Iteration: [ 29001/ 50000] 	 Loss: 0.000243192 (0.000217361) 	 Physics Loss: 0.000039499 (0.000034379) 	 Data Loss: 0.000187389 (0.000162229) 	 BC Loss: 0.000016304 (0.000020752)
-Iteration: [ 30001/ 50000] 	 Loss: 0.000197665 (0.000199120) 	 Physics Loss: 0.000034120 (0.000027537) 	 Data Loss: 0.000148257 (0.000150468) 	 BC Loss: 0.000015288 (0.000021115)
-Iteration: [ 31001/ 50000] 	 Loss: 0.000176578 (0.000206602) 	 Physics Loss: 0.000030755 (0.000027054) 	 Data Loss: 0.000128774 (0.000159860) 	 BC Loss: 0.000017049 (0.000019688)
-Iteration: [ 32001/ 50000] 	 Loss: 0.000197445 (0.000210871) 	 Physics Loss: 0.000022141 (0.000032034) 	 Data Loss: 0.000155139 (0.000155882) 	 BC Loss: 0.000020166 (0.000022956)
-Iteration: [ 33001/ 50000] 	 Loss: 0.000238902 (0.000201804) 	 Physics Loss: 0.000035837 (0.000028541) 	 Data Loss: 0.000185083 (0.000153600) 	 BC Loss: 0.000017982 (0.000019664)
-Iteration: [ 34001/ 50000] 	 Loss: 0.000173185 (0.000209561) 	 Physics Loss: 0.000027357 (0.000034773) 	 Data Loss: 0.000131095 (0.000154581) 	 BC Loss: 0.000014732 (0.000020208)
-Iteration: [ 35001/ 50000] 	 Loss: 0.000186365 (0.000195387) 	 Physics Loss: 0.000022253 (0.000027022) 	 Data Loss: 0.000141791 (0.000145653) 	 BC Loss: 0.000022321 (0.000022713)
-Iteration: [ 36001/ 50000] 	 Loss: 0.000176144 (0.000215074) 	 Physics Loss: 0.000030963 (0.000043881) 	 Data Loss: 0.000127314 (0.000150593) 	 BC Loss: 0.000017866 (0.000020601)
-Iteration: [ 37001/ 50000] 	 Loss: 0.000199643 (0.000201535) 	 Physics Loss: 0.000026501 (0.000024166) 	 Data Loss: 0.000156282 (0.000156585) 	 BC Loss: 0.000016860 (0.000020784)
-Iteration: [ 38001/ 50000] 	 Loss: 0.000166938 (0.000201251) 	 Physics Loss: 0.000016581 (0.000029231) 	 Data Loss: 0.000134128 (0.000152279) 	 BC Loss: 0.000016228 (0.000019741)
-Iteration: [ 39001/ 50000] 	 Loss: 0.000201972 (0.000193635) 	 Physics Loss: 0.000033071 (0.000024761) 	 Data Loss: 0.000147885 (0.000149238) 	 BC Loss: 0.000021017 (0.000019635)
-Iteration: [ 40001/ 50000] 	 Loss: 0.000239721 (0.000207564) 	 Physics Loss: 0.000025076 (0.000039455) 	 Data Loss: 0.000197438 (0.000147420) 	 BC Loss: 0.000017207 (0.000020690)
-Iteration: [ 41001/ 50000] 	 Loss: 0.000234169 (0.000187532) 	 Physics Loss: 0.000039560 (0.000025350) 	 Data Loss: 0.000174748 (0.000143188) 	 BC Loss: 0.000019861 (0.000018995)
-Iteration: [ 42001/ 50000] 	 Loss: 0.000227852 (0.000198565) 	 Physics Loss: 0.000025449 (0.000033556) 	 Data Loss: 0.000182612 (0.000145292) 	 BC Loss: 0.000019791 (0.000019717)
-Iteration: [ 43001/ 50000] 	 Loss: 0.000194963 (0.000195270) 	 Physics Loss: 0.000021753 (0.000023661) 	 Data Loss: 0.000149994 (0.000151097) 	 BC Loss: 0.000023216 (0.000020512)
-Iteration: [ 44001/ 50000] 	 Loss: 0.000172744 (0.000185057) 	 Physics Loss: 0.000017986 (0.000025047) 	 Data Loss: 0.000136608 (0.000141385) 	 BC Loss: 0.000018149 (0.000018625)
-Iteration: [ 45001/ 50000] 	 Loss: 0.000159184 (0.000188592) 	 Physics Loss: 0.000041909 (0.000029548) 	 Data Loss: 0.000096519 (0.000139073) 	 BC Loss: 0.000020756 (0.000019971)
-Iteration: [ 46001/ 50000] 	 Loss: 0.000207590 (0.000212624) 	 Physics Loss: 0.000051468 (0.000044277) 	 Data Loss: 0.000137611 (0.000146817) 	 BC Loss: 0.000018511 (0.000021530)
-Iteration: [ 47001/ 50000] 	 Loss: 0.000175594 (0.000189197) 	 Physics Loss: 0.000038043 (0.000028039) 	 Data Loss: 0.000112131 (0.000141358) 	 BC Loss: 0.000025421 (0.000019800)
-Iteration: [ 48001/ 50000] 	 Loss: 0.000164427 (0.000198987) 	 Physics Loss: 0.000029136 (0.000036008) 	 Data Loss: 0.000117387 (0.000142856) 	 BC Loss: 0.000017904 (0.000020123)
-Iteration: [ 49001/ 50000] 	 Loss: 0.000178164 (0.000183742) 	 Physics Loss: 0.000014406 (0.000023895) 	 Data Loss: 0.000144714 (0.000140328) 	 BC Loss: 0.000019044 (0.000019518)
+Iteration: [     1/ 50000] 	 Loss: 19.575370789 (19.575370789) 	 Physics Loss: 15.844475746 (15.844475746) 	 Data Loss: 2.297609329 (2.297609329) 	 BC Loss: 1.433284044 (1.433284044)
+Iteration: [  1001/ 50000] 	 Loss: 0.025148135 (0.019106071) 	 Physics Loss: 0.003427943 (0.000862859) 	 Data Loss: 0.009048493 (0.007053738) 	 BC Loss: 0.012671700 (0.011189476)
+Iteration: [  2001/ 50000] 	 Loss: 0.021117285 (0.017542703) 	 Physics Loss: 0.000904973 (0.001242473) 	 Data Loss: 0.008763552 (0.005630504) 	 BC Loss: 0.011448760 (0.010669724)
+Iteration: [  3001/ 50000] 	 Loss: 0.008555831 (0.010197757) 	 Physics Loss: 0.001971960 (0.001689514) 	 Data Loss: 0.002369115 (0.002719815) 	 BC Loss: 0.004214756 (0.005788427)
+Iteration: [  4001/ 50000] 	 Loss: 0.004839302 (0.005516128) 	 Physics Loss: 0.002691830 (0.002357878) 	 Data Loss: 0.000913094 (0.001411880) 	 BC Loss: 0.001234378 (0.001746370)
+Iteration: [  5001/ 50000] 	 Loss: 0.005594220 (0.003661345) 	 Physics Loss: 0.003103905 (0.001776703) 	 Data Loss: 0.001234742 (0.000926072) 	 BC Loss: 0.001255573 (0.000958570)
+Iteration: [  6001/ 50000] 	 Loss: 0.000774199 (0.000953147) 	 Physics Loss: 0.000212446 (0.000259031) 	 Data Loss: 0.000440734 (0.000570357) 	 BC Loss: 0.000121019 (0.000123759)
+Iteration: [  7001/ 50000] 	 Loss: 0.000656304 (0.000798631) 	 Physics Loss: 0.000268974 (0.000291902) 	 Data Loss: 0.000272143 (0.000426179) 	 BC Loss: 0.000115187 (0.000080550)
+Iteration: [  8001/ 50000] 	 Loss: 0.000408565 (0.000631712) 	 Physics Loss: 0.000170293 (0.000232238) 	 Data Loss: 0.000186560 (0.000336785) 	 BC Loss: 0.000051712 (0.000062688)
+Iteration: [  9001/ 50000] 	 Loss: 0.000450519 (0.000572781) 	 Physics Loss: 0.000251607 (0.000207053) 	 Data Loss: 0.000168176 (0.000309249) 	 BC Loss: 0.000030736 (0.000056480)
+Iteration: [ 10001/ 50000] 	 Loss: 0.000539912 (0.000506876) 	 Physics Loss: 0.000245891 (0.000180957) 	 Data Loss: 0.000239045 (0.000273963) 	 BC Loss: 0.000054976 (0.000051956)
+Iteration: [ 11001/ 50000] 	 Loss: 0.000399381 (0.000324058) 	 Physics Loss: 0.000064519 (0.000050269) 	 Data Loss: 0.000306237 (0.000239405) 	 BC Loss: 0.000028625 (0.000034384)
+Iteration: [ 12001/ 50000] 	 Loss: 0.000251646 (0.000331715) 	 Physics Loss: 0.000040820 (0.000055971) 	 Data Loss: 0.000171246 (0.000241196) 	 BC Loss: 0.000039580 (0.000034548)
+Iteration: [ 13001/ 50000] 	 Loss: 0.000238761 (0.000315373) 	 Physics Loss: 0.000035624 (0.000052151) 	 Data Loss: 0.000175712 (0.000228743) 	 BC Loss: 0.000027424 (0.000034479)
+Iteration: [ 14001/ 50000] 	 Loss: 0.000251693 (0.000323633) 	 Physics Loss: 0.000038290 (0.000055938) 	 Data Loss: 0.000181248 (0.000235798) 	 BC Loss: 0.000032156 (0.000031897)
+Iteration: [ 15001/ 50000] 	 Loss: 0.000228392 (0.000318541) 	 Physics Loss: 0.000041682 (0.000062034) 	 Data Loss: 0.000156114 (0.000225861) 	 BC Loss: 0.000030596 (0.000030647)
+Iteration: [ 16001/ 50000] 	 Loss: 0.000306876 (0.000283628) 	 Physics Loss: 0.000052410 (0.000047850) 	 Data Loss: 0.000224056 (0.000205312) 	 BC Loss: 0.000030409 (0.000030467)
+Iteration: [ 17001/ 50000] 	 Loss: 0.000368212 (0.000276358) 	 Physics Loss: 0.000058796 (0.000045517) 	 Data Loss: 0.000263796 (0.000202822) 	 BC Loss: 0.000045620 (0.000028019)
+Iteration: [ 18001/ 50000] 	 Loss: 0.000298351 (0.000270684) 	 Physics Loss: 0.000068363 (0.000047765) 	 Data Loss: 0.000208881 (0.000195097) 	 BC Loss: 0.000021107 (0.000027822)
+Iteration: [ 19001/ 50000] 	 Loss: 0.000329470 (0.000276219) 	 Physics Loss: 0.000084358 (0.000061920) 	 Data Loss: 0.000215840 (0.000186905) 	 BC Loss: 0.000029272 (0.000027395)
+Iteration: [ 20001/ 50000] 	 Loss: 0.000263973 (0.000252286) 	 Physics Loss: 0.000050731 (0.000040489) 	 Data Loss: 0.000192507 (0.000184909) 	 BC Loss: 0.000020735 (0.000026888)
+Iteration: [ 21001/ 50000] 	 Loss: 0.000319585 (0.000257538) 	 Physics Loss: 0.000050054 (0.000049474) 	 Data Loss: 0.000246727 (0.000182599) 	 BC Loss: 0.000022805 (0.000025465)
+Iteration: [ 22001/ 50000] 	 Loss: 0.000345477 (0.000267610) 	 Physics Loss: 0.000097395 (0.000058407) 	 Data Loss: 0.000220139 (0.000182799) 	 BC Loss: 0.000027944 (0.000026404)
+Iteration: [ 23001/ 50000] 	 Loss: 0.000232651 (0.000233986) 	 Physics Loss: 0.000022819 (0.000038231) 	 Data Loss: 0.000187922 (0.000171700) 	 BC Loss: 0.000021910 (0.000024056)
+Iteration: [ 24001/ 50000] 	 Loss: 0.000268591 (0.000225045) 	 Physics Loss: 0.000039549 (0.000030829) 	 Data Loss: 0.000202421 (0.000169877) 	 BC Loss: 0.000026621 (0.000024340)
+Iteration: [ 25001/ 50000] 	 Loss: 0.000273249 (0.000237948) 	 Physics Loss: 0.000045080 (0.000054726) 	 Data Loss: 0.000197426 (0.000159267) 	 BC Loss: 0.000030743 (0.000023955)
+Iteration: [ 26001/ 50000] 	 Loss: 0.000185395 (0.000239244) 	 Physics Loss: 0.000024311 (0.000045249) 	 Data Loss: 0.000141317 (0.000170636) 	 BC Loss: 0.000019768 (0.000023359)
+Iteration: [ 27001/ 50000] 	 Loss: 0.000201321 (0.000218757) 	 Physics Loss: 0.000032250 (0.000037849) 	 Data Loss: 0.000152705 (0.000159435) 	 BC Loss: 0.000016366 (0.000021473)
+Iteration: [ 28001/ 50000] 	 Loss: 0.000206704 (0.000229271) 	 Physics Loss: 0.000031292 (0.000045533) 	 Data Loss: 0.000158541 (0.000160989) 	 BC Loss: 0.000016872 (0.000022748)
+Iteration: [ 29001/ 50000] 	 Loss: 0.000245987 (0.000217507) 	 Physics Loss: 0.000044562 (0.000035144) 	 Data Loss: 0.000184293 (0.000161256) 	 BC Loss: 0.000017132 (0.000021107)
+Iteration: [ 30001/ 50000] 	 Loss: 0.000185878 (0.000195069) 	 Physics Loss: 0.000025829 (0.000024431) 	 Data Loss: 0.000142752 (0.000148894) 	 BC Loss: 0.000017297 (0.000021744)
+Iteration: [ 31001/ 50000] 	 Loss: 0.000179065 (0.000204906) 	 Physics Loss: 0.000034364 (0.000025810) 	 Data Loss: 0.000127311 (0.000158480) 	 BC Loss: 0.000017390 (0.000020616)
+Iteration: [ 32001/ 50000] 	 Loss: 0.000209146 (0.000215421) 	 Physics Loss: 0.000035763 (0.000037535) 	 Data Loss: 0.000151337 (0.000153875) 	 BC Loss: 0.000022046 (0.000024011)
+Iteration: [ 33001/ 50000] 	 Loss: 0.000239926 (0.000197654) 	 Physics Loss: 0.000032873 (0.000025526) 	 Data Loss: 0.000187317 (0.000152185) 	 BC Loss: 0.000019736 (0.000019943)
+Iteration: [ 34001/ 50000] 	 Loss: 0.000173771 (0.000197104) 	 Physics Loss: 0.000029962 (0.000023467) 	 Data Loss: 0.000129115 (0.000153041) 	 BC Loss: 0.000014694 (0.000020596)
+Iteration: [ 35001/ 50000] 	 Loss: 0.000197769 (0.000195259) 	 Physics Loss: 0.000033580 (0.000028975) 	 Data Loss: 0.000141419 (0.000144060) 	 BC Loss: 0.000022770 (0.000022224)
+Iteration: [ 36001/ 50000] 	 Loss: 0.000173965 (0.000209618) 	 Physics Loss: 0.000030235 (0.000041283) 	 Data Loss: 0.000125020 (0.000147709) 	 BC Loss: 0.000018711 (0.000020626)
+Iteration: [ 37001/ 50000] 	 Loss: 0.000196313 (0.000212381) 	 Physics Loss: 0.000024549 (0.000035959) 	 Data Loss: 0.000154684 (0.000154815) 	 BC Loss: 0.000017080 (0.000021608)
+Iteration: [ 38001/ 50000] 	 Loss: 0.000167562 (0.000196968) 	 Physics Loss: 0.000020428 (0.000025896) 	 Data Loss: 0.000131625 (0.000151006) 	 BC Loss: 0.000015510 (0.000020066)
+Iteration: [ 39001/ 50000] 	 Loss: 0.000205250 (0.000193026) 	 Physics Loss: 0.000034347 (0.000025156) 	 Data Loss: 0.000148314 (0.000147837) 	 BC Loss: 0.000022589 (0.000020033)
+Iteration: [ 40001/ 50000] 	 Loss: 0.000235723 (0.000192707) 	 Physics Loss: 0.000024021 (0.000027160) 	 Data Loss: 0.000194599 (0.000145477) 	 BC Loss: 0.000017103 (0.000020070)
+Iteration: [ 41001/ 50000] 	 Loss: 0.000221198 (0.000181853) 	 Physics Loss: 0.000029545 (0.000022006) 	 Data Loss: 0.000170603 (0.000140985) 	 BC Loss: 0.000021050 (0.000018862)
+Iteration: [ 42001/ 50000] 	 Loss: 0.000230892 (0.000192431) 	 Physics Loss: 0.000030002 (0.000028548) 	 Data Loss: 0.000180805 (0.000143991) 	 BC Loss: 0.000020086 (0.000019892)
+Iteration: [ 43001/ 50000] 	 Loss: 0.000208748 (0.000201147) 	 Physics Loss: 0.000038923 (0.000030217) 	 Data Loss: 0.000146945 (0.000149837) 	 BC Loss: 0.000022880 (0.000021094)
+Iteration: [ 44001/ 50000] 	 Loss: 0.000169364 (0.000183193) 	 Physics Loss: 0.000015955 (0.000024874) 	 Data Loss: 0.000134557 (0.000139696) 	 BC Loss: 0.000018851 (0.000018623)
+Iteration: [ 45001/ 50000] 	 Loss: 0.000134952 (0.000182345) 	 Physics Loss: 0.000017032 (0.000026489) 	 Data Loss: 0.000098258 (0.000136620) 	 BC Loss: 0.000019662 (0.000019236)
+Iteration: [ 46001/ 50000] 	 Loss: 0.000175996 (0.000183969) 	 Physics Loss: 0.000017569 (0.000020116) 	 Data Loss: 0.000137979 (0.000144188) 	 BC Loss: 0.000020448 (0.000019664)
+Iteration: [ 47001/ 50000] 	 Loss: 0.000173612 (0.000182516) 	 Physics Loss: 0.000033127 (0.000023116) 	 Data Loss: 0.000114959 (0.000140155) 	 BC Loss: 0.000025526 (0.000019245)
+Iteration: [ 48001/ 50000] 	 Loss: 0.000159487 (0.000188146) 	 Physics Loss: 0.000023617 (0.000028470) 	 Data Loss: 0.000111686 (0.000140079) 	 BC Loss: 0.000024185 (0.000019597)
+Iteration: [ 49001/ 50000] 	 Loss: 0.000182654 (0.000184530) 	 Physics Loss: 0.000013972 (0.000025502) 	 Data Loss: 0.000147362 (0.000138891) 	 BC Loss: 0.000021320 (0.000020137)
 
 ```
 
@@ -1456,8 +1456,8 @@ Iteration: [ 49001/ 50000] 	 Loss: 0.000178164 (0.000183742) 	 Physics Loss: 0.0
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
@@ -1514,106 +1514,106 @@ reconstruct_images (generic function with 1 method)
 
 ```
 Total Trainable Parameters: 0.0725 M
-Epoch 1, Iter 39, Loss: 7306.7827148, Throughput: 31.416086 im/s
-Epoch 1, Train Loss: 11036.8886719, Time: 159.1050s, Throughput: 31.375510 im/s
-Epoch 2, Iter 39, Loss: 6005.6250000, Throughput: 2318.235610 im/s
-Epoch 2, Train Loss: 6483.9931641, Time: 2.1535s, Throughput: 2318.068528 im/s
-Epoch 3, Iter 39, Loss: 5351.8627930, Throughput: 2357.559354 im/s
-Epoch 3, Train Loss: 5669.8906250, Time: 2.1176s, Throughput: 2357.396907 im/s
-Epoch 4, Iter 39, Loss: 4734.2231445, Throughput: 2356.665641 im/s
-Epoch 4, Train Loss: 5169.3984375, Time: 2.1184s, Throughput: 2356.508887 im/s
-Epoch 5, Iter 39, Loss: 4820.4033203, Throughput: 2333.436521 im/s
-Epoch 5, Train Loss: 4858.2304688, Time: 2.1395s, Throughput: 2333.272960 im/s
-Epoch 6, Iter 39, Loss: 4369.6342773, Throughput: 2358.638923 im/s
-Epoch 6, Train Loss: 4657.7983398, Time: 2.1166s, Throughput: 2358.462778 im/s
-Epoch 7, Iter 39, Loss: 4658.2500000, Throughput: 2388.376257 im/s
-Epoch 7, Train Loss: 4521.9545898, Time: 2.0903s, Throughput: 2388.223156 im/s
-Epoch 8, Iter 39, Loss: 4480.1660156, Throughput: 2350.067677 im/s
-Epoch 8, Train Loss: 4428.2578125, Time: 2.1243s, Throughput: 2349.905205 im/s
-Epoch 9, Iter 39, Loss: 4471.7070312, Throughput: 2363.674266 im/s
-Epoch 9, Train Loss: 4343.7104492, Time: 2.1121s, Throughput: 2363.507774 im/s
-Epoch 10, Iter 39, Loss: 4121.2348633, Throughput: 2341.587568 im/s
-Epoch 10, Train Loss: 4283.3051758, Time: 2.1320s, Throughput: 2341.431504 im/s
-Epoch 11, Iter 39, Loss: 4119.3925781, Throughput: 2367.154626 im/s
-Epoch 11, Train Loss: 4236.8212891, Time: 2.1090s, Throughput: 2366.995135 im/s
-Epoch 12, Iter 39, Loss: 3994.5610352, Throughput: 2327.406234 im/s
-Epoch 12, Train Loss: 4193.9042969, Time: 2.1450s, Throughput: 2327.241448 im/s
-Epoch 13, Iter 39, Loss: 4210.0756836, Throughput: 2338.692509 im/s
-Epoch 13, Train Loss: 4167.5458984, Time: 2.1347s, Throughput: 2338.536830 im/s
-Epoch 14, Iter 39, Loss: 4154.2021484, Throughput: 2363.629439 im/s
-Epoch 14, Train Loss: 4128.1005859, Time: 2.1121s, Throughput: 2363.479494 im/s
-Epoch 15, Iter 39, Loss: 4069.2915039, Throughput: 2294.787342 im/s
-Epoch 15, Train Loss: 4094.8386230, Time: 2.1755s, Throughput: 2294.610043 im/s
-Epoch 16, Iter 39, Loss: 4231.7416992, Throughput: 2379.753983 im/s
-Epoch 16, Train Loss: 4077.3605957, Time: 2.0979s, Throughput: 2379.568991 im/s
-Epoch 17, Iter 39, Loss: 4095.9494629, Throughput: 2334.673976 im/s
-Epoch 17, Train Loss: 4048.5886230, Time: 2.1384s, Throughput: 2334.504776 im/s
-Epoch 18, Iter 39, Loss: 4066.5888672, Throughput: 2317.726226 im/s
-Epoch 18, Train Loss: 4043.8212891, Time: 2.1540s, Throughput: 2317.533821 im/s
-Epoch 19, Iter 39, Loss: 4177.1132812, Throughput: 2344.888377 im/s
-Epoch 19, Train Loss: 4021.7712402, Time: 2.1290s, Throughput: 2344.715330 im/s
-Epoch 20, Iter 39, Loss: 4045.2470703, Throughput: 2367.174698 im/s
-Epoch 20, Train Loss: 3999.0048828, Time: 2.1090s, Throughput: 2367.002895 im/s
-Epoch 21, Iter 39, Loss: 3993.5949707, Throughput: 2331.849473 im/s
-Epoch 21, Train Loss: 3988.8132324, Time: 2.1409s, Throughput: 2331.694964 im/s
-Epoch 22, Iter 39, Loss: 4047.8525391, Throughput: 2322.125078 im/s
-Epoch 22, Train Loss: 3972.3688965, Time: 2.1499s, Throughput: 2321.964130 im/s
-Epoch 23, Iter 39, Loss: 3841.8618164, Throughput: 2395.839573 im/s
-Epoch 23, Train Loss: 3961.1906738, Time: 2.0838s, Throughput: 2395.666873 im/s
-Epoch 24, Iter 39, Loss: 3806.6071777, Throughput: 2343.104255 im/s
-Epoch 24, Train Loss: 3944.3330078, Time: 2.1307s, Throughput: 2342.931472 im/s
-Epoch 25, Iter 39, Loss: 4039.0815430, Throughput: 2360.729161 im/s
-Epoch 25, Train Loss: 3934.9291992, Time: 2.1147s, Throughput: 2360.567341 im/s
-Epoch 26, Iter 39, Loss: 3839.7355957, Throughput: 2361.685095 im/s
-Epoch 26, Train Loss: 3928.6098633, Time: 2.1139s, Throughput: 2361.536462 im/s
-Epoch 27, Iter 39, Loss: 3931.6289062, Throughput: 2314.262200 im/s
-Epoch 27, Train Loss: 3918.9519043, Time: 2.1572s, Throughput: 2314.090574 im/s
-Epoch 28, Iter 39, Loss: 3915.9799805, Throughput: 2349.153277 im/s
-Epoch 28, Train Loss: 3899.4912109, Time: 2.1252s, Throughput: 2348.980654 im/s
-Epoch 29, Iter 39, Loss: 3884.8059082, Throughput: 2338.780022 im/s
-Epoch 29, Train Loss: 3910.7456055, Time: 2.1346s, Throughput: 2338.623287 im/s
-Epoch 30, Iter 39, Loss: 3923.6340332, Throughput: 2381.301032 im/s
-Epoch 30, Train Loss: 3894.0864258, Time: 2.0965s, Throughput: 2381.121486 im/s
-Epoch 31, Iter 39, Loss: 4079.9101562, Throughput: 2349.656531 im/s
-Epoch 31, Train Loss: 3891.1875000, Time: 2.1247s, Throughput: 2349.503871 im/s
-Epoch 32, Iter 39, Loss: 3868.0222168, Throughput: 2364.447003 im/s
-Epoch 32, Train Loss: 3877.3205566, Time: 2.1114s, Throughput: 2364.291347 im/s
-Epoch 33, Iter 39, Loss: 3936.6796875, Throughput: 2359.487070 im/s
-Epoch 33, Train Loss: 3867.9367676, Time: 2.1159s, Throughput: 2359.316648 im/s
-Epoch 34, Iter 39, Loss: 3745.6818848, Throughput: 2302.014961 im/s
-Epoch 34, Train Loss: 3849.2287598, Time: 2.1687s, Throughput: 2301.851727 im/s
-Epoch 35, Iter 39, Loss: 3834.5556641, Throughput: 2395.465697 im/s
-Epoch 35, Train Loss: 3865.2126465, Time: 2.0841s, Throughput: 2395.300450 im/s
-Epoch 36, Iter 39, Loss: 3749.1164551, Throughput: 2351.350829 im/s
-Epoch 36, Train Loss: 3853.2255859, Time: 2.1232s, Throughput: 2351.126929 im/s
-Epoch 37, Iter 39, Loss: 3839.9365234, Throughput: 2372.039655 im/s
-Epoch 37, Train Loss: 3831.0917969, Time: 2.1047s, Throughput: 2371.885147 im/s
-Epoch 38, Iter 39, Loss: 3921.7998047, Throughput: 2344.747364 im/s
-Epoch 38, Train Loss: 3829.2780762, Time: 2.1292s, Throughput: 2344.576701 im/s
-Epoch 39, Iter 39, Loss: 3750.3244629, Throughput: 2358.964182 im/s
-Epoch 39, Train Loss: 3827.2988281, Time: 2.1163s, Throughput: 2358.803667 im/s
-Epoch 40, Iter 39, Loss: 3693.8579102, Throughput: 2363.377851 im/s
-Epoch 40, Train Loss: 3822.8417969, Time: 2.1124s, Throughput: 2363.226871 im/s
-Epoch 41, Iter 39, Loss: 3812.9038086, Throughput: 2329.181548 im/s
-Epoch 41, Train Loss: 3818.2182617, Time: 2.1434s, Throughput: 2329.005630 im/s
-Epoch 42, Iter 39, Loss: 3786.8608398, Throughput: 2357.461406 im/s
-Epoch 42, Train Loss: 3810.3901367, Time: 2.1177s, Throughput: 2357.294460 im/s
-Epoch 43, Iter 39, Loss: 3862.0368652, Throughput: 2345.634161 im/s
-Epoch 43, Train Loss: 3809.2863770, Time: 2.1283s, Throughput: 2345.480973 im/s
-Epoch 44, Iter 39, Loss: 3811.4592285, Throughput: 2331.091665 im/s
-Epoch 44, Train Loss: 3792.4743652, Time: 2.1418s, Throughput: 2330.695433 im/s
-Epoch 45, Iter 39, Loss: 3950.4394531, Throughput: 2387.735378 im/s
-Epoch 45, Train Loss: 3791.5500488, Time: 2.0908s, Throughput: 2387.580180 im/s
-Epoch 46, Iter 39, Loss: 3802.2326660, Throughput: 2312.709548 im/s
-Epoch 46, Train Loss: 3788.3862305, Time: 2.1587s, Throughput: 2312.547859 im/s
-Epoch 47, Iter 39, Loss: 3716.7722168, Throughput: 2369.013636 im/s
-Epoch 47, Train Loss: 3788.4631348, Time: 2.1074s, Throughput: 2368.841567 im/s
-Epoch 48, Iter 39, Loss: 3810.2409668, Throughput: 2310.870232 im/s
-Epoch 48, Train Loss: 3785.7595215, Time: 2.1604s, Throughput: 2310.698089 im/s
-Epoch 49, Iter 39, Loss: 3838.5126953, Throughput: 2385.801208 im/s
-Epoch 49, Train Loss: 3774.7058105, Time: 2.0926s, Throughput: 2385.603859 im/s
-Epoch 50, Iter 39, Loss: 3854.3879395, Throughput: 2353.295115 im/s
-Epoch 50, Train Loss: 3776.7426758, Time: 2.1214s, Throughput: 2353.123206 im/s
+Epoch 1, Iter 39, Loss: 7150.7797852, Throughput: 38.946646 im/s
+Epoch 1, Train Loss: 11081.9091797, Time: 128.3446s, Throughput: 38.895286 im/s
+Epoch 2, Iter 39, Loss: 5995.3227539, Throughput: 3010.199381 im/s
+Epoch 2, Train Loss: 6460.8471680, Time: 1.6585s, Throughput: 3009.876570 im/s
+Epoch 3, Iter 39, Loss: 5354.1533203, Throughput: 3161.779160 im/s
+Epoch 3, Train Loss: 5636.8310547, Time: 1.5790s, Throughput: 3161.436387 im/s
+Epoch 4, Iter 39, Loss: 4990.1357422, Throughput: 2797.115240 im/s
+Epoch 4, Train Loss: 5148.8061523, Time: 1.7849s, Throughput: 2796.872377 im/s
+Epoch 5, Iter 39, Loss: 4680.0981445, Throughput: 3263.263841 im/s
+Epoch 5, Train Loss: 4855.8696289, Time: 1.5299s, Throughput: 3262.896678 im/s
+Epoch 6, Iter 39, Loss: 4524.3300781, Throughput: 3174.278383 im/s
+Epoch 6, Train Loss: 4650.5102539, Time: 1.5728s, Throughput: 3173.908839 im/s
+Epoch 7, Iter 39, Loss: 4546.3208008, Throughput: 3167.794046 im/s
+Epoch 7, Train Loss: 4517.5546875, Time: 1.5760s, Throughput: 3167.432239 im/s
+Epoch 8, Iter 39, Loss: 4349.6791992, Throughput: 3075.377809 im/s
+Epoch 8, Train Loss: 4410.5869141, Time: 1.6234s, Throughput: 3075.076546 im/s
+Epoch 9, Iter 39, Loss: 4237.7495117, Throughput: 3156.213781 im/s
+Epoch 9, Train Loss: 4349.8154297, Time: 1.5818s, Throughput: 3155.876495 im/s
+Epoch 10, Iter 39, Loss: 4276.9975586, Throughput: 3201.383298 im/s
+Epoch 10, Train Loss: 4289.4384766, Time: 1.5595s, Throughput: 3201.040694 im/s
+Epoch 11, Iter 39, Loss: 4228.1762695, Throughput: 3101.740235 im/s
+Epoch 11, Train Loss: 4227.7993164, Time: 1.6096s, Throughput: 3101.404843 im/s
+Epoch 12, Iter 39, Loss: 4160.1240234, Throughput: 3090.755642 im/s
+Epoch 12, Train Loss: 4206.5166016, Time: 1.6153s, Throughput: 3090.424446 im/s
+Epoch 13, Iter 39, Loss: 4119.7578125, Throughput: 3173.918943 im/s
+Epoch 13, Train Loss: 4163.7187500, Time: 1.5730s, Throughput: 3173.575938 im/s
+Epoch 14, Iter 39, Loss: 4065.5981445, Throughput: 3101.167815 im/s
+Epoch 14, Train Loss: 4103.7578125, Time: 1.6099s, Throughput: 3100.722797 im/s
+Epoch 15, Iter 39, Loss: 4243.5541992, Throughput: 3152.126495 im/s
+Epoch 15, Train Loss: 4101.9775391, Time: 1.5839s, Throughput: 3151.765886 im/s
+Epoch 16, Iter 39, Loss: 4085.2602539, Throughput: 3104.452679 im/s
+Epoch 16, Train Loss: 4071.6767578, Time: 1.6082s, Throughput: 3104.124523 im/s
+Epoch 17, Iter 39, Loss: 3953.7380371, Throughput: 3162.977060 im/s
+Epoch 17, Train Loss: 4063.1262207, Time: 1.5784s, Throughput: 3162.638327 im/s
+Epoch 18, Iter 39, Loss: 3955.7812500, Throughput: 3138.647652 im/s
+Epoch 18, Train Loss: 4021.0217285, Time: 1.5907s, Throughput: 3138.337630 im/s
+Epoch 19, Iter 39, Loss: 4043.3605957, Throughput: 2972.532855 im/s
+Epoch 19, Train Loss: 4017.5437012, Time: 1.6796s, Throughput: 2972.198242 im/s
+Epoch 20, Iter 39, Loss: 4079.2705078, Throughput: 3149.266193 im/s
+Epoch 20, Train Loss: 4002.5092773, Time: 1.5853s, Throughput: 3148.930390 im/s
+Epoch 21, Iter 39, Loss: 3937.3305664, Throughput: 3143.331304 im/s
+Epoch 21, Train Loss: 3982.3369141, Time: 1.5883s, Throughput: 3142.996766 im/s
+Epoch 22, Iter 39, Loss: 3872.3281250, Throughput: 3041.676700 im/s
+Epoch 22, Train Loss: 3959.0556641, Time: 1.6414s, Throughput: 3041.332083 im/s
+Epoch 23, Iter 39, Loss: 4048.7568359, Throughput: 3205.992568 im/s
+Epoch 23, Train Loss: 3966.7194824, Time: 1.5573s, Throughput: 3205.644560 im/s
+Epoch 24, Iter 39, Loss: 3769.9006348, Throughput: 3217.083848 im/s
+Epoch 24, Train Loss: 3945.5993652, Time: 1.5519s, Throughput: 3216.735404 im/s
+Epoch 25, Iter 39, Loss: 4058.1340332, Throughput: 3221.755327 im/s
+Epoch 25, Train Loss: 3933.8474121, Time: 1.5496s, Throughput: 3221.407853 im/s
+Epoch 26, Iter 39, Loss: 3875.4633789, Throughput: 3193.567702 im/s
+Epoch 26, Train Loss: 3931.9816895, Time: 1.5633s, Throughput: 3193.212159 im/s
+Epoch 27, Iter 39, Loss: 4057.3115234, Throughput: 3249.390691 im/s
+Epoch 27, Train Loss: 3906.4348145, Time: 1.5364s, Throughput: 3249.056893 im/s
+Epoch 28, Iter 39, Loss: 3967.0878906, Throughput: 3185.410190 im/s
+Epoch 28, Train Loss: 3907.2812500, Time: 1.5673s, Throughput: 3185.025937 im/s
+Epoch 29, Iter 39, Loss: 3894.2197266, Throughput: 3135.593851 im/s
+Epoch 29, Train Loss: 3889.7419434, Time: 1.5922s, Throughput: 3135.264713 im/s
+Epoch 30, Iter 39, Loss: 3780.4482422, Throughput: 3182.565140 im/s
+Epoch 30, Train Loss: 3883.7651367, Time: 1.5687s, Throughput: 3182.189795 im/s
+Epoch 31, Iter 39, Loss: 3851.1328125, Throughput: 3182.692854 im/s
+Epoch 31, Train Loss: 3878.6218262, Time: 1.5687s, Throughput: 3182.350369 im/s
+Epoch 32, Iter 39, Loss: 3782.5468750, Throughput: 3100.301778 im/s
+Epoch 32, Train Loss: 3868.5139160, Time: 1.6104s, Throughput: 3099.939619 im/s
+Epoch 33, Iter 39, Loss: 3906.4001465, Throughput: 3109.267448 im/s
+Epoch 33, Train Loss: 3856.1606445, Time: 1.6057s, Throughput: 3108.922579 im/s
+Epoch 34, Iter 39, Loss: 3775.7866211, Throughput: 3298.846830 im/s
+Epoch 34, Train Loss: 3860.9099121, Time: 1.5134s, Throughput: 3298.491364 im/s
+Epoch 35, Iter 39, Loss: 4084.6716309, Throughput: 3157.363663 im/s
+Epoch 35, Train Loss: 3842.2043457, Time: 1.5812s, Throughput: 3157.011851 im/s
+Epoch 36, Iter 39, Loss: 3975.8681641, Throughput: 3120.276836 im/s
+Epoch 36, Train Loss: 3836.7248535, Time: 1.6000s, Throughput: 3119.923942 im/s
+Epoch 37, Iter 39, Loss: 3722.8107910, Throughput: 3159.667374 im/s
+Epoch 37, Train Loss: 3840.1911621, Time: 1.5801s, Throughput: 3159.317432 im/s
+Epoch 38, Iter 39, Loss: 3937.9140625, Throughput: 3064.724154 im/s
+Epoch 38, Train Loss: 3844.4694824, Time: 1.6290s, Throughput: 3064.404344 im/s
+Epoch 39, Iter 39, Loss: 3782.3945312, Throughput: 3196.446618 im/s
+Epoch 39, Train Loss: 3831.0131836, Time: 1.5619s, Throughput: 3196.103118 im/s
+Epoch 40, Iter 39, Loss: 3863.2443848, Throughput: 3111.515355 im/s
+Epoch 40, Train Loss: 3815.7473145, Time: 1.6045s, Throughput: 3111.187555 im/s
+Epoch 41, Iter 39, Loss: 3808.0693359, Throughput: 3160.613655 im/s
+Epoch 41, Train Loss: 3798.5004883, Time: 1.5796s, Throughput: 3160.275428 im/s
+Epoch 42, Iter 39, Loss: 3735.1228027, Throughput: 3090.520239 im/s
+Epoch 42, Train Loss: 3793.7729492, Time: 1.6154s, Throughput: 3090.214178 im/s
+Epoch 43, Iter 39, Loss: 3791.0029297, Throughput: 3205.282888 im/s
+Epoch 43, Train Loss: 3797.9492188, Time: 1.5576s, Throughput: 3204.935034 im/s
+Epoch 44, Iter 39, Loss: 3738.1499023, Throughput: 3151.940961 im/s
+Epoch 44, Train Loss: 3800.8806152, Time: 1.5840s, Throughput: 3151.600792 im/s
+Epoch 45, Iter 39, Loss: 3841.7250977, Throughput: 3176.467578 im/s
+Epoch 45, Train Loss: 3802.4494629, Time: 1.5717s, Throughput: 3176.136549 im/s
+Epoch 46, Iter 39, Loss: 3761.6074219, Throughput: 3040.095197 im/s
+Epoch 46, Train Loss: 3786.5856934, Time: 1.6422s, Throughput: 3039.782271 im/s
+Epoch 47, Iter 39, Loss: 3636.6582031, Throughput: 3062.467622 im/s
+Epoch 47, Train Loss: 3781.7531738, Time: 1.6303s, Throughput: 3061.923038 im/s
+Epoch 48, Iter 39, Loss: 3672.2175293, Throughput: 3074.736058 im/s
+Epoch 48, Train Loss: 3770.1130371, Time: 1.6238s, Throughput: 3074.349602 im/s
+Epoch 49, Iter 39, Loss: 3735.0246582, Throughput: 3149.979715 im/s
+Epoch 49, Train Loss: 3762.2817383, Time: 1.5849s, Throughput: 3149.635706 im/s
+Epoch 50, Iter 39, Loss: 3781.1020508, Throughput: 3225.287349 im/s
+Epoch 50, Train Loss: 3784.1262207, Time: 1.5479s, Throughput: 3224.922722 im/s
 
 ```
 
@@ -1622,15 +1622,15 @@ Epoch 50, Train Loss: 3776.7426758, Time: 2.1214s, Throughput: 2353.123206 im/s
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 9V74 80-Core Processor
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1668,7 +1668,7 @@ This example is based on [GCN MLX tutorial](https://github.com/ml-explore/mlx-ex
 ┌ Warning: `replicate` doesn't work for `TaskLocalRNG`. Returning the same `TaskLocalRNG`.
 └ @ LuxCore ~/work/Lux.jl/Lux.jl/lib/LuxCore/src/LuxCore.jl:18
 Total Trainable Parameters: 0.0964 M
-Epoch   1	Train Loss: 15.483308	Train Acc: 22.1429%	Val Loss: 7.571783	Val Acc: 25.8000%
+Epoch   1	Train Loss: 15.483308	Train Acc: 22.1429%	Val Loss: 7.571782	Val Acc: 25.8000%
 Epoch   2	Train Loss: 10.125029	Train Acc: 22.1429%	Val Loss: 3.797886	Val Acc: 29.4000%
 Epoch   3	Train Loss: 4.467242	Train Acc: 37.8571%	Val Loss: 2.431701	Val Acc: 32.0000%
 Epoch   4	Train Loss: 2.424877	Train Acc: 51.4286%	Val Loss: 2.113642	Val Acc: 37.8000%
@@ -1679,7 +1679,7 @@ Epoch   8	Train Loss: 1.319321	Train Acc: 72.1429%	Val Loss: 1.505576	Val Acc: 5
 Epoch   9	Train Loss: 1.617087	Train Acc: 73.5714%	Val Loss: 1.520861	Val Acc: 61.2000%
 Epoch  10	Train Loss: 1.249781	Train Acc: 74.2857%	Val Loss: 1.519172	Val Acc: 62.0000%
 Epoch  11	Train Loss: 1.187690	Train Acc: 78.5714%	Val Loss: 1.504537	Val Acc: 62.0000%
-Epoch  12	Train Loss: 1.179360	Train Acc: 78.5714%	Val Loss: 1.547555	Val Acc: 61.8000%
+Epoch  12	Train Loss: 1.179359	Train Acc: 78.5714%	Val Loss: 1.547555	Val Acc: 61.8000%
 Epoch  13	Train Loss: 0.898748	Train Acc: 80.0000%	Val Loss: 1.608347	Val Acc: 62.0000%
 Epoch  14	Train Loss: 0.946830	Train Acc: 80.0000%	Val Loss: 1.649864	Val Acc: 61.8000%
 Epoch  15	Train Loss: 1.425960	Train Acc: 80.7143%	Val Loss: 1.633293	Val Acc: 64.4000%
@@ -1690,10 +1690,10 @@ Epoch  19	Train Loss: 0.881349	Train Acc: 82.1429%	Val Loss: 1.543069	Val Acc: 6
 Epoch  20	Train Loss: 0.750949	Train Acc: 82.8571%	Val Loss: 1.520200	Val Acc: 66.8000%
 Epoch  21	Train Loss: 0.685394	Train Acc: 83.5714%	Val Loss: 1.504100	Val Acc: 66.6000%
 Epoch  22	Train Loss: 0.611383	Train Acc: 85.0000%	Val Loss: 1.500499	Val Acc: 66.0000%
-Epoch  23	Train Loss: 0.603166	Train Acc: 84.2857%	Val Loss: 1.511355	Val Acc: 66.2000%
-Epoch  24	Train Loss: 1.565989	Train Acc: 85.7143%	Val Loss: 1.550029	Val Acc: 66.0000%
-Epoch  25	Train Loss: 0.564262	Train Acc: 88.5714%	Val Loss: 1.616223	Val Acc: 64.6000%
-Epoch  26	Train Loss: 0.524013	Train Acc: 87.8571%	Val Loss: 1.695768	Val Acc: 64.0000%
+Epoch  23	Train Loss: 0.603166	Train Acc: 84.2857%	Val Loss: 1.511356	Val Acc: 66.2000%
+Epoch  24	Train Loss: 1.565990	Train Acc: 85.7143%	Val Loss: 1.550029	Val Acc: 66.0000%
+Epoch  25	Train Loss: 0.564261	Train Acc: 88.5714%	Val Loss: 1.616223	Val Acc: 64.6000%
+Epoch  26	Train Loss: 0.524013	Train Acc: 87.8571%	Val Loss: 1.695767	Val Acc: 64.0000%
 Epoch  27	Train Loss: 0.508034	Train Acc: 88.5714%	Val Loss: 1.788847	Val Acc: 64.0000%
 Epoch  28	Train Loss: 0.621814	Train Acc: 87.8571%	Val Loss: 1.853112	Val Acc: 63.0000%
 Epoch  29	Train Loss: 0.579144	Train Acc: 88.5714%	Val Loss: 1.872776	Val Acc: 63.2000%
@@ -1702,12 +1702,12 @@ Epoch  31	Train Loss: 0.493937	Train Acc: 89.2857%	Val Loss: 1.847678	Val Acc: 6
 Epoch  32	Train Loss: 0.562605	Train Acc: 90.0000%	Val Loss: 1.800509	Val Acc: 66.0000%
 Epoch  33	Train Loss: 0.490372	Train Acc: 91.4286%	Val Loss: 1.742707	Val Acc: 66.0000%
 Epoch  34	Train Loss: 0.623590	Train Acc: 91.4286%	Val Loss: 1.702445	Val Acc: 65.8000%
-Epoch  35	Train Loss: 0.441532	Train Acc: 92.8571%	Val Loss: 1.669239	Val Acc: 66.2000%
-Epoch  36	Train Loss: 0.414883	Train Acc: 92.1429%	Val Loss: 1.649800	Val Acc: 67.4000%
+Epoch  35	Train Loss: 0.441532	Train Acc: 92.8571%	Val Loss: 1.669238	Val Acc: 66.2000%
+Epoch  36	Train Loss: 0.414883	Train Acc: 92.1429%	Val Loss: 1.649799	Val Acc: 67.4000%
 Epoch  37	Train Loss: 0.396852	Train Acc: 93.5714%	Val Loss: 1.642260	Val Acc: 68.0000%
 Epoch  38	Train Loss: 0.370066	Train Acc: 93.5714%	Val Loss: 1.644972	Val Acc: 68.2000%
 Epoch  39	Train Loss: 0.402366	Train Acc: 93.5714%	Val Loss: 1.657053	Val Acc: 68.6000%
-Epoch  40	Train Loss: 0.802922	Train Acc: 95.7143%	Val Loss: 1.677369	Val Acc: 67.8000%
+Epoch  40	Train Loss: 0.802923	Train Acc: 95.7143%	Val Loss: 1.677369	Val Acc: 67.8000%
 Epoch  41	Train Loss: 0.378652	Train Acc: 95.7143%	Val Loss: 1.707681	Val Acc: 68.0000%
 Epoch  42	Train Loss: 0.366849	Train Acc: 95.0000%	Val Loss: 1.735516	Val Acc: 68.2000%
 Early Stopping at Epoch 42
@@ -1718,15 +1718,15 @@ Test Loss: 1.518861	Test Acc: 68.8000%
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × Intel(R) Xeon(R) 6975P-C
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1820,15 +1820,15 @@ StatefulLuxLayer{Val{true}()}(
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × AMD EPYC 9V74 80-Core Processor
+  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver4)
+  LLVM: libLLVM-20.1.8 (ORCJIT, emeraldrapids)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -1999,7 +1999,7 @@ It is typically never recommended to use globals but in case you do use them, ma
 We will deviate from the standard Neural Network initialization and use `WeightInitializers.jl`,
 
 ```
-((layer_1 = NamedTuple(), layer_2 = (weight = Float32[-6.7124274f-5; -6.229725f-5; 9.968314f-5; -3.5418077f-5; 4.3315657f-5; -6.0316965f-5; -0.00014288569; 6.408641f-5; -0.00013631894; -1.3934117f-6; 0.00012065966; -7.674949f-5; 0.00010824472; 4.4477267f-5; -2.7294416f-5; -0.0001455726; 6.768418f-5; 9.001147f-6; 0.00010315759; 0.00010492346; -3.238742f-5; 0.00017594064; -8.784672f-5; 7.224774f-5; 6.106964f-5; 4.2674954f-5; -5.6527628f-5; 8.0256854f-5; 0.00022679892; -1.5206976f-5; -0.00013401233; -0.00016316945;;], bias = Float32[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), layer_3 = (weight = Float32[-9.1698486f-5 -6.4283886f-6 -0.00017889013 -0.00011870064 0.00010453874 1.7822866f-5 0.00011954693 6.249623f-6 -8.55023f-5 7.3617426f-5 -0.00022127523 -0.00014048695 -6.4832902f-6 8.366024f-5 -0.00017701129 -0.00011996745 -2.698233f-5 -0.00013959271 4.9213864f-5 7.2669f-5 1.8475208f-5 1.8776273f-5 6.689266f-5 4.994322f-5 -0.00012836843 -4.7027825f-5 -5.7524434f-5 -0.0003139512 -7.4092066f-5 -5.1655054f-5 -0.00016614632 2.2085146f-6; -2.0271173f-5 0.00012956558 1.4453628f-5 0.0001254546 0.000120091565 -8.5417356f-5 -9.5259704f-5 6.538554f-6 -1.940575f-5 7.332677f-5 -0.00015055422 0.00019280917 -0.00012961049 -1.5629257f-5 1.0714261f-5 -2.952882f-5 -0.00019329869 -8.707723f-5 -9.349855f-5 -2.310679f-5 -4.9650338f-5 -6.490249f-5 0.00010673656 -4.464425f-6 -5.1219544f-5 -2.8368659f-5 -7.861296f-5 -6.947375f-5 4.0100105f-5 9.8132f-5 7.297849f-5 -8.3183644f-5; -1.3989474f-5 -1.8058827f-5 -3.7939815f-5 1.891701f-5 6.574454f-5 0.00010092176 0.00010756187 -4.2234433f-6 3.260312f-5 7.4354226f-5 -4.2187556f-5 -0.00013940861 -0.00011045872 0.00013050168 -3.0449315f-5 1.9370871f-5 8.575265f-6 -2.204204f-5 0.00012144945 6.0630668f-5 -8.7156295f-5 4.648399f-5 4.373753f-5 -3.9068127f-6 1.52069f-5 -2.4790868f-5 1.3132066f-5 3.508076f-5 0.000109514374 -3.1476913f-5 -7.2252245f-5 -1.5610005f-5; 1.0467075f-5 0.0001951654 -3.039608f-5 0.0002224246 0.00021224949 0.0002169425 8.197458f-5 5.5950095f-5 3.2597276f-5 8.047714f-6 -5.5788987f-5 4.997381f-5 -3.3674147f-5 6.7686415f-5 -0.00017612452 -0.00015496904 8.701159f-5 -9.967754f-5 4.0162195f-6 5.3866366f-5 -2.1082427f-5 -6.6422595f-5 -7.5190655f-5 -4.50901f-5 0.00012846901 7.420616f-5 3.4871995f-5 3.4933808f-5 -5.138895f-5 0.00016426359 2.0868576f-5 -0.00011971906; 7.83143f-5 -0.00012223805 -6.957745f-5 -4.755045f-6 0.0001704737 0.00012264914 -5.0687526f-5 -7.398789f-5 1.8285058f-5 6.791513f-5 -0.00020209054 -4.436427f-6 1.9653287f-5 0.00012963542 -3.5474888f-5 -4.5899003f-5 4.614971f-5 -1.4910393f-5 5.115072f-5 -5.1098952f-5 6.9027046f-5 -0.00012443727 5.7636797f-5 0.00010105396 -9.2371774f-5 -0.00015908384 -0.00020994463 2.6301612f-5 1.2004367f-6 -4.828961f-5 8.254067f-5 -6.177408f-5; -0.00017997815 -2.820728f-5 -6.210447f-5 -7.4186255f-6 -7.257241f-5 -0.00011355114 2.3989218f-5 -1.9762161f-5 4.2187312f-5 6.372306f-6 3.284982f-5 -4.0854608f-5 0.000114907794 0.00015754484 2.8076818f-5 -0.00022303953 0.000108992426 -0.0001132718 -8.313902f-5 -2.6253605f-5 -0.00010971063 0.00015672103 -0.00014778283 8.4945386f-5 -4.6276487f-5 0.00013784543 0.0001133616 0.00012429201 -3.315635f-5 3.081642f-6 -0.00010845629 -7.390508f-5; 3.362154f-5 -5.731327f-5 -2.8938564f-5 -5.798766f-5 5.8796515f-5 -9.912204f-5 0.00016104309 -7.558839f-5 -5.0811934f-5 -1.1848799f-5 -1.1416486f-5 -0.00011156574 -0.00017178136 0.00015607837 4.906899f-5 1.1954637f-5 -4.4914355f-5 -0.00010587362 -0.00014276807 6.0198494f-5 -2.1141886f-5 5.1337818f-5 -9.252072f-5 5.19878f-6 -0.00013472266 -3.951852f-5 -2.3642672f-6 -7.987909f-5 -1.3935717f-5 -0.00019482839 -2.2365166f-5 -2.1893862f-5; -0.00011863182 -7.037643f-5 0.00011525009 -6.47997f-5 8.142336f-5 0.00011756746 -2.076132f-5 -5.9108377f-5 -9.293722f-5 -9.116047f-5 1.3779304f-5 -3.691958f-5 -0.00025971353 2.6381704f-5 0.00011764808 -6.391283f-5 -6.914039f-5 7.270747f-6 -0.00013435092 9.963454f-5 -0.0001163275 -0.00013150992 -0.00012378853 0.00011905278 2.6957881f-5 -7.992595f-7 0.0001725609 -0.00013225942 1.3779168f-5 -0.00015229525 -1.8192724f-5 0.00010336714; 0.00021684314 -5.107182f-5 0.00010085878 4.796659f-5 -3.8801285f-5 -8.0602666f-5 -3.6578487f-5 4.359651f-5 3.2065185f-5 -5.1097868f-5 -9.038337f-5 0.0002040924 2.9591813f-5 7.6467f-5 -4.071516f-5 0.00017276026 -6.887651f-5 0.000111116984 3.5858095f-5 7.763072f-6 -8.823626f-5 2.9298873f-5 -0.000102735394 0.00020960296 7.6434495f-5 -6.656284f-5 -2.5222354f-5 0.000250812 4.1419303f-6 -1.8901297f-5 9.823915f-5 -0.000115119896; -9.9337354f-5 -6.677054f-5 -3.6064277f-5 -9.19409f-5 -1.98436f-5 -2.853085f-5 -0.00014115892 -7.370125f-5 -8.76426f-5 -1.0202186f-5 5.7864945f-5 0.000163211 4.51148f-5 -5.6273413f-5 -0.0001886191 0.00021952877 0.00010752887 0.00012395432 5.7952806f-5 0.000109335604 1.0894239f-5 3.228073f-5 -0.00019091333 -0.00018663703 6.505637f-5 -0.00010251289 -1.0496701f-5 4.6255023f-5 -7.334683f-5 -6.105009f-5 -8.812797f-5 7.577007f-6; 9.2930844f-5 0.00012428038 2.1278098f-5 -0.00010277778 -0.00024288284 -1.996829f-5 -9.636204f-5 0.00014763376 -0.00016343602 6.9003196f-5 -0.0001524446 -0.00011259504 -0.00010575669 0.00011919197 1.3635332f-5 -0.0001027941 -8.621171f-7 0.00015024259 -8.268916f-5 -2.5970276f-5 8.744399f-5 -1.727233f-5 7.862642f-6 6.754673f-5 -5.4792267f-6 8.356207f-5 3.5011573f-5 0.00010187367 0.0002129666 -8.85554f-5 3.3457552f-5 -2.7855205f-5; 0.00014759193 6.950267f-5 7.672266f-5 0.00010422879 -3.1892152f-5 0.00012385337 -7.901566f-5 -5.0509566f-6 -2.159514f-5 -1.4441142f-5 9.06945f-6 -5.9565555f-5 -6.495481f-5 -7.203012f-5 0.00015123517 1.6924741f-5 -7.296491f-5 9.2938906f-5 -5.087544f-5 7.334714f-6 -2.6018926f-5 0.0001209561 -1.0651851f-6 1.484167f-5 2.0535754f-5 7.450293f-5 -5.2684918f-5 -4.6207144f-5 6.032354f-5 -8.418627f-5 5.712921f-6 -5.2811774f-5; 6.851033f-5 4.562504f-5 -0.00015306797 4.1230214f-5 5.7988706f-5 -3.2456403f-5 -9.6371485f-5 0.0001168174 0.00017427444 -8.143093f-6 -4.682585f-5 5.332696f-5 -0.00018518907 4.828921f-5 -5.0568648f-5 -1.4031086f-5 -0.00023461638 -4.059914f-5 -9.43642f-5 -3.9868853f-5 -0.00023764976 -5.5300028f-5 6.603821f-5 -2.5256211f-5 -4.5690434f-5 0.00011147743 0.00010326923 8.120901f-5 5.2561223f-5 0.000118428085 -0.0002610006 4.484881f-5; 0.00015532892 -3.964523f-5 -2.9939295f-6 0.00010704524 0.00014406335 0.00010424006 -6.868731f-5 -2.109723f-5 -0.000128197 9.495436f-5 9.905866f-5 0.00012364231 -0.0001256355 -1.14627155f-5 -1.0836857f-5 -0.00014525541 -2.5672782f-5 3.8786107f-5 5.946811f-6 4.2463795f-5 7.103594f-5 2.0569707f-5 8.652758f-5 -1.3194369f-5 2.4301056f-5 -3.9738516f-5 -4.4066583f-5 -2.5211777f-5 -4.6681507f-5 9.7501885f-5 2.5298741f-5 0.00022219932; -9.815833f-5 6.161316f-5 -8.1022525f-5 -0.00023457165 -0.00013919828 0.00012726546 -1.2131693f-5 8.659145f-5 8.550671f-5 3.5975132f-5 6.1934574f-5 0.00011964098 1.2357431f-7 -3.9687107f-5 4.3966847f-5 5.0341405f-5 -2.127535f-5 -7.117194f-6 -7.469729f-5 0.00012714842 4.9967985f-5 -0.00010467006 -4.0629562f-5 -3.3368477f-5 -4.8854392f-5 4.853989f-5 -1.4731147f-5 1.3334996f-5 -7.609892f-5 -1.6187332f-5 -0.00010190954 0.00014941086; 4.2401746f-7 -1.6191238f-5 0.00010296671 8.542887f-5 0.00017015224 1.9120458f-5 4.532624f-5 -0.00011576339 0.00013686168 0.00016312061 -4.6394172f-5 -8.5984284f-5 -1.6303145f-5 -4.3009517f-5 -9.908352f-5 0.00013570307 -8.67356f-5 7.293777f-5 0.00013225345 1.8396113f-5 -1.508412f-5 -4.5006123f-5 -1.2829234f-5 -0.00019656998 0.00011975714 -5.191494f-5 -5.9799433f-5 0.00017859827 -5.9593585f-5 7.506318f-5 0.000120374774 -0.00013150237; -3.5211986f-5 -3.002661f-5 7.413239f-5 -0.00011681275 7.422989f-5 -9.506655f-5 8.1030084f-5 4.5031293f-6 -6.320878f-5 3.8406328f-5 4.2724085f-5 -5.7992438f-5 0.00013878486 2.5603964f-5 -4.5176203f-5 -0.0001471838 0.00023414863 -6.164082f-5 0.00014013518 -4.4702705f-5 -2.4180872f-5 -0.000151264 -9.091416f-5 0.00010874023 -2.0443582f-5 -4.8534024f-5 0.00018175805 0.00011733626 0.00012999581 -3.3047752f-5 5.4818094f-5 -0.000119868535; -1.8746041f-5 -7.079163f-5 4.58078f-5 -8.016891f-5 -5.0112205f-5 -0.00017656358 5.2004234f-5 2.053824f-5 -0.0001844017 2.8741275f-5 9.854543f-5 0.000117338604 -7.0257134f-5 7.5578995f-5 -1.3024279f-5 0.00012511988 1.9448962f-5 0.00012970438 0.00024831423 0.00021737155 -9.094922f-5 5.0102193f-5 -5.6682245f-5 -3.774586f-5 -4.6731064f-5 7.01104f-5 -8.997241f-7 6.456086f-6 -5.187625f-5 0.00010401372 -0.00011715592 3.0700983f-5; -5.257681f-5 -8.042808f-5 -2.787408f-6 7.3764815f-5 0.00012835572 -2.5167587f-5 9.102925f-5 -5.854944f-5 -8.6729364f-5 -8.207426f-5 0.00012378622 6.900134f-5 5.3880645f-5 5.708797f-5 -0.00013866591 -1.6893036f-5 0.00014328296 3.115371f-5 5.9656f-5 -0.00016917288 2.3041794f-5 0.00019398119 1.3438474f-5 -7.208564f-5 4.9909257f-5 -7.791521f-5 -0.00010419088 9.083587f-5 -2.9909692f-5 0.00022521392 -4.265152f-5 -2.7802726f-5; -7.290842f-5 8.365269f-6 -0.00017655357 -5.644423f-5 -5.6295394f-5 9.257833f-5 -7.4932206f-5 8.211529f-5 -1.8583974f-5 0.00016312463 -7.34616f-6 -5.746473f-5 6.766393f-5 -5.8017307f-5 9.8526085f-5 -2.0041607f-5 -0.00012426237 -0.00015722761 -3.2010164f-6 -0.00017682841 -7.356464f-5 -7.086397f-5 -3.474286f-5 0.00014176525 -7.9379504f-5 -9.28103f-5 -1.032425f-5 -0.00019775194 0.00013548059 4.3053324f-6 -5.7769448f-5 0.00012735436; -9.6594566f-5 0.00012584655 -9.228611f-5 -0.00012692624 0.0001102382 2.0944775f-5 8.086225f-5 -6.106359f-5 -1.6875349f-5 0.00010390762 8.059516f-5 -5.3471074f-5 -9.873691f-5 -9.914259f-5 -9.962137f-5 -0.00012422823 -9.69804f-5 -7.701068f-5 -7.162075f-5 -8.511835f-5 -0.00019299774 0.00028515587 -3.5919886f-5 8.093728f-5 -0.0001417437 3.4840763f-5 2.2277292f-5 7.246946f-5 -7.145037f-5 0.00010941163 0.00016421829 7.5911526f-6; -0.00015577512 0.00020626052 4.064248f-6 4.3400036f-5 0.0001081587 2.9015348f-5 -6.36189f-5 -5.7030124f-5 -0.00016741709 -0.00011115445 -6.555527f-5 -9.473777f-6 8.859669f-5 -3.7630012f-5 0.000103448365 -4.827353f-5 -3.111551f-5 0.0001139635 -0.00022426424 -0.00011055226 -3.2364922f-5 0.00012141972 0.00017252102 0.00014010366 7.5185766f-5 -6.4871456f-5 5.201371f-5 -0.00021011941 3.4087734f-5 -4.312326f-5 -0.00010339268 -8.95154f-5; -9.774354f-5 5.2541094f-5 4.6478748f-5 -7.918107f-5 5.6418663f-5 3.2373862f-6 7.14087f-5 2.9074052f-5 0.00021195524 -9.545342f-5 -4.0744035f-5 7.717644f-5 0.0001439409 8.242329f-5 -3.9548824f-5 -7.648607f-5 5.2111725f-5 0.00016214809 8.187278f-7 -2.7514022f-6 0.00012794218 6.81376f-5 -0.00010108718 -4.4072905f-5 1.943034f-5 4.9661076f-6 -5.4606422f-5 1.4220563f-5 -8.3632396f-5 -2.7361166f-5 -9.264655f-5 4.704699f-5; 3.073799f-5 -1.553649f-5 7.3293304f-5 5.1674433f-5 9.845454f-5 1.4913034f-5 0.00010120798 -6.41446f-5 -8.822674f-5 9.924441f-6 -0.00014942436 -6.3720385f-5 -3.6335896f-5 0.00015288606 1.4855234f-5 5.386054f-6 -4.39394f-6 -4.5562523f-5 5.2022424f-5 9.9601224f-5 -0.0001912953 3.1856864f-5 2.5312254f-5 5.2272066f-5 -5.393361f-5 -0.00018539073 -7.664005f-6 -0.0001408552 -8.3106f-5 -2.1242553f-5 5.5145105f-5 -0.00012938141; 1.2306003f-5 6.4396096f-5 -4.4489225f-5 -2.991741f-5 -9.6759264f-5 -3.3776723f-5 6.9012574f-5 -6.4241517f-6 -4.2823252f-5 -3.0668765f-5 -4.873873f-5 8.21797f-5 9.2956185f-7 9.940503f-5 -2.4411896f-5 -1.8480254f-5 -0.0001921666 -5.3427953f-5 -5.5517077f-5 -7.133023f-5 -8.521508f-6 -3.090985f-5 0.00012730295 -7.688245f-5 2.1563392f-5 1.2049174f-5 7.272071f-5 7.3088722f-6 4.385688f-5 0.00013645976 0.00012119239 0.00020347895; -0.00015197467 -0.00018677766 -1.4860826f-5 -7.743613f-5 2.6340664f-5 -1.29363325f-5 -1.7386978f-5 -7.09262f-5 0.00024392955 4.9271857f-5 5.460713f-5 -8.960159f-5 0.00011438714 -6.8724657f-6 -9.57346f-5 -0.00015881546 -0.00012368397 9.7446005f-5 3.8717203f-6 -4.6256537f-5 -0.0001441954 -1.0012507f-6 -7.374815f-5 1.0563225f-5 -6.5003056f-5 0.00014892938 -1.2550083f-5 0.00010754994 -5.032655f-5 9.55759f-5 -5.5463086f-5 0.00013318127; -7.009476f-5 -0.00024034306 6.98044f-5 4.7139933f-5 3.9483773f-5 -7.1934264f-5 -0.00011739879 -0.00014491 -0.0001096738 0.00016801833 -3.292901f-5 -0.00014058068 -1.5705156f-5 -0.00016389007 -0.00013846514 -5.4323522f-5 -3.1052587f-5 0.00012070289 3.583528f-5 -5.264815f-5 -3.452451f-5 -4.5157976f-5 -2.9181374f-5 -8.991888f-5 7.623486f-5 0.00028985823 4.546977f-5 1.644577f-5 -8.646698f-5 5.3723197f-5 0.00017928658 -9.464938f-5; 0.0001885398 -5.798314f-5 -2.3766961f-5 5.5513003f-5 -4.8793878f-5 -0.0002343793 0.00018475647 0.00028820513 -4.5438566f-5 0.00014193506 -0.00015028837 1.8326949f-6 4.4840202f-5 -0.00011824373 0.00012631546 4.7687013f-6 0.00018262258 -0.00012418789 -6.1717064f-6 -7.0862625f-5 5.6107765f-5 4.7602945f-5 9.802584f-5 -9.167915f-6 -0.0001868052 4.176287f-5 -2.8298022f-5 5.1924617f-5 -2.0186417f-5 0.00018522404 0.00013443307 0.0001494152; 0.000102829676 8.055659f-5 -5.1663636f-5 0.00013169693 9.371305f-5 0.000123399 0.00021349244 4.2802156f-7 0.00010741297 -8.889503f-5 -7.256177f-5 0.00016436716 -3.895177f-5 0.00010978919 -2.6186213f-5 6.6004795f-5 -9.3755785f-5 -6.4644155f-5 -5.484469f-5 8.694454f-5 2.1135082f-7 -1.735203f-5 0.00013412225 -2.983392f-5 3.3055847f-5 -6.1181694f-5 2.7239523f-5 0.00015047028 -0.00018558594 0.00017025783 -0.00014023519 -4.0646115f-5; 0.000121113866 8.760168f-5 -8.705857f-5 0.00016363102 -3.1744246f-5 1.0198056f-5 -0.00011621357 -5.969838f-5 0.00015781619 -0.00011677632 7.9564736f-5 7.1635f-5 2.3380306f-5 0.00013842943 0.00016658471 -3.1918342f-5 9.1134716f-5 -5.7097957f-5 -5.5599023f-5 -1.9835372f-5 -0.00014439433 -7.068985f-5 2.4824361f-5 3.0043144f-5 -0.00011174938 -0.00011117435 -0.00010014174 2.7390388f-5 0.00010622758 6.414044f-5 -4.2004704f-5 -7.788108f-5; -4.4415607f-5 -9.9271085f-5 6.767869f-5 -0.00013682863 -1.9699335f-5 8.36529f-5 -4.1997453f-5 0.00032657877 -3.2272954f-5 0.0001083953 0.00024517116 1.5162132f-5 5.099274f-5 -6.3990665f-5 -3.9668354f-5 5.10716f-5 -9.8605866f-5 6.5452614f-6 -0.00020629728 7.332587f-5 0.00017643129 2.4845629f-5 -2.6318672f-5 -0.00026045807 0.00017577608 -0.00013767634 0.00011341241 8.108662f-6 0.000120893594 5.8998194f-5 -0.00014131978 2.7140206f-5; 2.037649f-5 3.9031093f-7 7.098262f-6 4.5107714f-5 3.0918661f-6 0.00010063246 -6.4096705f-5 -3.061593f-5 0.000112043796 9.2347036f-5 0.00019517404 -9.445052f-5 -6.764596f-5 2.6358344f-5 9.371884f-5 -0.00013125651 -5.0543327f-5 6.5431204f-6 -0.00020116649 -0.000103436534 -1.1975149f-5 -0.00019055327 -0.00018782903 0.00013945479 5.865631f-5 -4.271364f-5 6.794946f-5 2.8415843f-5 3.927579f-5 -5.183572f-5 8.1436556f-5 -6.184379f-5], bias = Float32[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), layer_4 = (weight = Float32[-5.9632923f-5 0.00012750192 2.0774007f-5 4.9599934f-5 -7.514241f-5 0.000106976055 7.8941746f-5 0.00022487539 1.5857026f-5 -9.167281f-5 6.340448f-5 8.400968f-6 8.271088f-6 2.0275277f-6 3.7038684f-5 -4.2869862f-5 6.310275f-5 -0.0001729766 4.0179064f-5 -2.198352f-5 -6.3607906f-5 0.00013365354 5.4026856f-5 2.5154095f-5 5.072155f-6 8.39478f-5 -0.00013302003 1.7691f-5 -8.258065f-5 -7.1303075f-5 2.1683743f-5 6.622022f-5; 1.784128f-5 -2.627173f-5 -9.207363f-5 0.00010316427 -0.00012139371 -4.7844012f-5 2.9772977f-5 -6.5442273f-6 8.9561436f-5 -0.00020635541 -6.8920745f-5 -2.3263627f-5 4.8485792f-5 1.2019691f-5 9.269479f-6 -0.00013461297 -0.00012527834 -3.8320386f-6 1.50171645f-5 8.192219f-5 5.185672f-5 -9.623567f-5 -3.8522976f-5 3.572633f-5 0.0001317489 -0.00014719347 -1.9608495f-5 0.00013471693 8.191196f-5 0.00015383614 -2.8701523f-5 6.4755504f-6], bias = Float32[0.0, 0.0])), (layer_1 = NamedTuple(), layer_2 = NamedTuple(), layer_3 = NamedTuple(), layer_4 = NamedTuple()))
+((layer_1 = NamedTuple(), layer_2 = (weight = Float32[-1.98607f-5; -2.5356623f-5; 0.00023074394; 1.5686173f-5; 0.0002250888; -9.3090195f-5; -0.000111424626; 6.7786714f-5; -0.00018587986; 8.0378886f-5; 6.2622305f-5; -3.1373467f-5; 0.00013468081; -9.571801f-5; 3.0455656f-5; 4.7520058f-5; 8.080885f-6; 0.00019089784; 7.208125f-5; -4.7552974f-5; -5.3843937f-6; -7.827796f-5; -0.00015651545; -6.180728f-5; -0.000121025405; -1.4277041f-6; -1.0360014f-5; -3.612991f-6; 7.2813775f-5; -0.000106710766; 5.3290692f-5; 1.7948478f-5;;], bias = Float32[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), layer_3 = (weight = Float32[-3.8948045f-5 3.1406318f-5 -0.00014753811 6.090864f-5 1.2905957f-6 -6.960567f-5 1.7719727f-5 -2.8016551f-5 0.00012721926 5.917397f-5 1.8027893f-5 0.00013075594 -0.00017165807 -4.039971f-5 2.1654834f-5 -7.4553674f-5 -8.470982f-5 8.228689f-5 3.0036334f-5 -0.00014534812 -0.00010917692 -0.00011280443 -3.8892144f-6 -9.382971f-5 -5.3879332f-5 5.61358f-5 0.00016709084 -3.489528f-5 0.00012290248 -0.000102631384 5.683874f-5 -2.804191f-5; 6.264082f-5 7.924766f-5 0.00018961089 -2.2507813f-5 3.259483f-5 -0.00023906514 3.5121073f-5 7.798604f-6 7.464561f-5 -1.0043392f-5 -0.00011257986 -4.501275f-6 0.00016271645 7.2652176f-5 5.8468133f-5 0.00014407166 2.0078682f-5 4.0235213f-5 4.5107303f-5 1.7380653f-5 5.9826518f-5 -4.1650685f-5 -8.7661705f-5 -3.2939213f-5 1.490403f-5 9.428409f-5 1.4087669f-5 -0.00013484292 -2.7562563f-5 7.5377815f-5 -6.358362f-5 2.0606074f-5; -5.227518f-5 5.0597722f-5 -5.9405833f-5 -0.00012618786 7.605342f-6 -0.00014728855 -6.5667504f-5 1.8271125f-5 -8.26638f-5 -1.1350412f-5 -0.00016111683 -6.912242f-6 8.35478f-5 -0.00016067944 -4.1563606f-5 5.70166f-5 -8.141059f-5 -0.00015376798 -5.6876055f-5 -4.78613f-5 -3.4046123f-5 -2.5033429f-5 -8.57208f-5 6.275904f-5 5.770023f-5 8.688242f-5 8.0659396f-5 4.3947628f-5 -7.881008f-5 4.323803f-5 -0.00019351559 -5.0777944f-5; 7.162984f-5 5.257386f-5 -3.170821f-6 -7.1427385f-5 7.229387f-5 -4.980264f-5 6.895574f-5 3.8611663f-5 -0.00018215625 6.107511f-5 6.783563f-7 -5.4682994f-5 -4.9616945f-5 -0.0001168254 0.00012221553 -5.9109647f-5 -3.607817f-5 -7.873495f-5 0.00017257332 8.498838f-5 -4.1509742f-5 1.04411165f-5 -6.3723855f-5 -0.00012612299 7.8576355f-5 0.0001942039 7.020482f-5 -8.062598f-6 -9.613483f-5 -5.940806f-5 -0.00018100736 4.1059546f-5; 3.1509397f-5 2.663345f-5 4.0249965f-6 5.88704f-5 -3.7895203f-5 0.0001270256 0.00016607634 9.03091f-5 -9.367601f-5 6.6184f-5 -0.00024375902 0.00028446832 8.553936f-5 -8.561427f-5 -7.670687f-5 -0.000117956864 8.133486f-5 0.00023780529 0.0001300345 0.00011763816 -0.00015002213 0.00013833599 -0.00015486215 -2.781872f-5 0.00012062725 0.00010771472 -8.081237f-5 -4.0715044f-5 -2.6106443f-5 0.00011849591 9.269233f-5 -9.195795f-5; 3.194196f-5 -6.50976f-5 -7.713318f-5 6.596619f-5 0.00016660983 0.00011065159 2.322717f-5 0.00018004226 7.534006f-6 -0.00011392618 -5.921382f-6 -7.1114206f-5 -3.8838712f-5 -4.9259135f-5 -0.0001069833 -5.806997f-5 -6.549327f-5 -0.00013181234 -5.0612307f-5 -1.7667993f-5 -0.000118883756 6.670214f-6 -8.83628f-6 4.0842708f-5 2.6577183f-5 -0.00020785969 1.5829504f-5 2.750718f-5 -7.541379f-5 -9.433668f-5 3.3292013f-6 0.00013698898; 6.806203f-5 8.475499f-5 -6.1894316f-5 -0.00016829465 -5.6414025f-5 1.8549903f-6 -2.231001f-5 4.288154f-5 0.00012228158 -3.507849f-5 4.6777393f-5 2.0011455f-5 -1.844638f-5 -4.5152174f-5 -0.00021459638 0.00013299318 0.00011197339 -9.104931f-6 4.7997062f-5 -0.00013885704 7.7784214f-5 -9.87241f-5 2.873126f-5 -7.436187f-5 -9.1027f-5 3.3265078f-5 -4.081033f-5 8.639489f-5 0.00030453026 -0.00010418059 -1.0763039f-5 -3.7775924f-5; -0.00012577325 -5.2814743f-5 0.000112346206 -7.591478f-5 -0.00013667287 9.488804f-5 4.5151883f-5 -6.24677f-5 2.5415105f-5 -0.000107422224 -3.2144813f-5 6.0563183f-5 -6.6348366f-5 6.0577047f-5 -4.9072056f-5 -8.471611f-5 0.000123472 -3.1865916f-6 0.0001235106 -2.9325653f-5 3.779369f-5 -2.8066668f-5 -3.9377046f-5 4.390761f-5 -7.035846f-5 -8.959242f-5 -6.9701906f-5 -2.997938f-5 -9.34227f-5 6.338702f-5 -2.6584736f-5 8.47934f-5; -1.0442874f-5 1.71541f-5 -8.3776085f-6 -0.00013216931 -1.9161589f-5 -1.0873528f-5 -5.399686f-5 -8.937746f-5 8.794081f-5 5.9728824f-5 -7.403574f-5 -0.00017143268 -0.00015988524 -0.00018161639 1.6172183f-6 -4.1014657f-5 4.3699973f-5 0.00024166964 4.0812192f-6 -1.0003976f-5 2.84005f-6 -0.000115585906 -1.1885376f-5 -2.717349f-5 -0.00020639048 -4.944308f-5 6.1532715f-5 -2.7243801f-5 0.00016499998 -8.00968f-5 -4.1715397f-5 6.2467974f-5; -0.00028076873 -3.7258793f-5 0.000111138426 -4.6855548f-5 3.380695f-5 9.964302f-5 0.00024339705 0.00010291274 -3.7459246f-5 7.0238406f-5 -0.00012637487 -4.3582193f-5 7.004449f-5 -7.3265786f-5 0.00015310696 -4.9735314f-5 -0.00015474198 -0.00013441758 -1.1379539f-5 -9.011741f-5 2.6896116f-5 -1.6053573f-5 -0.00023214889 -7.932384f-5 -0.00016104338 7.607863f-5 -6.980833f-5 -6.410112f-5 9.1385344f-5 -6.18384f-5 0.00013905978 -3.99059f-5; -0.00018382505 0.00010945919 0.00012860718 4.374373f-5 7.3730216f-6 2.4794705f-5 -0.00016037528 8.87335f-5 -0.00013620574 9.884067f-5 0.0002447461 -2.4953197f-5 1.7280414f-5 -2.1515323f-6 -1.827172f-5 4.149045f-5 2.4305176f-5 -0.00015419825 5.793404f-5 -0.00021192843 -6.4171295f-6 7.04752f-5 -0.00024709196 -0.00018810305 5.119396f-5 0.00025927954 -7.672487f-5 8.5389f-5 -0.000101565216 -0.00010890275 1.0096745f-5 0.00010503584; -8.762345f-5 -0.00012651556 -9.0950976f-5 -0.00016885436 7.1493837f-6 -9.097285f-5 -3.443668f-5 -0.00013394176 2.7708582f-5 4.8026373f-5 -0.00014378272 -0.00012555017 8.990778f-5 -5.4174005f-5 5.7161178f-5 5.2964584f-5 0.00016268366 8.668684f-5 -5.3961205f-5 -0.00011768826 -0.0001888163 8.960585f-6 -8.441156f-5 -2.7374617f-5 0.00020657471 5.245922f-6 4.1648225f-5 -0.00017354211 0.00017205904 4.969622f-5 3.1531f-5 -0.00017711472; 5.6608296f-5 7.176061f-6 2.2498987f-5 -7.602482f-7 7.030775f-5 5.6905083f-5 -0.0002126803 -1.194418f-5 0.000103424936 -3.193482f-5 7.809765f-5 0.00016052063 8.1570266f-5 -4.805267f-5 -0.00014053012 -0.00015240669 -7.385656f-5 0.00012119532 -0.0001176972 0.00011587193 0.000113206894 6.7826666f-5 -0.000113481736 0.00014664856 0.00021370934 2.1713373f-5 -0.00015873625 -1.2349752f-5 2.9881207f-5 0.00017029158 -3.6199825f-7 -0.00012224102; -4.574738f-5 0.00016235939 -9.265925f-5 -6.838f-5 -0.00015685483 0.00012716831 -0.00020019952 1.1357313f-5 -0.00016315772 -6.063843f-5 -1.0784083f-6 8.557738f-5 -0.00013760965 -0.00013636608 4.2046217f-5 -3.7368503f-5 4.0085033f-5 -0.0001659096 2.4923265f-5 5.1008003f-5 -9.6683034f-5 -8.299063f-6 -9.415036f-6 3.9822975f-5 0.00015829602 5.0327512f-6 -7.809199f-5 6.0564376f-5 5.03863f-6 -0.000105706866 0.00017292926 -4.602289f-6; -3.3431766f-5 -0.00017651316 5.7691914f-6 1.8127521f-7 0.00014863301 -3.7601458f-5 -1.7513598f-6 4.38507f-5 4.2194002f-5 -6.910503f-5 6.896806f-5 -3.996161f-5 -7.568112f-5 -1.4675644f-5 0.00012294583 3.2782744f-5 -9.628811f-7 -4.528282f-5 -0.00013650884 -4.3157823f-5 0.00015123418 0.00013262528 0.00022740428 -3.059162f-5 -5.0985967f-5 -0.00015885402 8.444128f-5 5.5021268f-5 0.00018956387 0.00022750195 0.0001317253 0.00010880994; -0.00016864129 -7.534674f-5 -9.128024f-5 0.00015866244 -4.1538096f-5 -1.4787047f-5 -0.00013095063 9.764756f-5 0.00011069428 8.08291f-5 2.58427f-5 0.00015914344 -4.228502f-5 9.845598f-5 -8.4439256f-5 -9.106001f-5 -0.00011826304 -0.00024364286 -7.726797f-5 5.98628f-6 -1.6639162f-5 6.062715f-5 -4.20298f-5 -6.643165f-5 1.5591963f-6 -3.0424666f-5 -8.537976f-5 -4.6567316f-6 0.00010368704 -0.000100540834 -7.8449666f-5 7.8967416f-5; 5.8296566f-5 -0.00027308057 -7.204267f-6 0.00014675397 0.00027648036 1.7859282f-5 -4.77101f-5 -0.00013366024 0.00013846303 -0.0001246609 9.773472f-5 0.0001468033 4.599371f-5 0.00013932315 3.4883647f-5 0.00017715964 1.580101f-6 -5.578731f-5 -4.545874f-5 -0.00017148662 -0.0001338632 4.9040325f-5 5.648733f-5 -2.4109224f-5 -7.3913296f-5 -5.4491913f-5 0.00011935418 0.00011812243 2.3741448f-5 -3.6384263f-5 5.6407756f-5 -1.9478803f-5; -7.009692f-5 6.906087f-5 -0.0001028026 -2.6591702f-5 8.385997f-5 0.00015950396 0.00015804096 0.00013447081 7.4795644f-5 -0.00015550334 -8.625343f-5 -3.404754f-6 -2.6752215f-5 -8.4784304f-5 -9.258015f-5 -3.11486f-5 -0.00014453314 -4.0415376f-5 7.414101f-5 -0.00023856964 -0.00014226882 9.269044f-6 3.101206f-5 3.5183217f-5 0.00019216829 5.824324f-5 -0.000115500094 1.30732815f-5 -6.8446854f-5 2.9167859f-5 6.6256816f-6 -5.062989f-5; -0.00018620197 2.7554827f-6 9.810223f-5 -3.865366f-5 -8.459117f-5 -7.114766f-5 7.5277174f-5 1.8854333f-5 -3.4278175f-5 0.00016305236 4.1046515f-6 -0.000121357436 -7.605283f-5 -9.850933f-6 9.394237f-6 0.00015734413 -0.0001850653 -9.9685196f-5 9.981033f-6 -9.862756f-5 8.273693f-5 -5.0583818f-5 -9.251053f-6 -9.0687594f-5 -0.00018219992 -8.9613684f-5 -8.498885f-5 1.7195056f-5 -3.452064f-5 6.839515f-5 2.055135f-5 -0.000100013895; -0.00011373299 -1.2426326f-5 7.928497f-5 -2.4727811f-5 3.7963102f-5 -4.725991f-5 -0.00018457015 -5.1498732f-6 6.8317546f-5 4.9330298f-5 8.659304f-5 -5.4258388f-5 0.00023763848 0.00016018354 3.7531695f-6 -0.000114239454 0.00018051646 -6.8291585f-5 2.722112f-5 0.00014812841 -8.376409f-5 0.000104724255 1.8682913f-5 -2.9096698f-5 -2.3508308f-5 0.00011855769 0.00020197453 3.4906993f-6 4.3156288f-5 4.6725043f-5 5.728521f-5 -2.6961385f-5; -6.478574f-6 0.00020915116 -4.296573f-5 1.499512f-5 -3.453973f-5 9.6139585f-5 3.4174163f-6 4.0272556f-5 -1.1855567f-5 -7.239035f-6 0.000108324995 -3.4415236f-5 -0.00012400614 2.6365495f-5 -0.00015695798 0.00019880872 -2.6119922f-5 5.490075f-6 6.704483f-5 -6.5524364f-5 -2.6571784f-5 1.8543727f-5 6.480619f-5 -0.00010166361 0.000109116925 -6.8629095f-5 -0.00015085199 6.882391f-5 6.8529764f-5 -0.0001383009 -5.149342f-5 -7.589158f-5; 9.365789f-5 -6.64715f-5 -5.404774f-5 -3.5576162f-5 1.6230553f-5 -3.9080292f-5 -0.00011488226 -3.0771465f-5 2.0055757f-5 9.598706f-5 -0.0001333 4.214005f-5 0.00011935808 7.909369f-5 -2.2526343f-5 -0.0001351644 -5.807596f-5 -0.00014880797 0.00010830925 9.635487f-5 0.00016381669 -0.000129466 -5.7163714f-5 1.5520093f-6 7.175753f-5 -7.240581f-5 -3.252282f-5 -3.485543f-5 -3.4564746f-5 -9.679062f-5 -6.64814f-5 -7.380438f-6; -7.64887f-6 -6.364731f-5 8.946857f-5 -8.8654415f-5 -9.90507f-5 6.334899f-5 3.8009293f-5 -2.6204494f-5 4.7036876f-5 -3.8650152f-5 0.00010080107 -0.00011806282 -0.00010770732 -4.704003f-5 -0.00012773914 -3.689583f-5 1.0231878f-5 0.00033514318 -9.349217f-5 -3.183712f-7 0.00020537704 -1.6683443f-5 -2.1488559f-5 8.894711f-5 -1.7546508f-5 -1.0009096f-5 0.00010630515 -3.5347708f-5 6.111923f-5 -0.00013409845 3.6393187f-5 0.00019243236; 8.8100656f-5 7.416841f-5 -2.2931f-5 6.385204f-5 -1.8981431f-5 -1.8842757f-5 7.988951f-5 0.00013150967 0.00017456996 0.0001327231 -0.0002050783 0.00022474006 0.0002984079 4.3694417f-5 -8.362987f-5 8.028711f-5 -9.329937f-6 0.000105013954 -6.162461f-5 -7.18386f-5 -7.927057f-5 5.5008422f-5 0.00014159178 3.0911324f-5 9.9158045f-5 -1.4263294f-6 -0.00013156589 -2.083048f-5 -2.2838933f-5 -0.00019521441 -1.223334f-5 -6.0889893f-6; 5.83675f-5 6.107034f-5 -2.4592675f-5 -5.281849f-5 4.246422f-5 -9.03364f-6 -3.7666676f-5 2.0031246f-6 0.00018136851 -7.765553f-5 -7.7940225f-5 -0.00014462347 0.00011929919 -6.297286f-5 3.8258553f-5 0.00014128548 7.0476985f-5 -0.000118855816 0.000117615695 8.204608f-5 -0.00016575701 -1.087512f-5 4.7853726f-5 -0.00017866307 1.583869f-5 6.4492684f-5 9.072549f-5 -3.5519934f-5 -0.00011479288 -2.64921f-5 9.401111f-5 2.8526789f-5; -6.256754f-5 -9.219162f-5 -0.00012776579 -1.318792f-5 -5.496468f-5 -5.9644397f-5 -9.421579f-5 0.000119433396 -0.00014715859 3.127064f-5 -0.00024457596 -8.606581f-5 -6.6144654f-5 -0.000103445185 -0.000107689724 -6.1423576f-5 -0.0001796386 -1.1895699f-5 2.3455796f-5 -3.6234982f-5 1.6525573f-5 4.254242f-5 0.00014411024 0.00013551075 9.19021f-6 6.554709f-5 5.615776f-5 0.00010043842 -3.7239883f-5 7.170546f-5 0.00012061982 -0.00021173518; 1.2151393f-6 0.00013625747 2.2811894f-6 1.3057578f-5 -4.1367748f-5 8.225195f-5 0.00012741872 -0.00012582574 3.0091898f-5 2.6706351f-5 -8.684005f-5 9.415754f-5 9.5176125f-5 4.707892f-5 3.7952115f-5 -2.7347038f-5 -0.00012365663 5.4528623f-6 4.3895416f-5 -5.22771f-5 -3.2416483f-5 2.0070997f-6 -0.000104767605 6.803336f-5 2.6794061f-5 -1.9505178f-5 -5.214807f-5 6.777261f-5 0.00010945329 -0.00014392649 9.5615236f-5 -0.0001355581; 0.00015494856 0.00016058933 -6.33614f-5 -2.2992837f-5 6.622366f-5 3.204323f-5 7.817742f-6 -0.0001948203 -1.925109f-5 -2.4328214f-5 7.32189f-5 0.00020262046 7.22798f-6 -6.2509906f-5 0.0003091371 2.5687867f-5 -1.3746725f-5 0.000118323704 -0.00017027475 -0.00012980864 0.00011651339 -4.3760538f-6 7.035504f-5 0.00014136027 -0.00010255746 -3.101084f-5 -0.00010212954 -2.7416048f-5 -6.705777f-5 4.560299f-5 -0.00010902909 1.9102627f-5; 0.00017693824 -0.00010819028 -0.00019608736 0.000116347 9.873547f-5 1.3969044f-5 9.138585f-5 -4.9926784f-5 -1.4723445f-5 -0.00024028488 -0.00010201122 -4.6400608f-5 -4.4277698f-5 0.00016235576 0.00016551408 -4.8478487f-5 2.3380491f-5 -1.1214124f-5 -0.00028925916 -0.00014929948 -5.993504f-5 2.9639608f-5 0.00010822484 -3.3564746f-5 -0.00013099652 0.00019690406 -5.5775356f-5 -2.8421688f-5 -4.1339776f-5 0.00019413953 3.537724f-5 -2.5320012f-5; 7.302342f-5 -0.0001484062 4.2505697f-5 -5.170566f-5 -0.00010366503 2.0248528f-6 8.231824f-6 3.7867147f-5 -0.00011743826 -8.438063f-6 -2.3051429f-5 -0.00015061804 -0.00017258059 9.9979065f-5 -6.8314126f-5 3.2011947f-5 -0.00011686689 0.00018869463 -2.6356782f-5 4.0527306f-5 -4.9734743f-5 -5.2399588f-5 9.644877f-5 2.1440717f-5 -0.00011112921 -2.9370138f-5 9.3869285f-6 -2.0311236f-5 1.2517318f-6 -0.00028841395 -8.406394f-5 6.1035113f-5; -3.1459178f-6 -7.911971f-5 0.00016267884 -0.00011324686 -9.2700415f-5 -0.00013862575 -6.744554f-5 -5.915912f-5 4.1313022f-5 5.5736535f-5 9.935945f-5 0.00014424098 4.143007f-6 -5.9698592f-5 7.954979f-6 -1.7219621f-5 -9.044097f-6 -1.1015756f-7 -1.2797462f-5 -2.0329051f-5 7.167747f-5 1.3599068f-5 -8.3120714f-5 -0.00014546578 -2.8752547f-5 -0.00013205256 -5.957033f-5 -9.844726f-5 3.6466183f-5 -4.1522308f-5 -9.752308f-5 -9.0872236f-5; 8.545877f-5 -6.399222f-5 0.000114991395 -0.00013572248 -3.1778014f-5 7.494253f-5 5.310608f-5 -1.4698562f-6 -1.7950755f-5 -0.00022026103 8.633515f-5 -6.609797f-5 4.618405f-5 5.768914f-5 0.00011586817 8.408919f-5 -5.882481f-5 -0.0001416 5.0020688f-5 -3.0415467f-5 2.6533382f-5 -0.00011403749 1.5941168f-5 0.00012216411 -6.704453f-5 -5.9448088f-5 0.00013363092 0.00023234662 -0.00012784422 0.000128195 -0.00017532185 -7.320393f-6], bias = Float32[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]), layer_4 = (weight = Float32[-5.0794406f-5 -4.5779496f-5 9.531138f-6 2.6605358f-5 -2.6274362f-5 -6.3617874f-5 1.8772854f-6 8.401522f-6 -7.460472f-5 7.296024f-5 0.00012583005 -7.029701f-5 0.00010220744 -9.2830946f-5 3.1569707f-5 0.00014386624 -0.00015603514 -5.114331f-5 -0.00013982643 -5.8092617f-5 -2.0243904f-5 3.4210494f-5 -0.00015262658 2.4349314f-5 9.954173f-5 -2.106182f-5 -1.730744f-5 -0.00015210519 6.525006f-5 0.00013063938 -7.956335f-5 -0.00010438707; -0.00021103019 2.4235811f-5 0.00028441712 -0.00011571843 0.00018170476 0.00015843216 5.6279765f-5 -5.5242195f-5 -3.868375f-5 -0.00012928373 3.236887f-5 9.017249f-5 -0.00022071088 -3.0890118f-5 0.00012143701 -3.4766017f-6 0.00015604298 3.9446626f-5 -7.680383f-5 -0.00010554378 -2.7207087f-5 -3.5759134f-5 3.0174342f-5 -6.819178f-5 -4.4099612f-5 7.040823f-5 -8.8589595f-6 3.9966017f-6 -4.210957f-5 -2.3426082f-5 0.000101088524 0.00015357626], bias = Float32[0.0, 0.0])), (layer_1 = NamedTuple(), layer_2 = NamedTuple(), layer_3 = NamedTuple(), layer_4 = NamedTuple()))
 ```
 
 Similar to most deep learning frameworks, Lux defaults to using `Float32`. However, in this case we need Float64
@@ -2033,7 +2033,7 @@ Next, we define the objective (loss) function to be minimized when training the 
 Warmup the loss function
 
 ```
-0.0007335381913461128
+0.0007021267106892841
 ```
 
 Now let us define a callback function to store the loss over time
@@ -2044,7 +2044,7 @@ Training uses the BFGS optimizers. This seems to give good results because the N
 
 ```
 retcode: Success
-u: ComponentVector{Float64}(layer_1 = Float64[], layer_2 = (weight = [-6.712427420988198e-5; -6.229725113366137e-5; 9.968313679549369e-5; -3.541807745925034e-5; 4.331565651228304e-5; -6.031696466378461e-5; -0.0001428856921846391; 6.40864091109298e-5; -0.00013631893671105396; -1.3934117077958741e-6; 0.00012065965711360727; -7.67494930185455e-5; 0.00010824471974036521; 4.4477266783365955e-5; -2.7294416213402597e-5; -0.0001455726014681336; 6.768418097626322e-5; 9.00114719114684e-6; 0.00010315758845522822; 0.00010492346336829226; -3.2387419196263415e-5; 0.0001759406441123519; -8.784671808819427e-5; 7.224774162759122e-5; 6.10696370130282e-5; 4.267495387467394e-5; -5.6527627748454824e-5; 8.025685383443296e-5; 0.00022679891844747438; -1.520697605879609e-5; -0.00013401232718010585; -0.0001631694467505514;;], bias = [-2.169227654159119e-16, -6.020899058116554e-17, 1.7633978791398492e-16, -8.586183943192044e-17, -6.651653746624071e-18, -1.5576102903211973e-17, -1.7380248468540403e-16, 1.2674205095026132e-16, -1.4086359693415989e-16, 8.12895071806639e-19, 1.301665873803469e-16, -2.0192251449070171e-16, 1.1551723468757024e-16, -5.8962731249022284e-18, -7.063841039690685e-18, -1.9179637623704574e-16, 1.0558232978732319e-16, 1.1118254722918762e-17, 1.4982165003610277e-16, 3.5308255418278144e-17, -5.4300781832171956e-17, 7.164076786017824e-17, -7.27348306760188e-17, -9.545048593802655e-17, 1.2002891094198199e-16, -9.025651778192825e-18, 1.9279913954324227e-17, 3.3254320472740427e-16, -1.6238525922043886e-17, -4.365491306934663e-17, -1.5593271260133397e-16, 8.210183635638748e-18]), layer_3 = (weight = [-9.17046740729608e-5 -6.434576302699552e-6 -0.00017889631586933007 -0.00011870682962092897 0.00010453255211847634 1.7816677914533466e-5 0.00011954074264886619 6.243435141523554e-6 -8.550849039656653e-5 7.361123838141912e-5 -0.0002212814174205107 -0.00014049314219357766 -6.489477950356207e-6 8.365405350138253e-5 -0.00017701747443846854 -0.00011997363932513646 -2.6988518097485673e-5 -0.0001395988978989758 4.920767654346946e-5 7.266281003047498e-5 1.8469020265332468e-5 1.8770084839552713e-5 6.688647093631377e-5 4.9937033086619456e-5 -0.00012837461278161793 -4.703401233622084e-5 -5.753062165661648e-5 -0.0003139573850281744 -7.409825363040378e-5 -5.1661241254476587e-5 -0.00016615250521190205 2.2023269006427487e-6; -2.027283557084628e-5 0.00012956391907379224 1.4451965000141023e-5 0.00012545293026220106 0.00012008990194032053 -8.5419018831214e-5 -9.526136676697838e-5 6.536890907103383e-6 -1.9407413163324275e-5 7.332511046284791e-5 -0.00015055587977088217 0.00019280750308268074 -0.00012961215219377858 -1.5630920132150903e-5 1.071259845217481e-5 -2.953048209576672e-5 -0.0001933003554205573 -8.707889031769722e-5 -9.350021395051296e-5 -2.31084526950622e-5 -4.965200099662838e-5 -6.490415074778929e-5 0.00010673489629140524 -4.466087773958829e-6 -5.122120677527787e-5 -2.8370321559248614e-5 -7.861462330596365e-5 -6.947540936210794e-5 4.0098442297577505e-5 9.813033426495264e-5 7.29768249237819e-5 -8.318530711960492e-5; -1.3987970227096423e-5 -1.805732328073343e-5 -3.7938311755788104e-5 1.8918513056928296e-5 6.574604511690667e-5 0.0001009232629133507 0.00010756337459162246 -4.2219398107379634e-6 3.260462207100811e-5 7.435572941751654e-5 -4.21860521907387e-5 -0.00013940711043112765 -0.00011045721740964007 0.0001305031811046541 -3.0447811617409563e-5 1.9372374559965482e-5 8.576768856367333e-6 -2.204053718166927e-5 0.00012145095123407344 6.063217104958266e-5 -8.715479172103656e-5 4.648549391850681e-5 4.3739034559913554e-5 -3.905309234757983e-6 1.5208403134532459e-5 -2.478936486447816e-5 1.3133569233399333e-5 3.5082263899605064e-5 0.0001095158778173734 -3.147540966317567e-5 -7.225074197202434e-5 -1.5608501520263317e-5; 1.0470605544680267e-5 0.00019516892784507276 -3.0392550301053295e-5 0.00022242812842363123 0.00021225302184233003 0.00021694602905539154 8.197810670591173e-5 5.595362522056559e-5 3.2600806249514755e-5 8.051244136584072e-6 -5.578545683763962e-5 4.997733917319243e-5 -3.367061658880388e-5 6.76899449410803e-5 -0.0001761209918675044 -0.00015496550482001963 8.701512119499215e-5 -9.967401133850451e-5 4.019749709390482e-6 5.386989646124091e-5 -2.107889709237843e-5 -6.641906516397441e-5 -7.518712523394445e-5 -4.508656861959852e-5 0.0001284725381503748 7.420969045254897e-5 3.487552525824273e-5 3.493733815615029e-5 -5.1385419695932525e-5 0.00016426712095038713 2.087210627561467e-5 -0.00011971552744743916; 7.831290263850451e-5 -0.0001222394466313515 -6.957884483569778e-5 -4.756439415428867e-6 0.0001704722990834163 0.0001226477498275245 -5.068892000423743e-5 -7.398928295885951e-5 1.82836638995764e-5 6.791373294247319e-5 -0.00020209193184570672 -4.43782113877551e-6 1.9651893177005252e-5 0.00012963402246525605 -3.5476282340893135e-5 -4.590039765759334e-5 4.614831692008514e-5 -1.4911786769586528e-5 5.114932633289625e-5 -5.1100346303493316e-5 6.902565206103078e-5 -0.00012443866302788706 5.763540235050379e-5 0.00010105256938543413 -9.237316857622762e-5 -0.0001590852306836276 -0.00020994602250000308 2.63002175924398e-5 1.1990425090961834e-6 -4.829100448121301e-5 8.253927358594611e-5 -6.177547488192744e-5; -0.0001799796861653713 -2.82088200968259e-5 -6.210600777403492e-5 -7.420165913847836e-6 -7.257394982143748e-5 -0.00011355268152538112 2.3987677466455082e-5 -1.976370158654505e-5 4.218577150614392e-5 6.370765547850614e-6 3.2848280441343814e-5 -4.0856147918293814e-5 0.00011490625392771375 0.00015754330006320522 2.8075277712284238e-5 -0.0002230410734248761 0.00010899088583546379 -0.00011327334296065916 -8.314056113003758e-5 -2.6255145441880323e-5 -0.00010971216916214228 0.0001567194870383114 -0.0001477843740779456 8.494384592058792e-5 -4.6278027823338075e-5 0.0001378438922053624 0.0001133600620029922 0.00012429047119230747 -3.3157890086181614e-5 3.0801016216142795e-6 -0.00010845783044923666 -7.390662149399659e-5; 3.361720689015255e-5 -5.731760587052738e-5 -2.8942899126302453e-5 -5.799199619189572e-5 5.8792180306291005e-5 -9.912637154314067e-5 0.00016103875702274206 -7.559272319752056e-5 -5.081626853180202e-5 -1.1853133520101252e-5 -1.1420820675002874e-5 -0.00011157007805279467 -0.0001717856922649977 0.00015607403644850843 4.90646542576254e-5 1.1950301876913806e-5 -4.4918690155942106e-5 -0.00010587795816803255 -0.00014277240382481638 6.019415911312925e-5 -2.1146221234567907e-5 5.133348337868959e-5 -9.25250552708538e-5 5.194445174379599e-6 -0.0001347269991410276 -3.95228545411828e-5 -2.368601945752598e-6 -7.988342816217735e-5 -1.3940051877264502e-5 -0.00019483272456539676 -2.2369500703375637e-5 -2.1898196910925875e-5; -0.00011863510086766442 -7.037971305760619e-5 0.00011524680952209626 -6.480298258464194e-5 8.142007494245378e-5 0.00011756418019433416 -2.0764601564548757e-5 -5.9111659417227315e-5 -9.294050038657517e-5 -9.116375519295698e-5 1.3776021781846864e-5 -3.6922862697223564e-5 -0.0002597168139494599 2.6378421474529567e-5 0.00011764479780469624 -6.391610883507034e-5 -6.914367337810798e-5 7.267464874184209e-6 -0.00013435420338861917 9.963125842990116e-5 -0.00011633078326338334 -0.00013151320387473314 -0.00012379181213543407 0.00011904949418169523 2.69545991010304e-5 -8.025417549822918e-7 0.00017255762134811705 -0.0001322627002685962 1.3775885357680748e-5 -0.00015229853385461016 -1.819600662780427e-5 0.0001033638610657819; 0.00021684684767453718 -5.106811071097987e-5 0.00010086248809304147 4.7970299842499154e-5 -3.879757563051661e-5 -8.05989562061533e-5 -3.657477785536369e-5 4.360021781824364e-5 3.2068894565514646e-5 -5.1094158639233954e-5 -9.03796622290326e-5 0.00020409611030547495 2.959552190506209e-5 7.64707060304573e-5 -4.071145079730766e-5 0.00017276397417363338 -6.887279736045039e-5 0.00011112069338626554 3.58618039760736e-5 7.766781404567184e-6 -8.823254896494354e-5 2.9302582756544716e-5 -0.00010273168439678519 0.00020960667321989946 7.64382043277926e-5 -6.655913015062807e-5 -2.5218645110065652e-5 0.0002508157180861619 4.145639618092998e-6 -1.8897587811142868e-5 9.824285958957876e-5 -0.00011511618643935872; -9.933975966790216e-5 -6.677294446065595e-5 -3.606668256482137e-5 -9.194330491967276e-5 -1.9846004629775024e-5 -2.8533256095517984e-5 -0.00014116132374994596 -7.370365788604619e-5 -8.764500385524988e-5 -1.0204591358465759e-5 5.786253963804205e-5 0.00016320860153852616 4.511239525952486e-5 -5.62758185472684e-5 -0.0001886215076004509 0.00021952636156555188 0.00010752646189272886 0.00012395191437887158 5.7950400464209054e-5 0.00010933319858365748 1.0891833103110288e-5 3.227832270994535e-5 -0.00019091573345151932 -0.00018663943488293722 6.505396153867662e-5 -0.00010251529316095369 -1.049910666127547e-5 4.6252617853197034e-5 -7.334923871466465e-5 -6.10524919969388e-5 -8.813037571173493e-5 7.574601699786696e-6; 9.293093179921295e-5 0.00012428047202164917 2.127818524358453e-5 -0.000102777696071559 -0.00024288275736281036 -1.9968203475133958e-5 -9.636195309822817e-5 0.00014763385124141957 -0.00016343593588927192 6.900328307282797e-5 -0.00015244451051940565 -0.00011259494922952125 -0.00010575660408604305 0.00011919206016800047 1.3635419321229324e-5 -0.00010279401604448817 -8.62029680053587e-7 0.0001502426749478156 -8.268907541306102e-5 -2.5970188204798565e-5 8.744407395469641e-5 -1.7272242900351342e-5 7.862729119818105e-6 6.754681825740867e-5 -5.479139332880475e-6 8.356215411667394e-5 3.501166074174134e-5 0.00010187376037110243 0.00021296668282347268 -8.85553162394961e-5 3.3457639886630785e-5 -2.785511779321281e-5; 0.00014759346910202053 6.950421035205155e-5 7.672420130026363e-5 0.00010423033332833361 -3.189061002424676e-5 0.0001238549152380709 -7.901412076402214e-5 -5.049414574869316e-6 -2.1593598411107838e-5 -1.443960039844401e-5 9.070992256478171e-6 -5.956401267988567e-5 -6.495326719098976e-5 -7.202857572204196e-5 0.00015123671570242675 1.6926283443772387e-5 -7.296336892844072e-5 9.29404481771342e-5 -5.087389630583314e-5 7.3362561683695865e-6 -2.6017384278501352e-5 0.00012095764346800456 -1.0636430611452078e-6 1.484321224913307e-5 2.0537295732965308e-5 7.450447397920547e-5 -5.2683376032773506e-5 -4.620560188280407e-5 6.032508050470226e-5 -8.418472911082816e-5 5.7144629513112914e-6 -5.281023235378858e-5; 6.850846956490202e-5 4.562317816430328e-5 -0.0001530698328790535 4.122835424618261e-5 5.7986845502224444e-5 -3.245826256920974e-5 -9.637334470629993e-5 0.00011681553850189421 0.00017427257524810322 -8.144952618981765e-6 -4.6827711332521454e-5 5.332509944105268e-5 -0.00018519093019881178 4.8287350080269136e-5 -5.057050758501149e-5 -1.4032945830186579e-5 -0.00023461824194987636 -4.060100137599419e-5 -9.436606079566257e-5 -3.9870713510251936e-5 -0.00023765161778306206 -5.530188819851387e-5 6.603634655016331e-5 -2.525807132065124e-5 -4.569229450885592e-5 0.00011147556768969133 0.00010326737073023388 8.120714745723423e-5 5.2559363109848466e-5 0.00011842622451490128 -0.00026100245041765725 4.484694990220555e-5; 0.00015533196232832709 -3.9642186725122964e-5 -2.9908856092758518e-6 0.00010704828559506749 0.00014406639342747632 0.00010424310562053524 -6.868426612960153e-5 -2.109418642679915e-5 -0.00012819395965812523 9.495740482203851e-5 9.906170702856637e-5 0.0001236453560934549 -0.00012563245878004513 -1.1459671672799241e-5 -1.0833812898214695e-5 -0.00014525236952500476 -2.5669737856097396e-5 3.878915117208094e-5 5.949854990151404e-6 4.246683851784121e-5 7.103898200990717e-5 2.0572750823003236e-5 8.653062354392724e-5 -1.3191325028621172e-5 2.430410017519541e-5 -3.973547177769237e-5 -4.4063538784702666e-5 -2.5208733181664578e-5 -4.6678463381606004e-5 9.75049285855347e-5 2.5301784940206316e-5 0.00022220236382530404; -9.81586843410371e-5 6.16128028921918e-5 -8.102288011301751e-5 -0.00023457200477438591 -0.00013919863595234766 0.00012726510722116984 -1.2132048868954593e-5 8.659109262210738e-5 8.550635648119851e-5 3.597477661954613e-5 6.193421831979958e-5 0.00011964062396130966 1.2321887921793477e-7 -3.968746277693262e-5 4.396649201210971e-5 5.0341049427368344e-5 -2.127570478493386e-5 -7.11754937598456e-6 -7.469764277644891e-5 0.00012714806616698893 4.996762909271209e-5 -0.00010467041902316932 -4.0629917566697136e-5 -3.336883200987739e-5 -4.8854747365261905e-5 4.853953323603072e-5 -1.4731502051440147e-5 1.333464042530611e-5 -7.609927597528285e-5 -1.618768765198622e-5 -0.00010190989887647682 0.00014941050285400572; 4.2612633912789115e-7 -1.6189128710017755e-5 0.00010296881986484426 8.543097532290191e-5 0.0001701543503620767 1.912256697303145e-5 4.5328348951225714e-5 -0.00011576127986720801 0.00013686378837497807 0.0001631227194045788 -4.6392063504967926e-5 -8.598217506026078e-5 -1.6301036576108077e-5 -4.30074080761418e-5 -9.908140897116432e-5 0.0001357051794364089 -8.673349044350045e-5 7.293988050130434e-5 0.00013225556062004048 1.8398221745672187e-5 -1.5082010813989341e-5 -4.5004014519006174e-5 -1.2827125156245245e-5 -0.0001965678686794743 0.00011975924893683743 -5.191283094993673e-5 -5.9797324193119734e-5 0.00017860038382402427 -5.959147643831118e-5 7.506528958381381e-5 0.00012037688315082286 -0.0001315002603043867; -3.5210854079480455e-5 -3.0025477357696684e-5 7.413352115298499e-5 -0.00011681161730331172 7.423101898501799e-5 -9.506541708498154e-5 8.103121628271842e-5 4.504261156114264e-6 -6.32076512232001e-5 3.8407459683811835e-5 4.2725216658876144e-5 -5.799130620681656e-5 0.00013878599249045177 2.560509575749917e-5 -4.517507066731128e-5 -0.00014718267219388463 0.00023414975704844185 -6.163968963329444e-5 0.000140136308360238 -4.4701573173656816e-5 -2.4179740179817022e-5 -0.0001512628691528548 -9.091302807456855e-5 0.00010874135888633368 -2.0442450008260898e-5 -4.853289236444806e-5 0.00018175918059176892 0.00011733739349045797 0.0001299969412827234 -3.304662048714003e-5 5.4819226093679225e-5 -0.00011986740308595625; -1.874449361770938e-5 -7.079008600107421e-5 4.5809346657326815e-5 -8.016736200210531e-5 -5.0110657584303246e-5 -0.0001765620351665748 5.2005781354224954e-5 2.0539787611192636e-5 -0.00018440014781795285 2.874282227872576e-5 9.854697901623687e-5 0.00011734015180132222 -7.025558687878264e-5 7.558054249835272e-5 -1.3022731481616923e-5 0.00012512143194776056 1.9450509453741205e-5 0.00012970592552897684 0.0002483157780357506 0.0002173730948111842 -9.094767546179587e-5 5.010374053248664e-5 -5.668069815278276e-5 -3.774431269398054e-5 -4.6729516443014336e-5 7.011194730744777e-5 -8.981767809416429e-7 6.45763321750058e-6 -5.1874702593950784e-5 0.0001040152686169294 -0.00011715437239168023 3.070253052150579e-5; -5.257526609600037e-5 -8.042653681147328e-5 -2.7858658595257227e-6 7.376635730364075e-5 0.00012835726337837673 -2.516604436638703e-5 9.103079318631126e-5 -5.8547899612648956e-5 -8.67278216955833e-5 -8.207271494572272e-5 0.00012378775826984994 6.900288244108153e-5 5.388218741611699e-5 5.7089513205966515e-5 -0.00013866437112116512 -1.689149431147501e-5 0.00014328450160431224 3.1155253595018387e-5 5.965754061801535e-5 -0.00016917134089996881 2.3043335744689286e-5 0.00019398273397565905 1.344001574946425e-5 -7.208409843403399e-5 4.991079876529577e-5 -7.791366843409217e-5 -0.00010418934144215108 9.083741278484851e-5 -2.99081497414551e-5 0.0002252154659745726 -4.264997951938963e-5 -2.78011833924956e-5; -7.291161536545569e-5 8.362074464229857e-6 -0.0001765567657405368 -5.6447425680974916e-5 -5.6298588692018536e-5 9.257513657371345e-5 -7.493540114795132e-5 8.211209852174738e-5 -1.858716941045131e-5 0.0001631214318929279 -7.3493551046687775e-6 -5.7467926030083795e-5 6.766073702761652e-5 -5.802050226907585e-5 9.852288995329754e-5 -2.004480201706482e-5 -0.0001242655643129635 -0.00015723080368320995 -3.2042113564263933e-6 -0.00017683160776345386 -7.35678339826825e-5 -7.086716586329146e-5 -3.474605627547688e-5 0.00014176205796116031 -7.938269927240134e-5 -9.281349857178873e-5 -1.032744502868017e-5 -0.0001977551372822268 0.0001354773913642968 4.302137409236182e-6 -5.7772643134953166e-5 0.00012735116534329396; -9.659600526735735e-5 0.00012584510933432154 -9.228754696611608e-5 -0.00012692768267531652 0.00011023676144016234 2.0943335595646558e-5 8.086081016866693e-5 -6.106503041171106e-5 -1.6876788311641437e-5 0.0001039061835507041 8.059371704060507e-5 -5.347251407162769e-5 -9.873835277918937e-5 -9.914403107193036e-5 -9.962281091081704e-5 -0.00012422967028047655 -9.698184202367984e-5 -7.70121177885571e-5 -7.162219025137164e-5 -8.511979011761268e-5 -0.00019299918402627822 0.00028515442773991025 -3.592132542341414e-5 8.093583984357722e-5 -0.00014174514125276936 3.483932324509392e-5 2.22758526541185e-5 7.246802216453019e-5 -7.145180915190106e-5 0.00010941019082731747 0.00016421685087319548 7.5897128334330005e-6; -0.00015577658193683555 0.00020625906183818025 4.06278998093631e-6 4.339857771378483e-5 0.00010815724529061038 2.9013889457244692e-5 -6.362035780943486e-5 -5.703158165010947e-5 -0.00016741855067697924 -0.00011115590602890174 -6.555673023717309e-5 -9.47523510581122e-6 8.859522934040089e-5 -3.763147030872716e-5 0.00010344690674650932 -4.8274988489304494e-5 -3.111696712471847e-5 0.00011396204065499314 -0.00022426569482808943 -0.00011055371867291627 -3.2366380014312486e-5 0.00012141826011908252 0.0001725195587143845 0.00014010219895248962 7.51843079572137e-5 -6.48729139127253e-5 5.2012252877146065e-5 -0.00021012086942823817 3.408627601427074e-5 -4.312471644402988e-5 -0.00010339414000076844 -8.95168588383422e-5; -9.774166194975102e-5 5.2542973360776304e-5 4.6480627286740945e-5 -7.917918795274094e-5 5.6420542176146696e-5 3.2392653502923423e-6 7.141057919224027e-5 2.9075930950146363e-5 0.00021195711648769092 -9.54515397387688e-5 -4.074215560823087e-5 7.717831810450372e-5 0.000143942774382679 8.242517121116131e-5 -3.954694496487694e-5 -7.648418780437484e-5 5.21136045500477e-5 0.00016214997064535115 8.206069815911382e-7 -2.749523066001188e-6 0.00012794406408656871 6.813947599592209e-5 -0.0001010852991675205 -4.4071026270014706e-5 1.9432218476229783e-5 4.967986722567321e-6 -5.460454288540983e-5 1.4222441830585419e-5 -8.363051695772245e-5 -2.735928667962015e-5 -9.264467174208337e-5 4.704886866246205e-5; 3.073623502228231e-5 -1.5538244223485052e-5 7.329155032590164e-5 5.167267936581382e-5 9.845278673406362e-5 1.4911280050959954e-5 0.00010120622737400967 -6.414635590676419e-5 -8.822849504116295e-5 9.922687059818131e-6 -0.00014942611614873232 -6.372213847402582e-5 -3.633764954332959e-5 0.00015288430568130364 1.4853480753165925e-5 5.384300312531029e-6 -4.395693575993058e-6 -4.556427684196703e-5 5.202067022861154e-5 9.959947037810652e-5 -0.00019129705487916626 3.185510995633373e-5 2.5310500678694864e-5 5.227031197232989e-5 -5.3935364302510756e-5 -0.00018539248430801892 -7.66575903885087e-6 -0.0001408569589320391 -8.310775610781559e-5 -2.1244306662035682e-5 5.514335116555575e-5 -0.00012938316667617143; 1.23068870325503e-5 6.439698008217867e-5 -4.4488340432496454e-5 -2.9916525460052287e-5 -9.675837973735218e-5 -3.377583889776815e-5 6.901345877305145e-5 -6.42326731939206e-6 -4.282236805555818e-5 -3.066788086105939e-5 -4.8737845287167584e-5 8.218058464446067e-5 9.304462369186044e-7 9.940591225496567e-5 -2.4411012060212736e-5 -1.8479369469778784e-5 -0.00019216571272953414 -5.342706900226755e-5 -5.551619288415825e-5 -7.13293444332406e-5 -8.520623492571916e-6 -3.090896607863551e-5 0.0001273038327726806 -7.688156220500378e-5 2.1564276170479364e-5 1.2050058461696226e-5 7.27215923634641e-5 7.309756614644456e-6 4.385776300659906e-5 0.00013646063998204778 0.00012119327256551554 0.00020347983481224918; -0.0001519762840008771 -0.00018677927019339444 -1.4862437096916434e-5 -7.743774349833438e-5 2.6339052596855605e-5 -1.2937943579484097e-5 -1.7388588644410434e-5 -7.09278132536859e-5 0.00024392793838601934 4.9270246195051454e-5 5.460552037662061e-5 -8.960320283690755e-5 0.0001143855302824268 -6.874076830311934e-6 -9.573620937331204e-5 -0.00015881706659014757 -0.00012368558546327403 9.744439430036922e-5 3.870109226092069e-6 -4.625814781788757e-5 -0.00014419700474277674 -1.0028617499637617e-6 -7.37497643105146e-5 1.0561614176229613e-5 -6.50046671627502e-5 0.00014892776798191914 -1.2551693912567195e-5 0.00010754832746429111 -5.0328162074151974e-5 9.557429129458381e-5 -5.5464697111478375e-5 0.000133179656217963; -7.009735074922389e-5 -0.0002403456494221836 6.980180821750828e-5 4.713733849251421e-5 3.948117935118096e-5 -7.193685835324248e-5 -0.00011740138527334193 -0.00014491258864387848 -0.00010967639193500071 0.00016801573999594571 -3.29316028228777e-5 -0.00014058327744811603 -1.5707750412782505e-5 -0.0001638926662281544 -0.00013846773456413567 -5.432611599194276e-5 -3.1055180647912766e-5 0.00012070029677027514 3.583268678534421e-5 -5.265074307777313e-5 -3.452710391235779e-5 -4.5160570357474745e-5 -2.918396805858844e-5 -8.992147579653075e-5 7.623226317713023e-5 0.0002898556374702212 4.5467175163989315e-5 1.6443176514201186e-5 -8.646957232942483e-5 5.372060311395366e-5 0.00017928398644921636 -9.465197601916195e-5; 0.00018854343862965959 -5.7979494964290876e-5 -2.376331657235441e-5 5.5516647184218165e-5 -4.879023334598535e-5 -0.00023437565767909978 0.0001847601152932479 0.0002882087784329832 -4.543492185424579e-5 0.00014193870366779014 -0.00015028472342767767 1.8363393693830525e-6 4.484384691220099e-5 -0.0001182400891464707 0.00012631909986720192 4.77234572295805e-6 0.0001826262224441791 -0.0001241842482029941 -6.168061996346951e-6 -7.085898040334285e-5 5.6111409425453405e-5 4.760658986392321e-5 9.802948544727506e-5 -9.164270419041354e-6 -0.00018680156143620265 4.176651338110319e-5 -2.829437733982281e-5 5.192826130421853e-5 -2.0182772355729185e-5 0.00018522768288147467 0.00013443671115434308 0.00014941883920451102; 0.0001028331461011714 8.056005741220993e-5 -5.166016502787952e-5 0.00013170039879608362 9.371652400571246e-5 0.0001234024747273245 0.00021349591393937434 4.314920684252647e-7 0.00010741643914935465 -8.889156028177982e-5 -7.255830145457946e-5 0.00016437062718889546 -3.894829946237482e-5 0.00010979265776680165 -2.6182742786631107e-5 6.600826587510284e-5 -9.375231469764359e-5 -6.464068441434234e-5 -5.484122097275892e-5 8.694801350340462e-5 2.1482132663598045e-7 -1.7348558813870957e-5 0.00013412572285144252 -2.983044954905808e-5 3.305931737397911e-5 -6.117822353277956e-5 2.7242993254756435e-5 0.00015047375187261767 -0.00018558247406056817 0.00017026130068100568 -0.00014023172128962928 -4.0642644436049075e-5; 0.00012111440756044998 8.760221990443493e-5 -8.70580302908682e-5 0.0001636315604663804 -3.1743704854382696e-5 1.0198597377817726e-5 -0.0001162130252815467 -5.969783942062684e-5 0.0001578167315564437 -0.0001167757769472545 7.95652771593398e-5 7.163553837373545e-5 2.338084723661707e-5 0.00013842997159728543 0.00016658525001177348 -3.191780033019952e-5 9.113525757485716e-5 -5.7097415807295766e-5 -5.55984812272845e-5 -1.983483034208351e-5 -0.0001443937913755536 -7.068930844624351e-5 2.4824902906325964e-5 3.0043685368506065e-5 -0.00011174883965948867 -0.00011117380617732418 -0.00010014119888736196 2.7390929430035488e-5 0.00010622811842395735 6.41409818889925e-5 -4.200416205647926e-5 -7.7880537534009e-5; -4.441395610462407e-5 -9.926943418810576e-5 6.76803382042906e-5 -0.0001368269815180293 -1.9697684522330262e-5 8.36545503511238e-5 -4.1995802505495176e-5 0.0003265804178476476 -3.227130325519769e-5 0.0001083969535351895 0.0002451728131085721 1.5163782179508563e-5 5.099439188364041e-5 -6.398901420886024e-5 -3.966670298956596e-5 5.107325235023665e-5 -9.860421521131419e-5 6.546911961264044e-6 -0.00020629562747905824 7.332752177483518e-5 0.00017643294161410726 2.484727958964626e-5 -2.6317021522635442e-5 -0.0002604564153194291 0.00017577772707903338 -0.00013767468878774294 0.0001134140610042175 8.110312435230149e-6 0.00012089524427884067 5.8999844284185663e-5 -0.00014131812456305397 2.7141856505677336e-5; 2.0375750063269457e-5 3.8957070998746375e-7 7.09752168333923e-6 4.5106973738458204e-5 3.0911258993197744e-6 0.00010063171986914505 -6.409744481131698e-5 -3.061667110230499e-5 0.00011204305530484459 9.234629589556892e-5 0.00019517330121673237 -9.445126295829805e-5 -6.764670059126342e-5 2.6357604037204202e-5 9.371809766818964e-5 -0.0001312572547983775 -5.0544067454009246e-5 6.542380214542538e-6 -0.00020116723124444984 -0.00010343727433862654 -1.1975889611475014e-5 -0.00019055401015136402 -0.0001878297752052975 0.00013945404691114392 5.865557079161783e-5 -4.2714380361556675e-5 6.794872217071497e-5 2.841510296932288e-5 3.927504996612221e-5 -5.1836459425229634e-5 8.143581555416487e-5 -6.184453184757495e-5], bias = [-6.187715042599174e-9, -1.662954799996005e-9, 1.5034732545344531e-9, 3.5302457377191052e-9, -1.3942045159148261e-9, -1.540413271426315e-9, -4.334770831336542e-9, -3.2822448528469753e-9, 3.709342063951302e-9, -2.4054819146727833e-9, 8.739634104052662e-11, 1.5420132257074203e-9, -1.8600187604850447e-9, 3.043847085927989e-9, -3.554306793799828e-10, 2.1088815411858206e-9, 1.1318804254719133e-9, 1.5473329386013678e-9, 1.54213378917018e-9, -3.1949587127828723e-9, -1.4397193567636256e-9, -1.4580789446424917e-9, 1.879168940625491e-9, -1.7536867267305993e-9, 8.843872057341651e-10, -1.6110836028901454e-9, -2.594083588139932e-9, 3.6444491226966803e-9, 3.470503572171379e-9, 5.415167080386312e-10, 1.6505759373489573e-9, -7.402202562478424e-10]), layer_4 = (weight = [-0.0007666274977957923 -0.0005794933693869439 -0.0006862212875652678 -0.0006573951621393975 -0.0007821377079269766 -0.0006000192385649605 -0.0006280532334110055 -0.00048211975461603566 -0.0006911380426719488 -0.0007986680335480424 -0.0006435908602302732 -0.000698594323550264 -0.0006987241824303482 -0.0007049676293049531 -0.0006699566509598365 -0.000749865113270425 -0.0006438925629478562 -0.0008799718818030525 -0.0006668162278855071 -0.0007289786555372435 -0.0007706032018921375 -0.0005733417632443349 -0.0006529684146807664 -0.0006818411829120907 -0.0007019231671022968 -0.0006230474876154016 -0.0008400152329004496 -0.0006893040766151431 -0.0007895757432810521 -0.0007782984066259697 -0.0006853115416976549 -0.0006407751052567819; 0.00025658866845942413 0.00021247589886929844 0.00014667400362035205 0.0003419118321551942 0.00011735392610546692 0.00019090361826168019 0.0002685205019050791 0.00023220335278034893 0.0003283089907886248 3.2392194488027365e-5 0.00016982690106388232 0.00021548400349536272 0.00028723341482799045 0.00025076727587054824 0.0002480171238697345 0.00010413464448728109 0.00011346929710839371 0.0002349155904154538 0.00025376479474816747 0.00032066976719987935 0.0002906043529389722 0.0001425119607801495 0.00020022464704778814 0.0002744739562517697 0.0003704965336263318 9.155416281239598e-5 0.00021913910486873027 0.00037346448871160943 0.0003206595233186501 0.00039258378299620846 0.00021004610521806663 0.0002452231925573544], bias = [-0.000706995337634536, 0.00023874764563731267]))
+u: ComponentVector{Float64}(layer_1 = Float64[], layer_2 = (weight = [-1.9860699467209308e-5; -2.5356623154933663e-5; 0.00023074394266566522; 1.568617335576619e-5; 0.00022508880647333546; -9.309019515053224e-5; -0.00011142462608399332; 6.778671377107671e-5; -0.00018587986414760012; 8.03788861958672e-5; 6.2622304540057e-5; -3.137346720898738e-5; 0.0001346808130616755; -9.571800910620888e-5; 3.045565608770962e-5; 4.75200577056837e-5; 8.080884981594423e-6; 0.00019089784473149072; 7.208125316539153e-5; -4.755297413788485e-5; -5.3843937166652175e-6; -7.827796071057924e-5; -0.00015651545254498258; -6.180728087198503e-5; -0.0001210254049509803; -1.4277040918381393e-6; -1.0360014130125007e-5; -3.6129908949068116e-6; 7.2813774750105e-5; -0.00010671076597629933; 5.32906924490357e-5; 1.794847776180658e-5;;], bias = [-3.952016490057527e-17, -1.660994100941155e-17, 2.2447336338218647e-16, 2.5263464141540422e-17, 3.5261883193857545e-16, -5.1920947873495985e-17, -5.370981789121527e-17, -2.2597335014509943e-17, -2.949527015686196e-16, -4.1078293530382146e-17, 7.853869109100472e-17, -7.041121012852797e-17, 3.7236013868528976e-16, -1.5716569502265952e-16, 1.6124429770377873e-17, 1.431680463596938e-17, 1.6746373381937452e-17, 3.5069651184598786e-16, -1.5092964977559038e-17, -6.551395126771606e-17, -2.5724835520917203e-18, -1.2757591009077606e-16, -1.7083226112243564e-16, -3.722756791784919e-17, -1.022471567962033e-16, -6.240908341022122e-19, -4.0656496005876115e-18, -1.1708846455707037e-18, -4.202216004844529e-18, -1.7681152129936433e-16, 4.9464043360272317e-17, 1.4919730456920146e-17]), layer_3 = (weight = [-3.8949379489915426e-5 3.1404983343398326e-5 -0.00014753944892054012 6.090730344674546e-5 1.2892609049247069e-6 -6.960700160909087e-5 1.771839229712316e-5 -2.801788618291546e-5 0.00012721792550673318 5.9172635115993036e-5 1.802655820591063e-5 0.00013075460843190578 -0.0001716594084826408 -4.040104581128427e-5 2.1653499385300345e-5 -7.455500930866145e-5 -8.471115474442033e-5 8.228555485056404e-5 3.0034998741193894e-5 -0.00014534945843826895 -0.00010917825752023622 -0.0001128057662243185 -3.8905492545478935e-6 -9.383104374484942e-5 -5.388066678625847e-5 5.6134464426739e-5 0.00016708950384434305 -3.489661652913331e-5 0.00012290114350997126 -0.00010263271873902055 5.6837405605782886e-5 -2.8043244714192126e-5; 6.264283383639762e-5 7.924966866990767e-5 0.00018961289988503368 -2.2505800916443025e-5 3.2596843266149275e-5 -0.00023906312326293745 3.51230848536492e-5 7.800616185664704e-6 7.46476254789145e-5 -1.0041379755462302e-5 -0.00011257784699413926 -4.499262831851769e-6 0.00016271845761361536 7.265418771562757e-5 5.847014490423921e-5 0.00014407367070812843 2.00806936845395e-5 4.023722449340597e-5 4.5109314851247814e-5 1.7382664918802852e-5 5.982852981101977e-5 -4.164867259537014e-5 -8.765969305391838e-5 -3.293720128571606e-5 1.4906041724269738e-5 9.428610446771864e-5 1.4089681098957258e-5 -0.00013484090941350647 -2.756055055219303e-5 7.537982692151775e-5 -6.358160662788826e-5 2.0608086015235207e-5; -5.2279334041802125e-5 5.059356801998843e-5 -5.9409987144379815e-5 -0.0001261920184982476 7.601187761545472e-6 -0.00014729270303299452 -6.567165807730743e-5 1.8266970372368773e-5 -8.266795309400201e-5 -1.135456629648439e-5 -0.0001611209806208916 -6.9163963156336e-6 8.354364429458597e-5 -0.00016068359370486544 -4.156776019167075e-5 5.701244693105371e-5 -8.141474215458184e-5 -0.0001537721324632852 -5.688020944156956e-5 -4.7865454390688965e-5 -3.405027716448571e-5 -2.5037583028587104e-5 -8.572495396157244e-5 6.275488733868586e-5 5.769607408062634e-5 8.687826660084493e-5 8.065524191684058e-5 4.394347372786099e-5 -7.881423486773181e-5 4.3233875047616755e-5 -0.00019351974303512495 -5.078209839789198e-5; 7.162931908637206e-5 5.257334235024563e-5 -3.171340062951303e-6 -7.142790379917331e-5 7.229335208208131e-5 -4.98031575033156e-5 6.89552227642213e-5 3.861114348650901e-5 -0.00018215676643635584 6.107458941655256e-5 6.778371699911963e-7 -5.4683513348988025e-5 -4.961746415106363e-5 -0.00011682592119073428 0.00012221500694535603 -5.9110165943690126e-5 -3.607868964068676e-5 -7.873546817322669e-5 0.0001725727972599491 8.498786085069131e-5 -4.1510261121272026e-5 1.0440597384462766e-5 -6.372437453578834e-5 -0.0001261235109039771 7.857583589170287e-5 0.0001942033752358324 7.020430095976134e-5 -8.06311688834887e-6 -9.613534600690004e-5 -5.94085784312979e-5 -0.00018100787817716639 4.105902664845729e-5; 3.151254579808636e-5 2.6636599182729153e-5 4.028145691117998e-6 5.887354793760082e-5 -3.789205354609026e-5 0.00012702875258201887 0.00016607948648543803 9.031224774463673e-5 -9.367286245307594e-5 6.618715135647364e-5 -0.00024375586642616718 0.0002844714677174298 8.554250828256013e-5 -8.561112324440748e-5 -7.670372131013295e-5 -0.00011795371526585077 8.133800886373143e-5 0.00023780843778311369 0.0001300376520937919 0.00011764131206820603 -0.00015001897688687667 0.00013833914138177824 -0.00015485900209951758 -2.7815570751212528e-5 0.00012063039914737928 0.00010771786630886721 -8.080922404968076e-5 -4.071189457516074e-5 -2.6103294180016614e-5 0.00011849906015941749 9.269548038520672e-5 -9.195479785756129e-5; 3.194008378467827e-5 -6.509947569302893e-5 -7.71350591881592e-5 6.596431331981267e-5 0.00016660794928013934 0.00011064971614668959 2.322529463836101e-5 0.00018004038566995974 7.532129996813099e-6 -0.00011392805616797205 -5.923257946600824e-6 -7.111608145951885e-5 -3.8840588319175936e-5 -4.9261011087401743e-5 -0.00010698517734145408 -5.807184651221661e-5 -6.549514226808861e-5 -0.00013181421535280813 -5.061418277055359e-5 -1.766986905441201e-5 -0.00011888563175180645 6.66833831328157e-6 -8.838156178708557e-6 4.084083185570828e-5 2.6575307413989337e-5 -0.00020786156390987053 1.58276284431788e-5 2.7505303945320676e-5 -7.54156630924656e-5 -9.433855892584613e-5 3.327325442473986e-6 0.0001369871038272262; 6.806196363652162e-5 8.475492398031093e-5 -6.189438097169474e-5 -0.00016829471094058793 -5.6414089678924984e-5 1.8549251786889631e-6 -2.2310075630572936e-5 4.2881475044507974e-5 0.0001222815121105883 -3.507855542227578e-5 4.677732834136156e-5 2.001139039532319e-5 -1.844644573100303e-5 -4.5152238792413297e-5 -0.00021459644592357766 0.00013299311870252752 0.00011197332826452366 -9.104996545262443e-6 4.799699711622715e-5 -0.00013885710320426113 7.77841491322968e-5 -9.872416519317726e-5 2.8731194495433885e-5 -7.436193807041228e-5 -9.102706787632713e-5 3.326501285084558e-5 -4.08103947596621e-5 8.639482296314126e-5 0.0003045301931957719 -0.0001041806531906122 -1.0763104521517694e-5 -3.777598937847616e-5; -0.00012577474017201552 -5.281623207305172e-5 0.00011234471703609575 -7.59162697246541e-5 -0.0001366743575086817 9.488655150595894e-5 4.51503935440725e-5 -6.246918683212604e-5 2.5413616367933955e-5 -0.0001074237127792303 -3.21463024189455e-5 6.056169395411789e-5 -6.634985520543233e-5 6.057555829135565e-5 -4.907354495993416e-5 -8.471760274881963e-5 0.00012347050751519744 -3.1880806997079476e-6 0.0001235091137463008 -2.9327141691860758e-5 3.779219941894881e-5 -2.806815728002509e-5 -3.9378535165836595e-5 4.3906121118530444e-5 -7.035994831278791e-5 -8.959390588610079e-5 -6.970339500152145e-5 -2.9980868293602188e-5 -9.34241882529328e-5 6.338553312195437e-5 -2.658622479396846e-5 8.479190973990967e-5; -1.0445730060020344e-5 1.715124320835329e-5 -8.380464952595343e-6 -0.00013217216897974305 -1.9164445494925944e-5 -1.0876383986754478e-5 -5.3999716930401895e-5 -8.938031957004332e-5 8.793795435706955e-5 5.9725967128910744e-5 -7.403859914265746e-5 -0.00017143553546848225 -0.00015988809596963947 -0.0001816192422316751 1.614361929931765e-6 -4.1017513159749594e-5 4.369711617837129e-5 0.00024166678061959376 4.07836281592902e-6 -1.0006832473299949e-5 2.837193586308753e-6 -0.00011558876272974505 -1.1888232312755562e-5 -2.717634621294399e-5 -0.0002063933394871011 -4.9445935166297256e-5 6.152985892040127e-5 -2.724665742935218e-5 0.00016499711940778377 -8.009965373420569e-5 -4.171825336161343e-5 6.246511778808623e-5; -0.000280770984330537 -3.7261050250470697e-5 0.00011113616891316597 -4.685780551293527e-5 3.38046938727544e-5 9.96407597872058e-5 0.00024339479385750658 0.00010291048055156786 -3.746150288271684e-5 7.023614851865775e-5 -0.00012637712826611802 -4.35844504077414e-5 7.0042229696333e-5 -7.326804371908252e-5 0.00015310470006303317 -4.9737571328966696e-5 -0.000154744238910588 -0.00013441984084557572 -1.1381795969586834e-5 -9.011967087056937e-5 2.6893858363529162e-5 -1.6055830213676013e-5 -0.00023215114380356616 -7.932610061610451e-5 -0.0001610456402100019 7.607637052066014e-5 -6.98105886963629e-5 -6.410337847550078e-5 9.13830863159686e-5 -6.184065752088808e-5 0.0001390575180143636 -3.990815640785388e-5; -0.0001838256252290563 0.00010945861465866935 0.0001286065995168158 4.3743151379621286e-5 7.37244279432136e-6 2.4794125763456666e-5 -0.0001603758541228109 8.873291842743154e-5 -0.00013620631618553816 9.884008939248875e-5 0.0002447455222658938 -2.4953775594022298e-5 1.7279835062675416e-5 -2.1521110943820516e-6 -1.8272298277716336e-5 4.1489870980021615e-5 2.4304597516183395e-5 -0.0001541988280428388 5.7933462428500564e-5 -0.00021192901151383944 -6.417708320933046e-6 7.047462311444232e-5 -0.0002470925359580502 -0.00018810362637172137 5.1193382730582316e-5 0.00025927895656191994 -7.672545000108642e-5 8.538842264666469e-5 -0.0001015657948505937 -0.00010890332889406485 1.0096166604362135e-5 0.000105035261710745; -8.762649502774386e-5 -0.00012651860577921975 -9.095402327530116e-5 -0.0001688574031361535 7.1463367165002825e-6 -9.097589480393364e-5 -3.443972871923244e-5 -0.00013394481191813216 2.770553493590072e-5 4.802332643134505e-5 -0.00014378576287004432 -0.00012555321717105431 8.990473162681077e-5 -5.417705159220591e-5 5.7158131144879337e-5 5.296153705398119e-5 0.00016268061318964048 8.6683796158267e-5 -5.3964251659867824e-5 -0.0001176913048623266 -0.00018881934209663141 8.957537662123317e-6 -8.441460357447243e-5 -2.7377664250031087e-5 0.00020657166334399823 5.242874809245542e-6 4.1645178330999875e-5 -0.00017354515710781983 0.00017205599016574083 4.9693173255720256e-5 3.152795199252291e-5 -0.00017711776871170542; 5.660999213228639e-5 7.177756831658021e-6 2.2500683005751123e-5 -7.585523710469256e-7 7.03094488905906e-5 5.690677844336443e-5 -0.00021267860520515606 -1.1942484345350519e-5 0.0001034266320836981 -3.1933122411143695e-5 7.809934377087726e-5 0.0001605223302228809 8.157196188926368e-5 -4.8050972875215375e-5 -0.00014052841961733392 -0.00015240499433479668 -7.385486187762855e-5 0.00012119701623099467 -0.00011769550419762356 0.00011587362732621445 0.00011320858957129257 6.782836189609347e-5 -0.0001134800399106622 0.00014665025137015135 0.00021371103557407719 2.1715068758346203e-5 -0.00015873455359018688 -1.2348056227204332e-5 2.9882902342936932e-5 0.00017029327191062308 -3.6030240471036355e-7 -0.00012223932517576322; -4.5749520925836015e-5 0.00016235724413205573 -9.266138861048396e-5 -6.838214378434552e-5 -0.0001568569734655281 0.00012716617291231905 -0.00020020165741073368 1.1355172115932042e-5 -0.00016315985906031712 -6.064057217657455e-5 -1.0805494849914148e-6 8.557524213471181e-5 -0.00013761178908964627 -0.00013636822606998195 4.2044075395881256e-5 -3.737064455266291e-5 4.008289195268081e-5 -0.00016591174264532182 2.4921124146990723e-5 5.1005861475335495e-5 -9.668517507010473e-5 -8.301203909589953e-6 -9.41717755551481e-6 3.982083378729338e-5 0.00015829388373901816 5.03061007917638e-6 -7.809412838754573e-5 6.056223517303949e-5 5.036489052932326e-6 -0.00010570900687810511 0.00017292711506967294 -4.604430362758813e-6; -3.342856770437339e-5 -0.0001765099613211133 5.77239016737063e-6 1.8447400386263445e-7 0.00014863621355206013 -3.7598258942002993e-5 -1.7481610401496537e-6 4.385390012352163e-5 4.219720095452902e-5 -6.910183118712914e-5 6.897125886929658e-5 -3.995841224501099e-5 -7.567792171437401e-5 -1.4672445004967647e-5 0.00012294902727184634 3.278594259349307e-5 -9.596823391397557e-7 -4.527962200054113e-5 -0.00013650564041278016 -4.315462400960127e-5 0.0001512373829510985 0.000132628481068548 0.0002274074769130645 -3.0588419477553285e-5 -5.098276859905317e-5 -0.00015885081928977834 8.444447767864816e-5 5.502446684581139e-5 0.0001895670694549504 0.00022750514936809092 0.00013172850331933788 0.00010881313674794389; -0.0001686436690675305 -7.534912137139808e-5 -9.128262453533619e-5 0.00015866006006894385 -4.1540478460333465e-5 -1.4789428942595371e-5 -0.0001309530153690024 9.76451746368603e-5 0.00011069189796168874 8.082671857614297e-5 2.58403187303388e-5 0.00015914105907490283 -4.228740280317881e-5 9.84535990114181e-5 -8.444163821928401e-5 -9.106238857435157e-5 -0.00011826541876012724 -0.00024364524423665633 -7.727035253133496e-5 5.98389798091746e-6 -1.6641543962175822e-5 6.062476760184594e-5 -4.203218039996243e-5 -6.643402874993136e-5 1.5568142857359991e-6 -3.0427048014242086e-5 -8.538214305240921e-5 -4.659113611121775e-6 0.00010368465601408993 -0.00010054321600414209 -7.845204808341389e-5 7.896503385331238e-5; 5.829837256713808e-5 -0.000273078765059849 -7.202460421511843e-6 0.00014675577632986984 0.0002764821715736188 1.7861088525005743e-5 -4.770829171504569e-5 -0.0001336584368637132 0.00013846483718040275 -0.0001246590959290354 9.773652938564138e-5 0.00014680510732249357 4.5995517682944536e-5 0.0001393249572338209 3.4885454186210453e-5 0.0001771614502267625 1.5819076843271402e-6 -5.578550324756886e-5 -4.545693216825151e-5 -0.0001714848162755657 -0.00013386139242540056 4.904213212101417e-5 5.648913658475977e-5 -2.410741715904492e-5 -7.391148890931034e-5 -5.449010630583329e-5 0.00011935598969829323 0.00011812423555783057 2.3743254603671163e-5 -3.638245605727341e-5 5.640956307432506e-5 -1.9476995914387106e-5; -7.009821454221527e-5 6.905957527533039e-5 -0.000102803898676464 -2.6592999325205227e-5 8.385867661174497e-5 0.00015950266790650992 0.00015803966200519714 0.00013446951745618163 7.479434682364937e-5 -0.00015550463465433456 -8.625472580706696e-5 -3.4060508146486667e-6 -2.6753512407134782e-5 -8.47856008253969e-5 -9.258144743899007e-5 -3.1149897018168785e-5 -0.0001445344405287893 -4.041667305090023e-5 7.413971436517371e-5 -0.00023857093945071168 -0.00014227011886350975 9.267747395370185e-6 3.101076256326338e-5 3.518191990633494e-5 0.00019216698822174675 5.824194342903631e-5 -0.00011550139058772632 1.307198456242752e-5 -6.844815104659585e-5 2.916656196657886e-5 6.624384718178347e-6 -5.063118621865436e-5; -0.0001862053309631494 2.7521225112096355e-6 9.809887110550536e-5 -3.8657019602270707e-5 -8.45945310609758e-5 -7.115102066368425e-5 7.527381371997145e-5 1.8850972494095748e-5 -3.428153517945268e-5 0.00016304900186891796 4.10129128080645e-6 -0.00012136079617253974 -7.605618752480943e-5 -9.854292827959122e-6 9.390876996021162e-6 0.0001573407657380276 -0.0001850686663127468 -9.968855606331814e-5 9.977672973167996e-6 -9.863092286455773e-5 8.273356929943325e-5 -5.0587178109576e-5 -9.254412860020505e-6 -9.069095408254462e-5 -0.00018220327778894368 -8.961704456656815e-5 -8.49922130763494e-5 1.7191695817144434e-5 -3.452399919101965e-5 6.839179100293403e-5 2.0547989563184926e-5 -0.0001000172547245359; -0.00011372969864060536 -1.2423035585749158e-5 7.928825827651257e-5 -2.47245207709109e-5 3.796639241148589e-5 -4.725661899903172e-5 -0.00018456685764142093 -5.1465827517048235e-6 6.832083629083545e-5 4.933358825036244e-5 8.659633196765747e-5 -5.425509705565367e-5 0.00023764177051013874 0.0001601868297449835 3.7564599744595736e-6 -0.00011423616349821541 0.0001805197552323029 -6.828829471382788e-5 2.7224410515544554e-5 0.0001481317030276767 -8.376080047929056e-5 0.00010472754540495532 1.8686203403527406e-5 -2.9093407719128618e-5 -2.350501752409638e-5 0.00011856098164680089 0.00020197782025315467 3.4939898079706006e-6 4.315957805482715e-5 4.6728333401171034e-5 5.7288501849317254e-5 -2.6958094239313007e-5; -6.478662210435623e-6 0.00020915106785395713 -4.2965818404632284e-5 1.4995032022118778e-5 -3.453981929197229e-5 9.61394972065985e-5 3.4173281775960693e-6 4.02724682018681e-5 -1.185565536871387e-5 -7.239123017649709e-6 0.00010832490722095206 -3.441532401921624e-5 -0.00012400622739078826 2.6365406544931233e-5 -0.00015695806444710522 0.0001988086287994457 -2.6120010200253945e-5 5.4899870221508545e-6 6.70447398690096e-5 -6.552445205016453e-5 -2.6571872633946385e-5 1.8543639332340942e-5 6.480610233410864e-5 -0.00010166369696235673 0.00010911683699959534 -6.862918319967042e-5 -0.0001508520808172825 6.88238206450415e-5 6.852967550657306e-5 -0.0001383009811732396 -5.1493509938888435e-5 -7.589166574035238e-5; 9.3656148709544e-5 -6.647323560276891e-5 -5.404947976886025e-5 -3.557790067237714e-5 1.622881474658506e-5 -3.908203096319361e-5 -0.00011488400148767207 -3.077320387195464e-5 2.0054018494995894e-5 9.59853209850422e-5 -0.00013330173485986594 4.213831245475578e-5 0.0001193563444020336 7.909195166472934e-5 -2.2528081427606423e-5 -0.00013516614079084048 -5.807769728666093e-5 -0.0001488097109187182 0.00010830751172658422 9.635312791839443e-5 0.00016381494835410345 -0.00012946774175464688 -5.7165452272896135e-5 1.5502707982377367e-6 7.175579277724924e-5 -7.240755028864294e-5 -3.252455961150037e-5 -3.485716977696791e-5 -3.456648435634189e-5 -9.679236198383603e-5 -6.648313818108058e-5 -7.382176573754066e-6; -7.647840865620839e-6 -6.364628275981038e-5 8.94696022813604e-5 -8.865338528187797e-5 -9.904967369870895e-5 6.335002039201423e-5 3.80103229334645e-5 -2.620346454853655e-5 4.703790549761543e-5 -3.8649122833824386e-5 0.00010080210271632323 -0.00011806178732434163 -0.00010770628792591842 -4.703900045490975e-5 -0.00012773811245927463 -3.689480214155199e-5 1.0232907735252905e-5 0.0003351442101492067 -9.349114039571974e-5 -3.173416215588706e-7 0.0002053780736249515 -1.668241380605896e-5 -2.1487528974048e-5 8.894814167512609e-5 -1.754547880330924e-5 -1.0008066018718122e-5 0.00010630618275251392 -3.5346678450087373e-5 6.112025952540316e-5 -0.00013409741582939624 3.639421633203575e-5 0.00019243338832972723; 8.810389993266045e-5 7.417165618642047e-5 -2.2927757137665626e-5 6.385528688804104e-5 -1.897818726473321e-5 -1.883951296953111e-5 7.989275621035581e-5 0.00013151291789505963 0.00017457319920898408 0.00013272634389829027 -0.00020507504957243395 0.00022474329892099615 0.000298411132851791 4.3697661047520534e-5 -8.362662772163032e-5 8.029035091419351e-5 -9.326693154095038e-6 0.00010501719810084234 -6.162136703245071e-5 -7.183535633123834e-5 -7.926732502858273e-5 5.501166599821473e-5 0.0001415950231861148 3.091456749495535e-5 9.91612891342419e-5 -1.423085742886761e-6 -0.00013156264464817138 -2.0827235468119628e-5 -2.283568898895496e-5 -0.00019521116480213034 -1.2230096737429914e-5 -6.085745618862901e-6; 5.8367946496856184e-5 6.107079012754256e-5 -2.459222754378748e-5 -5.2818042729358376e-5 4.246466766079981e-5 -9.033192452352967e-6 -3.7666228433682656e-5 2.0035719105182196e-6 0.0001813689558391119 -7.76550842941107e-5 -7.793977796363808e-5 -0.000144623020002927 0.00011929963862957992 -6.297241283145974e-5 3.825900045076263e-5 0.00014128592362130848 7.047743189350593e-5 -0.0001188553689074114 0.00011761614210872729 8.204652464219229e-5 -0.00016575656276227084 -1.08746727503786e-5 4.785417319244244e-5 -0.00017866262727447952 1.583913750682638e-5 6.44931313788228e-5 9.072593444461825e-5 -3.551948624344652e-5 -0.00011479243051990119 -2.64916526587521e-5 9.401156045232751e-5 2.8527236156788454e-5; -6.257072632921218e-5 -9.219480958323258e-5 -0.00012776897452322237 -1.3191107570818423e-5 -5.496786721532907e-5 -5.964758489185378e-5 -9.421898099148624e-5 0.00011943020839921343 -0.0001471617735272228 3.1267451816027636e-5 -0.0002445791480180149 -8.606899896891086e-5 -6.614784175084289e-5 -0.00010344837315401378 -0.00010769291216762042 -6.142676389332025e-5 -0.00017964179383612563 -1.189888658456555e-5 2.345260767710601e-5 -3.623816988452434e-5 1.6522385378849203e-5 4.253923074670439e-5 0.00014410704792923638 0.0001355075645211811 9.18702229924521e-6 6.554389878387233e-5 5.6154573797030884e-5 0.00010043522965374072 -3.724307058051011e-5 7.170226930852893e-5 0.00012061663332373799 -0.000211738371178725; 1.2157609181044063e-6 0.00013625809107547986 2.2818110356090245e-6 1.3058199798298533e-5 -4.136712639952722e-5 8.225257217059114e-5 0.0001274193450772589 -0.00012582511816067337 3.009251987900266e-5 2.6706973145383085e-5 -8.68394313183211e-5 9.415816340702012e-5 9.517674654129905e-5 4.707954168775311e-5 3.7952736889611774e-5 -2.734641610363632e-5 -0.00012365600967673208 5.4534839510265e-6 4.389603738313813e-5 -5.227647896749567e-5 -3.241586135477383e-5 2.0077213921923887e-6 -0.00010476698342604678 6.803398311244622e-5 2.6794682995431016e-5 -1.95045563340941e-5 -5.214744713516533e-5 6.777323461942751e-5 0.00010945391433419929 -0.0001439258671634443 9.561585785927571e-5 -0.00013555748272114996; 0.00015495003359476824 0.0001605908070466552 -6.335993051679754e-5 -2.299136425633182e-5 6.622513652628465e-5 3.204470309513018e-5 7.819214862796103e-6 -0.00019481882585593909 -1.9249617560752494e-5 -2.4326740766149325e-5 7.322037314382008e-5 0.00020262193325991504 7.229453023428698e-6 -6.25084324731461e-5 0.00030913857668722747 2.5689339656063194e-5 -1.3745251943210179e-5 0.00011832517671947292 -0.00017027328098108497 -0.00012980716959488876 0.00011651486025742067 -4.3745806927049206e-6 7.035651257112191e-5 0.00014136174619282224 -0.00010255598712163005 -3.100936768375524e-5 -0.0001021280662264601 -2.741457532308251e-5 -6.705629888372006e-5 4.560446146726806e-5 -0.00010902761672539029 1.910409961213156e-5; 0.00017693724211404426 -0.00010819127502053644 -0.000196088357287383 0.00011634600659000076 9.873447842530978e-5 1.396804972592865e-5 9.13848590162281e-5 -4.9927778408336525e-5 -1.4724439014552403e-5 -0.00024028587077645061 -0.0001020122116724358 -4.6401601965945506e-5 -4.427869217487091e-5 0.00016235476786370063 0.0001655130864410323 -4.8479480855340024e-5 2.3379497261893345e-5 -1.1215118237467585e-5 -0.0002892601523026218 -0.0001493004719204603 -5.993603272963003e-5 2.9638614333644925e-5 0.00010822384782933797 -3.3565739530776936e-5 -0.00013099750950367338 0.00019690306643588783 -5.5776349571707304e-5 -2.842268159746812e-5 -4.1340769629631964e-5 0.00019413853723655204 3.537624715228036e-5 -2.5321006350160154e-5; 7.301994173544744e-5 -0.00014840966923870765 4.250222172933308e-5 -5.170913664401241e-5 -0.00010366850347262486 2.0213776657880485e-6 8.22834863144206e-6 3.786367142097849e-5 -0.00011744173844118223 -8.441537831769934e-6 -2.3054903979159614e-5 -0.00015062151669767334 -0.00017258406751564296 9.9975589362349e-5 -6.831760129202746e-5 3.200847186022001e-5 -0.00011687036476573659 0.00018869115137722003 -2.6360256926949295e-5 4.0523830646318674e-5 -4.973821796952503e-5 -5.2403062911564534e-5 9.644529472796433e-5 2.1437242137521667e-5 -0.00011113268283436989 -2.937361296276321e-5 9.383453286909701e-6 -2.0314711039054582e-5 1.2482565786345105e-6 -0.0002884174291487724 -8.406741563007607e-5 6.103163741286189e-5; -3.1488884435541626e-6 -7.912267957022505e-5 0.0001626758728814811 -0.00011324983116379137 -9.270338542428705e-5 -0.00013862872056802052 -6.744850744166294e-5 -5.916209029988095e-5 4.1310051339477546e-5 5.57335641058209e-5 9.935648067016379e-5 0.00014423801421048065 4.140036518730643e-6 -5.970156253920136e-5 7.952008483465123e-6 -1.7222592039848026e-5 -9.047067768058355e-6 -1.1312815681222167e-7 -1.2800432348969629e-5 -2.0332021638983206e-5 7.167449602251723e-5 1.3596097043545187e-5 -8.312368500649576e-5 -0.0001454687464577124 -2.8755517822212008e-5 -0.0001320555331478842 -5.9573301958387284e-5 -9.84502277863227e-5 3.646321219252782e-5 -4.152527818245795e-5 -9.752605020208163e-5 -9.087520648632321e-5; 8.545916358028968e-5 -6.399182888659222e-5 0.00011499178804709325 -0.00013572208985666308 -3.177762113725052e-5 7.494292372624712e-5 5.310647252966925e-5 -1.4694632622748306e-6 -1.79503621834238e-5 -0.0002202606410205236 8.633554539896001e-5 -6.609757833162833e-5 4.618444295969061e-5 5.768953274722528e-5 0.00011586856276748193 8.408958097474124e-5 -5.882441832314743e-5 -0.00014159960841740515 5.002108087550285e-5 -3.0415074382709006e-5 2.6533774922918218e-5 -0.00011403709499378333 1.5941561338455687e-5 0.00012216450709869544 -6.704413676148966e-5 -5.944769504227241e-5 0.00013363131443524238 0.00023234701080267756 -0.0001278438284711782 0.00012819538829402356 -0.00017532146006802625 -7.319999843694155e-6], bias = [-1.3348142804222981e-9, 2.011984142256287e-9, -4.154272890170387e-9, -5.19116708004648e-10, 3.1491488881562296e-9, -1.8758206413975454e-9, -6.509469786737251e-11, -1.4891153445334136e-9, -2.856415087140061e-9, -2.2573781633429197e-9, -5.788229288364843e-10, -3.046974835025533e-9, 1.6958417809268973e-9, -2.1411534711906266e-9, 3.198792132609227e-9, -2.3820489858104455e-9, 1.8067275831884868e-9, -1.2969171644565225e-9, -3.3601717056560572e-9, 3.290480157850653e-9, -8.815987434329079e-11, -1.738481967900864e-9, 1.02958517306036e-9, 3.2436477101888387e-9, 4.473465204550158e-10, -3.1879220470393635e-9, 6.216542274224976e-10, 1.4730737619041327e-9, -9.939949369566425e-10, -3.4751813927779262e-9, -2.970599105257964e-9, 3.9295313383119553e-10]), layer_4 = (weight = [-0.0007293242658159139 -0.0007243092981623684 -0.0006689983309599215 -0.0006519245390033839 -0.0007048040148933616 -0.0007421476872613686 -0.0006766526174802755 -0.000670128327552647 -0.0007531344220905713 -0.0006055695440274017 -0.0005526998479641226 -0.0007488266745767083 -0.0005763223941487012 -0.0007713607332586978 -0.0006469599456369817 -0.0005346635277641752 -0.0008345649544893079 -0.000729673170968682 -0.0008183560443237851 -0.0007366222538385304 -0.000698773806938976 -0.0006443193364576754 -0.0008311564597015918 -0.0006541803366438661 -0.000578988169740938 -0.0006995914711301462 -0.0006958373339407458 -0.0008306350360316466 -0.0006132798192831769 -0.0005478902403951733 -0.0007580930318846971 -0.000782916971493116; 1.4079003300249402e-5 0.00024934498190914663 0.0005095261856628831 0.0001093907714481772 0.00040681388129352135 0.0003835413326479796 0.0002813889691177328 0.00016986699125059825 0.00018642538778214588 9.582543881040606e-5 0.0002574780707280091 0.0003152816190628948 4.398305084175656e-6 0.00019421904803460362 0.00034654613461743974 0.0002216325590682372 0.00038115215673193754 0.0002645558163347101 0.0001483052794337252 0.00011956533379176225 0.00019790211758071062 0.0001893500458920407 0.00025528353720725034 0.00015691733994817992 0.00018100959078679052 0.00029551734770002873 0.0002162502415276774 0.00022910578733804785 0.0001829996281268685 0.00020168302917477325 0.0003261976544486053 0.0003786854595655923], bias = [-0.0006785299029833551, 0.00022510920417572827]))
 ```
 
 ## Visualizing the Results {#Visualizing-the-Results}
@@ -2056,15 +2056,15 @@ Finally let us visualize the results
 ## Appendix {#Appendix}
 
 ```
-Julia Version 1.13.5
-Commit f7631d18750 (2026-12-10 07:42 UTC)
+Julia Version 1.13.6
+Commit e9123f2d814 (2026-12-28 16:20 UTC)
 Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 4 × INTEL(R) XEON(R) PLATINUM 8573C
+  CPU: 4 × AMD EPYC 9V45 96-Core Processor
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, emeraldrapids)
+  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
   GC: Built with stock GC
 Threads: 4 default, 1 interactive, 4 GC (on 4 virtual cores)
 Environment:
@@ -2354,7 +2354,7 @@ This guide shows how to freeze parameters in Lux models using [`Lux.Experimental
 To freeze all layers of a given type (e.g., [`Dense`](/api/Lux/layers#Lux.Dense)), pass a callback to [`Lux.Experimental.layer_map`](/api/Lux/contrib#Lux.Experimental.layer_map):
 
 ```ansi
-(Float32[0.68867403 -1.2361472], (layer_1 = (frozen_params = (weight = Float32[-0.028461456 -0.5999714 -0.3850993; -0.18860114 0.72428167 0.32322538; -0.965117 -0.4585489 -0.32623518; -0.86290836 -0.82805836 -0.7673453], bias = Float32[0.4216236, -0.4510427, -0.097253, 0.23325463]), states = NamedTuple()), layer_2 = (layer_1 = (frozen_params = (weight = Float32[-0.680748 0.1764085 0.34383082 0.6469914; -0.13819042 -0.109261915 -0.6143286 -0.21672015; -0.20881107 0.70390546 0.48137343 0.25662464; 0.38187847 0.05779423 -0.35181466 -0.096988946], bias = Float32[0.41246277, 0.4318977, -0.4305781, 0.3367505]), states = NamedTuple()), layer_2 = (rng = Random.Xoshiro(0x4fa3403dd074e603, 0x12c522b8034ae186, 0x8e0c3a65079041bb, 0x21617f7747d97206, 0x22a21880af5dc689), training = Val{true}()), layer_3 = (running_mean = Float32[0.01965834, 0.0, 0.0, 0.015937408], running_var = Float32[0.90772897, 0.9, 0.9, 0.90508], training = Val{true}())), layer_3 = (frozen_params = (weight = Float32[0.7794657 0.8337032 0.6323408 -0.18308182], bias = Float32[-0.27373654]), states = NamedTuple())))
+(Float32[0.6886741 -1.2361472], (layer_1 = (frozen_params = (weight = Float32[-0.028461456 -0.5999714 -0.3850993; -0.18860114 0.72428167 0.32322538; -0.965117 -0.4585489 -0.32623518; -0.86290836 -0.82805836 -0.7673453], bias = Float32[0.4216236, -0.4510427, -0.097253, 0.23325463]), states = NamedTuple()), layer_2 = (layer_1 = (frozen_params = (weight = Float32[-0.680748 0.1764085 0.34383082 0.6469914; -0.13819042 -0.109261915 -0.6143286 -0.21672015; -0.20881107 0.70390546 0.48137343 0.25662464; 0.38187847 0.05779423 -0.35181466 -0.096988946], bias = Float32[0.41246277, 0.4318977, -0.4305781, 0.3367505]), states = NamedTuple()), layer_2 = (rng = Random.Xoshiro(0x4fa3403dd074e603, 0x12c522b8034ae186, 0x8e0c3a65079041bb, 0x21617f7747d97206, 0x22a21880af5dc689), training = Val{true}()), layer_3 = (running_mean = Float32[0.01965834, 0.0, 0.0, 0.015937408], running_var = Float32[0.90772897, 0.9, 0.9, 0.90508], training = Val{true}())), layer_3 = (frozen_params = (weight = Float32[0.7794657 0.8337032 0.6323408 -0.18308182], bias = Float32[-0.27373654]), states = NamedTuple())))
 ```
 
 ## Freezing by Layer Name {#Freezing-by-Layer-Name}
@@ -2604,8 +2604,8 @@ Now we can test the difference between the results:
 
 ```ansi
 2×32 Matrix{Float32}:
- -1.49012f-8  -2.23517f-8  -2.98023f-8  …  0.0  2.98023f-8  2.98023f-8
- -7.45058f-9  -1.49012f-8   0.0            0.0  2.98023f-8  2.98023f-8
+ -1.49012f-8  -1.86265f-8  -5.21541f-8  0.0  …   0.0         2.98023f-8  0.0
+ -1.49012f-8  -1.49012f-8   0.0         0.0     -5.96046f-8  1.49012f-8  0.0
 ```
 
 The difference is very small as we would expect. Now, let's try to differentiate the output of the model. We need to use [`Enzyme.jl`](https://enzymead.github.io/Enzyme.jl/stable/) to do this.
@@ -2619,13 +2619,13 @@ We will use [`Zygote.jl`](https://fluxml.ai/Zygote.jl/stable/) to compute the gr
 Now we will compile the gradient function using [`Reactant.@compile`](https://enzymead.github.io/Reactant.jl/stable/api/api#Reactant.Compiler.%40compile).
 
 ```ansi
-(layer_1 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[0.26016676 -0.09287716; -0.02802991 -0.013659925; … ; -0.073841624 -0.06003238; 0.042984404 0.051605403]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[0.12923914, -0.009405827, -0.02636281, -0.014524896, 0.013915379, 0.093436226, 0.08193637, 0.007762787, 0.0010442189, 0.01875573  …  0.06704105, -0.043209504, 0.10486873, 0.014353442, 0.024228817, -0.06582927, 0.01030301, 0.09878269, 0.06784941, -0.082684055])), layer_2 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[-0.004457889 0.00021804229 … -0.0033274866 -0.008014375; 0.13051204 -0.004689034 … 0.03835366 0.093302496; … ; -0.04125341 0.0008879859 … 0.00074701104 -0.02034736; 0.06339173 -0.0021197698 … 0.0121456925 0.068770275]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[-0.006240551, 0.13950492, -0.22439213, -0.113269635, -0.023160836, 0.14702772, 0.03519612, 0.13981938, -0.23715453, 0.32662556  …  -0.014224287, 0.009401775, 0.18295963, 0.13164552, 0.16955195, -0.11056796, -0.0074349036, 0.118868664, -0.026588859, 0.031815775])), layer_3 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[-0.6772371 -0.1935583 … 0.092198 -0.3382184; -0.29864174 -0.09485075 … 0.022576127 -0.17590502]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[-1.1515996, -0.5564671])))
+(layer_1 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[0.26016676 -0.09287716; -0.02802991 -0.013659925; … ; -0.073841624 -0.06003238; 0.042984404 0.051605403]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[0.12923914, -0.009405827, -0.02636281, -0.014524896, 0.013915379, 0.093436226, 0.08193637, 0.007762787, 0.0010442189, 0.01875573  …  0.06704105, -0.043209504, 0.10486873, 0.014353442, 0.024228817, -0.06582927, 0.01030301, 0.09878269, 0.06784941, -0.082684055])), layer_2 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[-0.004457889 0.00021804229 … -0.0033274866 -0.008014375; 0.13051204 -0.004689034 … 0.03835366 0.093302496; … ; -0.04125341 0.0008879859 … 0.00074701104 -0.02034736; 0.06339173 -0.0021197698 … 0.0121456925 0.068770275]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[-0.006240551, 0.13950492, -0.22439213, -0.113269635, -0.023160836, 0.14702772, 0.03519612, 0.13981938, -0.23715453, 0.32662556  …  -0.014224287, 0.009401775, 0.18295963, 0.13164552, 0.16955195, -0.11056796, -0.0074349036, 0.118868664, -0.026588859, 0.031815775])), layer_3 = (weight = Reactant.ConcretePJRTArray{Float32, 2, 1}(Float32[-0.6772371 -0.19355829 … 0.092198 -0.3382184; -0.29864174 -0.09485075 … 0.022576129 -0.17590503]), bias = Reactant.ConcretePJRTArray{Float32, 1, 1}(Float32[-1.1515996, -0.5564671])))
 ```
 
 Now we check the difference:
 
 ```ansi
-(layer_1 = (weight = Float32[-2.9802322f-8 -2.9802322f-8; 3.7252903f-9 -9.313226f-10; … ; 0.0 -3.7252903f-9; 3.7252903f-9 1.8626451f-8], bias = Float32[-1.4901161f-8, 4.656613f-9, 3.7252903f-9, 6.519258f-9, 1.3038516f-8, -5.2154064f-8, -7.450581f-9, -9.313226f-10, -4.656613f-9, 2.2351742f-8  …  0.0, -3.7252903f-9, -1.4901161f-8, 3.7252903f-9, 3.7252903f-9, -7.450581f-9, 5.5879354f-9, 7.450581f-9, -7.450581f-9, 0.0]), layer_2 = (weight = Float32[0.0 4.3655746f-11 … 2.3283064f-10 9.313226f-10; 1.4901161f-8 4.656613f-10 … 3.7252903f-9 7.450581f-9; … ; 7.450581f-9 -7.566996f-10 … 1.1641532f-9 9.313226f-9; 7.450581f-9 6.9849193f-10 … 0.0 7.450581f-9], bias = Float32[0.0, 0.0, 1.4901161f-8, 1.4901161f-8, -1.8626451f-9, 0.0, 0.0, 0.0, -2.9802322f-8, -2.9802322f-8  …  0.0, 0.0, -1.4901161f-8, 0.0, 1.4901161f-8, -7.450581f-9, 8.381903f-9, -7.450581f-9, 5.5879354f-9, -3.7252903f-9]), layer_3 = (weight = Float32[0.0 4.4703484f-8 … 1.4901161f-8 5.9604645f-8; -2.9802322f-8 7.450581f-9 … 2.0489097f-8 -2.9802322f-8], bias = Float32[0.0, 1.1920929f-7]))
+(layer_1 = (weight = Float32[-2.9802322f-8 -2.9802322f-8; 3.7252903f-9 -9.313226f-10; … ; 0.0 -3.7252903f-9; 3.7252903f-9 1.8626451f-8], bias = Float32[-1.4901161f-8, 4.656613f-9, 3.7252903f-9, 6.519258f-9, 1.3038516f-8, -5.2154064f-8, -7.450581f-9, -9.313226f-10, -4.656613f-9, 2.2351742f-8  …  0.0, -3.7252903f-9, -1.4901161f-8, 3.7252903f-9, 3.7252903f-9, -7.450581f-9, 5.5879354f-9, 7.450581f-9, -7.450581f-9, 0.0]), layer_2 = (weight = Float32[0.0 4.3655746f-11 … 2.3283064f-10 9.313226f-10; 1.4901161f-8 4.656613f-10 … 3.7252903f-9 7.450581f-9; … ; 7.450581f-9 -7.566996f-10 … 1.1641532f-9 9.313226f-9; 7.450581f-9 6.9849193f-10 … 0.0 7.450581f-9], bias = Float32[0.0, 0.0, 1.4901161f-8, 1.4901161f-8, -1.8626451f-9, 0.0, 0.0, 0.0, -2.9802322f-8, -2.9802322f-8  …  0.0, 0.0, -1.4901161f-8, 0.0, 1.4901161f-8, -7.450581f-9, 8.381903f-9, -7.450581f-9, 5.5879354f-9, -3.7252903f-9]), layer_3 = (weight = Float32[0.0 2.9802322f-8 … 1.4901161f-8 5.9604645f-8; -2.9802322f-8 7.450581f-9 … 1.8626451f-8 -1.4901161f-8], bias = Float32[0.0, 1.1920929f-7]))
 ```
 
 ## Using the `TrainState` API {#compile_lux_model_trainstate}
@@ -2643,15 +2643,15 @@ Now that we saw the low-level API let's see how to train the model without any o
 ```ansi
 Iter: [   1/1000]	Loss: 13.22820187
 Iter: [ 100/1000]	Loss: 2.58897138
-Iter: [ 200/1000]	Loss: 1.14364636
-Iter: [ 300/1000]	Loss: 0.37711814
-Iter: [ 400/1000]	Loss: 0.13414152
-Iter: [ 500/1000]	Loss: 0.05696335
-Iter: [ 600/1000]	Loss: 0.03033202
-Iter: [ 700/1000]	Loss: 0.01917147
-Iter: [ 800/1000]	Loss: 0.01335701
-Iter: [ 900/1000]	Loss: 0.01001805
-Iter: [1000/1000]	Loss: 0.00796752
+Iter: [ 200/1000]	Loss: 1.14364719
+Iter: [ 300/1000]	Loss: 0.37711808
+Iter: [ 400/1000]	Loss: 0.13414802
+Iter: [ 500/1000]	Loss: 0.05696472
+Iter: [ 600/1000]	Loss: 0.03033284
+Iter: [ 700/1000]	Loss: 0.01917177
+Iter: [ 800/1000]	Loss: 0.01335725
+Iter: [ 900/1000]	Loss: 0.01001818
+Iter: [1000/1000]	Loss: 0.00796769
 ```
 
 ---
@@ -2675,7 +2675,7 @@ Generate an example input.
 Now instead of compiling the model, we will use the [`Reactant.Serialization.export_to_enzymejax`](https://enzymead.github.io/Reactant.jl/stable/api/serialization#Reactant.Serialization.EnzymeJAX.export_to_enzymejax) function to export the model.
 
 ```ansi
-"/tmp/jl_l475id/run_lux_model.py"
+"/tmp/jl_K0gw5A/run_lux_model.py"
 ```
 
 This will generate a python file that can be used to run the model using EnzymeJAX.
@@ -2802,7 +2802,7 @@ To profile the training loop, wrap the training loop with [`Reactant.with_profil
 A simple example is shown below:
 
 ```ansi
-E1228 04:02:09.963498    9351 profiler_controller.cc:86] UNIMPLEMENTED: `collect_data` is not implemented by this profiler
+E0102 13:00:08.829684    7424 profiler_controller.cc:86] UNIMPLEMENTED: `collect_data` is not implemented by this profiler
 === Source Location Trace: ===
 external/xla/xla/backends/profiler/plugin/plugin_tracer.cc:98
 ```
@@ -2957,7 +2957,7 @@ Now let's verify the gradients using finite differences:
 [33m[1m└ [22m[39m[90m@ LuxLib.Utils ~/work/Lux.jl/Lux.jl/lib/LuxLib/src/utils.jl:348[39m
 [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39m`training` is set to `Val{true}()` but is not being used within an autodiff call (gradient, jacobian, etc...). This will be slow. If you are using a `Lux.jl` model, set it to inference (test) mode using `LuxCore.testmode`. Reliance on this behavior is discouraged, and is not guaranteed by Semantic Versioning, and might be removed without a deprecation cycle. It is recommended to fix this issue in your code.
 [33m[1m└ [22m[39m[90m@ LuxLib.Utils ~/work/Lux.jl/Lux.jl/lib/LuxLib/src/utils.jl:348[39m
-∞-norm(∂x - ∂x_fd): 0.00045228004
+∞-norm(∂x - ∂x_fd): 0.00044250488
 ∞-norm(∂ps - ∂ps_fd): 0.00068473816
 ```
 
@@ -2968,7 +2968,7 @@ That's pretty good, of course you will have some error from the finite differenc
 Notice that in this example the Jacobian `J` consists on the full matrix of derivatives of `smodel` with respect the different inputs in `x`. In many cases, we are interested in computing the Jacobian with respect to each input individually, avoiding the unnecessary calculation of zero entries of the Jacobian. This can be achieved with [`batched_jacobian`](/api/Lux/autodiff#Lux.batched_jacobian) to parse the calculation of the Jacobian per each single input. Using the same example from the previous section:
 
 ```ansi
-11.380776f0
+11.380777f0
 ```
 
 Notice that in this last example we removed `BatchNorm()` from the neural network. This is done so outputs corresponding to different inputs don't have an algebraic dependency due to the batch normalization happening in the neural network. We can now verify again the value of the Jacobian:
@@ -2998,8 +2998,8 @@ Now the moment of truth:
 Boom that worked! Let's verify the gradient using forward diff:
 
 ```ansi
-∞-norm(∂t - ∂t_fd): 6.67572e-6
-∞-norm(∂ps - ∂ps_fd): 5.722046e-6
+∞-norm(∂t - ∂t_fd): 4.7683716e-6
+∞-norm(∂ps - ∂ps_fd): 9.536743e-6
 ```
 
 ## Loss Function computing the Jacobian of the Parameters {#Loss-Function-computing-the-Jacobian-of-the-Parameters}
@@ -3022,7 +3022,7 @@ We can as usual compute the gradient/jacobian of the loss function:
 Now let's verify the gradient using forward diff:
 
 ```ansi
-∞-norm(∂x - ∂x_fd): 3.33786e-6
+∞-norm(∂x - ∂x_fd): 4.2915344e-6
 ∞-norm(∂ps - ∂ps_fd): 1.5258789e-5
 ```
 
@@ -3071,7 +3071,7 @@ Now let's compute the trace and compare the results:
 ```ansi
 Tr(J) using vjp: 4.9127817
 Tr(J) using jvp: 4.912781
-Tr(J) using full jacobian: 4.9127817
+Tr(J) using full jacobian: 4.912781
 ```
 
 Now that we have verified that the results are the same, let's try to differentiate the trace estimate. This often shows up as a regularization term in neural networks.
@@ -8212,21 +8212,21 @@ Install [`Optimisers.jl`](https://fluxml.ai/Optimisers.jl/stable/), [`Enzyme.jl`
 :::
 
 ```ansi
-[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mPersistent compilation cache enabled. Using base directory: /home/runner/.julia/scratchspaces/3c362404-f566-11ee-1572-e11a4b42c853/xla_persistent_cache_0_0_470
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/Iq1Re/src/PersistentCompileCache.jl:28[39m
+[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mPersistent compilation cache enabled. Using base directory: /home/runner/.julia/scratchspaces/3c362404-f566-11ee-1572-e11a4b42c853/xla_persistent_cache_0_0_475
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:28[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mKernel cache enabled: false
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/Iq1Re/src/PersistentCompileCache.jl:33[39m
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:33[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mAutotune cache enabled: true
-[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/Iq1Re/src/PersistentCompileCache.jl:38[39m
-[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mUsing libReactantExtra from /home/runner/.julia/artifacts/fdd03f0cba215fae60a85975a116f41e2f515eb0/lib/libReactantExtra.so
-[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/Iq1Re/src/xla/XLA.jl:302[39m
+[34m[1m└ [22m[39m[90m@ Reactant.PersistentCompileCache ~/.julia/packages/Reactant/YgZNp/src/PersistentCompileCache.jl:38[39m
+[34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mUsing libReactantExtra from /home/runner/.julia/artifacts/c6aef49fa2528afc773b61d8f0c6cc68b2a378c9/lib/libReactantExtra.so
+[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/YgZNp/src/xla/XLA.jl:302[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mREACTANT_XLA_RUNTIME:
 [34m[1m│ [22m[39m  REACTANT_XLA_RUNTIME = "PJRT"
-[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/Iq1Re/src/xla/XLA.jl:341[39m
+[34m[1m└ [22m[39m[90m@ Reactant.XLA ~/.julia/packages/Reactant/YgZNp/src/xla/XLA.jl:341[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mRegistering Backend cpu with Priority 100.
-[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/Iq1Re/src/accelerators/Registration.jl:39[39m
+[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/YgZNp/src/accelerators/Registration.jl:39[39m
 [34m[1m┌ [22m[39m[34m[1mDebug: [22m[39mRegistering Backend julia-cpu with Priority 50.
-[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/Iq1Re/src/accelerators/Registration.jl:39[39m
+[34m[1m└ [22m[39m[90m@ Reactant.Accelerators.Registration ~/.julia/packages/Reactant/YgZNp/src/accelerators/Registration.jl:39[39m
 ```
 
 We take randomness very seriously

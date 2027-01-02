@@ -81,7 +81,7 @@ Now let's verify the gradients using finite differences:
 [33m[1m└ [22m[39m[90m@ LuxLib.Utils ~/work/Lux.jl/Lux.jl/lib/LuxLib/src/utils.jl:348[39m
 [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39m`training` is set to `Val{true}()` but is not being used within an autodiff call (gradient, jacobian, etc...). This will be slow. If you are using a `Lux.jl` model, set it to inference (test) mode using `LuxCore.testmode`. Reliance on this behavior is discouraged, and is not guaranteed by Semantic Versioning, and might be removed without a deprecation cycle. It is recommended to fix this issue in your code.
 [33m[1m└ [22m[39m[90m@ LuxLib.Utils ~/work/Lux.jl/Lux.jl/lib/LuxLib/src/utils.jl:348[39m
-∞-norm(∂x - ∂x_fd): 0.00045228004
+∞-norm(∂x - ∂x_fd): 0.00044250488
 ∞-norm(∂ps - ∂ps_fd): 0.00068473816
 ```
 
@@ -92,7 +92,7 @@ That's pretty good, of course you will have some error from the finite differenc
 Notice that in this example the Jacobian `J` consists on the full matrix of derivatives of `smodel` with respect the different inputs in `x`. In many cases, we are interested in computing the Jacobian with respect to each input individually, avoiding the unnecessary calculation of zero entries of the Jacobian. This can be achieved with [`batched_jacobian`](/api/Lux/autodiff#Lux.batched_jacobian) to parse the calculation of the Jacobian per each single input. Using the same example from the previous section:
 
 ```ansi
-11.380776f0
+11.380777f0
 ```
 
 Notice that in this last example we removed `BatchNorm()` from the neural network. This is done so outputs corresponding to different inputs don't have an algebraic dependency due to the batch normalization happening in the neural network. We can now verify again the value of the Jacobian:
@@ -122,8 +122,8 @@ Now the moment of truth:
 Boom that worked! Let's verify the gradient using forward diff:
 
 ```ansi
-∞-norm(∂t - ∂t_fd): 6.67572e-6
-∞-norm(∂ps - ∂ps_fd): 5.722046e-6
+∞-norm(∂t - ∂t_fd): 4.7683716e-6
+∞-norm(∂ps - ∂ps_fd): 9.536743e-6
 ```
 
 ## Loss Function computing the Jacobian of the Parameters {#Loss-Function-computing-the-Jacobian-of-the-Parameters}
@@ -146,7 +146,7 @@ We can as usual compute the gradient/jacobian of the loss function:
 Now let's verify the gradient using forward diff:
 
 ```ansi
-∞-norm(∂x - ∂x_fd): 3.33786e-6
+∞-norm(∂x - ∂x_fd): 4.2915344e-6
 ∞-norm(∂ps - ∂ps_fd): 1.5258789e-5
 ```
 
@@ -195,7 +195,7 @@ Now let's compute the trace and compare the results:
 ```ansi
 Tr(J) using vjp: 4.9127817
 Tr(J) using jvp: 4.912781
-Tr(J) using full jacobian: 4.9127817
+Tr(J) using full jacobian: 4.912781
 ```
 
 Now that we have verified that the results are the same, let's try to differentiate the trace estimate. This often shows up as a regularization term in neural networks.
